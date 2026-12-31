@@ -97,7 +97,11 @@
       margin: 0;
       padding-bottom: 48px;
       overflow-x: hidden;
+      line-height: 1.55;
       transition: background 0.3s ease, color 0.25s ease;
+    }
+    p, td, th, .form-control, .form-select, .small, small, .checklist-item, .list-group-item {
+      font-family: 'Sarabun', 'Prompt', sans-serif;
     }
 
     /* Dark Mode Overrides */
@@ -140,69 +144,116 @@
       background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 42%, #0284c7 76%, #f59e0b 118%);
       color: #ffffff;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       box-shadow: 0 8px 28px rgba(15, 23, 42, 0.22);
     }
-    .portal-hero::before {
+    .portal-hero-bg {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+    }
+    .portal-hero-bg::before {
       content: "";
       position: absolute;
       width: 280px; height: 280px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.08);
       top: -90px; right: -60px;
-      pointer-events: none;
     }
-    .portal-hero::after {
+    .portal-hero-bg::after {
       content: "";
       position: absolute;
       width: 190px; height: 190px;
       border-radius: 50%;
       background: rgba(250, 204, 21, 0.14);
       bottom: -80px; left: 4%;
-      pointer-events: none;
     }
     .hero-inner {
       position: relative;
-      z-index: 1;
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 18px 16px 26px;
+      padding: 16px 18px 28px;
     }
     .hero-logo {
-      width: 68px; height: 68px;
-      border-radius: 18px;
+      width: 56px; height: 56px;
+      border-radius: 16px;
       object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      border: 2.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
       background: #ffffff;
+      flex-shrink: 0;
     }
     .hero-ctrl-btn {
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       border-radius: 50px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 500;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
-    .hero-ctrl-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .hero-ctrl-btn:hover { background: rgba(255, 255, 255, 0.28); }
 
     .hero-clock-card {
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.26);
       backdrop-filter: blur(8px);
       border-radius: 16px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       text-align: center;
-      min-width: 240px;
+      min-width: 224px;
     }
-    .thai-date { font-size: 0.84rem; opacity: 0.92; }
-    .thai-time { font-size: 1.65rem; font-weight: 700; letter-spacing: 0.8px; line-height: 1.2; }
+    .thai-date { font-size: 0.82rem; opacity: 0.94; }
+    .thai-time { font-size: 1.52rem; font-weight: 700; letter-spacing: 0.6px; line-height: 1.18; }
+
+    /* Unified Display Settings Popover (⚙️ ปรับหน้าจอ) */
+    .display-menu-wrap { position: relative; display: inline-block; }
+    .display-popover {
+      position: absolute; top: calc(100% + 8px); right: 0; z-index: 1060;
+      width: 256px; border-radius: 16px; padding: 12px;
+      background: #ffffff; color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+      display: none; text-align: left;
+    }
+    .display-popover.show { display: block; animation: fadeIn 0.15s ease-out; }
+    @media (max-width: 575px) {
+      .display-popover {
+        position: fixed; top: 62px; right: 12px; left: auto;
+        width: min(280px, calc(100vw - 24px));
+      }
+    }
+    body[data-dark="true"] .display-popover {
+      background: #1e293b; color: #f1f5f9;
+      border-color: rgba(148, 163, 184, 0.28);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+    .dp-title { font-size: 0.74rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+    body[data-dark="true"] .dp-title { color: #94a3b8; }
+    .dp-row {
+      width: 100%; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(148, 163, 184, 0.08);
+      color: inherit; border-radius: 11px; padding: 9px 12px; font-size: 0.84rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; margin-bottom: 7px; transition: background 0.15s ease;
+    }
+    .dp-row:hover { background: rgba(14, 165, 233, 0.14); }
+    .dp-pill { font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 50px; background: rgba(14, 165, 233, 0.16); color: #0284c7; }
+    body[data-dark="true"] .dp-pill { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    .dp-fs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .dp-fs-btn {
+      border: 1px solid rgba(148, 163, 184, 0.30); background: transparent; color: inherit;
+      border-radius: 10px; padding: 7px 0; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .dp-fs-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .dp-env-foot {
+      margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(148, 163, 184, 0.30);
+      font-size: 0.74rem; color: #64748b; display: flex; align-items: center; justify-content: space-between;
+    }
+    body[data-dark="true"] .dp-env-foot { color: #94a3b8; }
 
     /* Pill Navigation Bar Overlapping Hero */
     .portal-pill-wrap {
@@ -252,8 +303,9 @@
     .pill-navy          { background: rgba(15, 23, 42, 0.08); color: #0f172a; border-color: rgba(15, 23, 42, 0.18); }
     .pill-navy:hover    { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #ffffff; }
 
-    /* Staff Main Container */
-    .staff-wrapper { max-width: 680px; margin: 0 auto; padding: 0 14px; }
+    /* Staff Main Container — Responsive Mobile / Tablet / Desktop */
+    .staff-wrapper { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+    @media (max-width: 1024px) { .staff-wrapper { max-width: 740px; } }
 
     .form-card {
       background: var(--card-bg);
@@ -262,7 +314,7 @@
       border: 1px solid var(--card-border);
       border-top: 4px solid var(--primary-color);
       border-radius: var(--radius-lg);
-      padding: 26px 22px;
+      padding: 28px 28px;
       box-shadow: var(--shadow-md);
       animation: fadeIn 0.25s ease-out;
     }
@@ -374,6 +426,13 @@
       overflow: hidden; background: #0f172a; display: none; border: 2px solid var(--card-border);
     }
     #cameraPreview { width: 100%; display: block; max-height: 380px; object-fit: cover; }
+    #cameraPreview.mirror-front { transform: scaleX(-1); }
+    .camera-mode-pill {
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      background: rgba(15, 23, 42, 0.78); color: #ffffff;
+      font-size: 0.74rem; font-weight: 600; padding: 4px 11px; border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.22); pointer-events: none;
+    }
     .camera-viewfinder {
       position: absolute; inset: 0; pointer-events: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -414,18 +473,55 @@
       border-top-color: #38bdf8; border-radius: 50%; animation: spinRotate 0.9s linear infinite;
     }
 
-
     .app-footer { text-align: center; margin-top: 32px; font-size: 0.78rem; color: var(--text-muted); }
 
-    @media (max-width: 576px) {
-      .hero-inner { padding: 14px 12px 28px; }
-      .hero-logo { width: 52px; height: 52px; border-radius: 14px; }
-      .hero-clock-card { min-width: 100%; }
-      .thai-time { font-size: 1.45rem; }
-      .form-card { padding: 20px 15px; }
-      .portal-pill-bar { border-radius: 20px; padding: 8px; }
-      .portal-pill-btn { padding: 6px 12px; font-size: 0.78rem; }
-      body:not(.dash-fullscreen-active) { padding-bottom: 84px; }
+    @media (max-width: 767px) {
+      .hero-inner { padding: 12px 14px 14px; }
+      .hero-logo { width: 44px; height: 44px; border-radius: 12px; border-width: 2px; }
+      .hero-title { font-size: 1.04rem !important; }
+      .hero-sub { font-size: 0.76rem !important; }
+      .hero-clock-card {
+        width: 100%; min-width: 0; padding: 8px 12px; border-radius: 12px;
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+      }
+      .hero-clock-card .thai-date { font-size: 0.74rem; }
+      .hero-clock-card .thai-time { font-size: 1.15rem; }
+      .portal-pill-wrap { display: none !important; }
+      .staff-wrapper { margin-top: 14px; padding: 0 10px; }
+      .form-card { padding: 18px 14px; border-radius: 16px; }
+      .form-control:not(.form-control-sm), .form-select:not(.form-select-sm), .chk-dd-trigger { min-height: 44px; font-size: 1rem; }
+      #openCameraArea .btn, #cameraButtons .btn { min-height: 44px; }
+      body:not(.dash-fullscreen-active) { padding-bottom: 88px; }
+    }
+
+    /* Mobile "More" Bottom Sheet */
+    .mbn-sheet-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 1030;
+      background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(2px);
+    }
+    .mbn-sheet-backdrop.show { display: block; }
+    .mbn-more-sheet {
+      position: fixed; left: 12px; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      z-index: 1035; border-radius: 20px; padding: 14px;
+      max-height: 76vh; overflow-y: auto;
+      background: var(--card-bg); color: var(--text-main);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.28);
+      display: none;
+    }
+    .mbn-more-sheet.show { display: block; animation: fadeIn 0.16s ease-out; }
+    .mbn-sheet-link {
+      display: flex; align-items: center; gap: 12px; width: 100%;
+      padding: 12px 14px; border-radius: 14px; text-decoration: none;
+      color: var(--text-main); background: rgba(148, 163, 184, 0.10);
+      border: 1px solid var(--card-border); font-weight: 600; font-size: 0.92rem;
+      margin-bottom: 8px; cursor: pointer;
+    }
+    .mbn-sheet-link:last-child { margin-bottom: 0; }
+    .mbn-sheet-ico {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; flex-shrink: 0; color: #ffffff;
     }
 
     /* Custom Scrollbar */
@@ -488,7 +584,6 @@
 </head>
 <body data-theme="ems" data-dark="false">
 
-
   <!-- Loading Overlay -->
   <div class="loading-overlay" id="loadingOverlay">
     <div class="loading-spinner"></div>
@@ -499,48 +594,99 @@
   <!-- Layout D: Hero Banner (ซ่อนอัตโนมัติเมื่อเข้า Dashboard แบบ Layout A) -->
   <!-- ===================================================================== -->
   <header id="portalHeroBanner" class="portal-hero">
+    <div class="portal-hero-bg"></div>
     <div class="hero-inner">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-        <div class="d-flex align-items-center gap-3">
-          <img src="https://img2.pic.in.th/pic/3e8446fc07282ca7d.jpg"
-               alt="โลโก้หน่วยกู้ชีพ อบต.พลับพลาไชย"
-               class="hero-logo"
-               onerror="this.onerror=null;this.src='https://placehold.co/120x120/0d6efd/ffffff?text=EMS';">
-          <div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <h4 class="fw-bold mb-0">ระบบลงเวลาปฏิบัติงานออนไลน์</h4>
-              <span class="badge rounded-pill bg-warning text-dark px-2 py-1" style="font-size:0.7rem;">เวร 12 ชม.</span>
+      <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-2 gap-md-3">
+        <div class="d-flex align-items-center justify-content-between gap-2 flex-grow-1">
+          <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
+            <img src="https://img2.pic.in.th/pic/3e8446fc07282ca7d.jpg"
+                 alt="โลโก้หน่วยกู้ชีพ อบต.พลับพลาไชย"
+                 class="hero-logo"
+                 onerror="this.onerror=null;this.src='https://placehold.co/120x120/0d6efd/ffffff?text=EMS';">
+            <div class="min-w-0">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <h4 class="fw-bold mb-0 hero-title text-truncate">ระบบลงเวลาปฏิบัติงานออนไลน์</h4>
+                <span class="badge rounded-pill bg-warning text-dark px-2 py-1 d-none d-sm-inline-block" style="font-size:0.7rem;">เวร 12 ชม.</span>
+              </div>
+              <div class="small opacity-90 hero-sub text-truncate">หน่วยกู้ชีพ องค์การบริหารส่วนตำบลพลับพลาไชย</div>
             </div>
-            <div class="small opacity-90 mt-1">หน่วยกู้ชีพ องค์การบริหารส่วนตำบลพลับพลาไชย • Smart EMS Civic Platform</div>
-            <div class="d-flex flex-wrap gap-2 mt-2">
-              <button type="button" class="hero-ctrl-btn" onclick="toggleVisualTheme()" title="สลับธีม EMS / Glassmorphism">
-                <i class="bi bi-palette-fill"></i><span id="themeToggleLabel">EMS</span>
+          </div>
+
+          <!-- ปุ่มเดียวรวมการปรับหน้าจอ (ธีม / โหมดมืด / เสียง / ตัวอักษร) -->
+          <div class="display-menu-wrap d-md-none">
+            <button type="button" class="hero-ctrl-btn px-2 py-2" onclick="toggleDisplayPopover('heroDisplayMenuMobile', event)" aria-label="ปรับหน้าจอ" title="ปรับหน้าจอ">
+              <i class="bi bi-sliders2 fs-6"></i>
+            </button>
+            <div class="display-popover" id="heroDisplayMenuMobile">
+              <div class="dp-title"><i class="bi bi-sliders2 me-1"></i>ปรับการแสดงผล</div>
+              <button type="button" class="dp-row" onclick="toggleDarkMode()">
+                <span><i class="bi bi-moon-stars-fill me-2" id="darkModeIconMob"></i>โหมดหน้าจอ</span>
+                <span class="dp-pill" id="darkModeLabelMob">กลางวัน</span>
               </button>
-              <button type="button" class="hero-ctrl-btn" onclick="toggleDarkMode()" title="สลับโหมดกลางวัน / กลางคืน">
-                <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i><span id="darkModeLabel">กลางวัน</span>
+              <button type="button" class="dp-row" onclick="toggleVisualTheme()">
+                <span><i class="bi bi-palette-fill me-2"></i>สไตล์ธีม</span>
+                <span class="dp-pill" id="themeToggleLabelMob">EMS</span>
               </button>
-              <button type="button" class="hero-ctrl-btn" onclick="toggleSoundMode()" id="soundToggleBtn" title="เปิด/ปิดเสียงยืนยัน">
-                <i class="bi bi-volume-up-fill" id="soundIcon"></i><span id="soundLabel">เสียง</span>
+              <button type="button" class="dp-row" onclick="toggleSoundMode()">
+                <span><i class="bi bi-volume-up-fill me-2" id="soundIconMob"></i>เสียงแจ้งเตือน</span>
+                <span class="dp-pill" id="soundLabelMob">เปิด</span>
               </button>
-              <span class="d-inline-flex gap-1 font-scale-group" title="ปรับขนาดตัวอักษร">
-                <button type="button" class="hero-ctrl-btn" onclick="setAppFontScale(92)">ก-</button>
-                <button type="button" class="hero-ctrl-btn" onclick="setAppFontScale(100)">ก</button>
-                <button type="button" class="hero-ctrl-btn" onclick="setAppFontScale(112)">ก+</button>
-              </span>
-              <span class="hero-ctrl-btn" id="envBadgeHero" style="cursor:default;">
-                <i class="bi bi-cloud-check-fill text-warning"></i><span id="envBadgeText">เชื่อมต่อ API</span>
-              </span>
+              <div class="small fw-semibold mt-2 mb-1">ขนาดตัวอักษร</div>
+              <div class="dp-fs-row">
+                <button type="button" class="dp-fs-btn" data-fs="92" onclick="setAppFontScale(92)">ก- เล็ก</button>
+                <button type="button" class="dp-fs-btn" data-fs="100" onclick="setAppFontScale(100)">ก ปกติ</button>
+                <button type="button" class="dp-fs-btn" data-fs="112" onclick="setAppFontScale(112)">ก+ ใหญ่</button>
+              </div>
+              <div class="dp-env-foot">
+                <span>สถานะระบบ</span>
+                <span><i class="bi bi-cloud-check-fill text-success me-1"></i><span id="envBadgeTextMob">เชื่อมต่อออนไลน์</span></span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="hero-clock-card">
-          <div class="thai-date" id="thaiDate">กำลังเทียบเวลา...</div>
-          <div class="thai-time" id="thaiTime">--:--:-- น.</div>
-          <div class="mt-1">
-            <span class="badge rounded-pill bg-white text-dark px-3" style="font-size:0.72rem;" id="liveShiftBadge">
-              <i class="bi bi-clock me-1"></i>กำลังตรวจกะเวร...
-            </span>
+        <div class="d-flex align-items-center gap-2">
+          <div class="hero-clock-card">
+            <div>
+              <div class="thai-date" id="thaiDate">กำลังเทียบเวลา...</div>
+              <div class="thai-time" id="thaiTime">--:--:-- น.</div>
+            </div>
+            <div class="mt-md-1">
+              <span class="badge rounded-pill bg-white text-dark px-2 px-md-3" style="font-size:0.72rem;" id="liveShiftBadge">
+                <i class="bi bi-clock me-1"></i>ตรวจกะเวร...
+              </span>
+            </div>
+          </div>
+
+          <div class="display-menu-wrap d-none d-md-inline-block">
+            <button type="button" class="hero-ctrl-btn" onclick="toggleDisplayPopover('heroDisplayMenu', event)" title="ปรับหน้าจอ (ธีม / โหมดมืด / เสียง / ตัวอักษร)">
+              <i class="bi bi-sliders2"></i><span>ปรับหน้าจอ</span>
+            </button>
+            <div class="display-popover" id="heroDisplayMenu">
+              <div class="dp-title"><i class="bi bi-sliders2 me-1"></i>ปรับการแสดงผล</div>
+              <button type="button" class="dp-row" onclick="toggleDarkMode()">
+                <span><i class="bi bi-moon-stars-fill me-2" id="darkModeIcon"></i>โหมดหน้าจอ</span>
+                <span class="dp-pill" id="darkModeLabel">กลางวัน</span>
+              </button>
+              <button type="button" class="dp-row" onclick="toggleVisualTheme()">
+                <span><i class="bi bi-palette-fill me-2"></i>สไตล์ธีม</span>
+                <span class="dp-pill" id="themeToggleLabel">EMS</span>
+              </button>
+              <button type="button" class="dp-row" onclick="toggleSoundMode()">
+                <span><i class="bi bi-volume-up-fill me-2" id="soundIcon"></i>เสียงแจ้งเตือน</span>
+                <span class="dp-pill" id="soundLabel">เปิด</span>
+              </button>
+              <div class="small fw-semibold mt-2 mb-1">ขนาดตัวอักษร</div>
+              <div class="dp-fs-row">
+                <button type="button" class="dp-fs-btn" data-fs="92" onclick="setAppFontScale(92)">ก- เล็ก</button>
+                <button type="button" class="dp-fs-btn" data-fs="100" onclick="setAppFontScale(100)">ก ปกติ</button>
+                <button type="button" class="dp-fs-btn" data-fs="112" onclick="setAppFontScale(112)">ก+ ใหญ่</button>
+              </div>
+              <div class="dp-env-foot">
+                <span>สถานะระบบ</span>
+                <span><i class="bi bi-cloud-check-fill text-success me-1"></i><span id="envBadgeText">เชื่อมต่อออนไลน์</span></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -548,7 +694,7 @@
     <div class="rainbow-accent-bar"></div>
   </header>
 
-  <!-- Colorful Horizontal Pill Tabs -->
+  <!-- Colorful Horizontal Pill Tabs (ซ่อนบนมือถือ < 768px เพื่อไม่ให้ซ้ำกับ Bottom Bar) -->
   <nav id="portalPillNav" class="portal-pill-wrap">
     <div class="portal-pill-bar" role="tablist">
       <button type="button" class="portal-pill-btn pill-blue active" id="navCheckinBtn" onclick="switchView('form')">
@@ -558,13 +704,13 @@
         <i class="bi bi-clock-history"></i> ประวัติวันนี้
       </button>
       <button type="button" class="portal-pill-btn pill-purple" id="navDashboardBtn" onclick="switchView('dashboard')">
-        <i class="bi bi-speedometer2"></i> Dashboard ผู้บริหาร
+        <i class="bi bi-speedometer2"></i> ผู้บริหาร
       </button>
       <a href="./report.html" class="portal-pill-btn pill-rose" id="navReportLink">
-        <i class="bi bi-file-earmark-text-fill"></i> รายงานราชการ A4
+        <i class="bi bi-file-earmark-text-fill"></i> รายงาน A4
       </a>
       <a href="./admin.html" class="portal-pill-btn pill-navy" id="navAdminLink">
-        <i class="bi bi-gear-fill"></i> Admin
+        <i class="bi bi-gear-fill"></i> ผู้ดูแลระบบ
       </a>
     </div>
   </nav>
@@ -582,6 +728,8 @@
           <small class="text-muted">กะกลางวัน 07:01–19:00 น. • กะกลางคืน 19:01–06:59 น.</small>
         </div>
       </div>
+
+      <div id="configWarningAlert"      </div>
 
       <div id="configWarningAlert" class="alert alert-warning small d-none rounded-3" role="alert">
         <i class="bi bi-exclamation-triangle-fill me-1"></i>
@@ -723,7 +871,7 @@
           <textarea class="form-control form-control-sm" id="noteInput" rows="2" maxlength="500" placeholder="เช่น น้ำมันรถเหลือครึ่งถัง / เปลี่ยนถังออกซิเจนแล้ว / หมายเหตุส่งต่อเวร..."></textarea>
         </div>
 
-        <!-- กล้องถ่ายภาพยืนยันตัวตน -->
+        <!-- กล้องถ่ายภาพยืนยันตัวตน (เฉพาะกล้องหน้าหรือกล้องหลังแบบถ่ายสดเท่านั้น) -->
         <div class="mb-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1">
             <label class="form-label fw-medium required-field mb-0">ถ่ายภาพยืนยันตัวตน</label>
@@ -732,26 +880,23 @@
             </span>
           </div>
           <div class="d-flex flex-wrap gap-2" id="openCameraArea">
-            <button type="button" class="btn btn-outline-primary flex-fill py-2 fw-medium rounded-3" onclick="openCamera()">
-              <i class="bi bi-camera-video-fill me-1"></i> เปิดกล้องสด
+            <button type="button" class="btn btn-outline-primary flex-fill py-2 fw-medium rounded-3" id="frontCameraBtn" onclick="openCamera('user')">
+              <i class="bi bi-person-bounding-box me-1"></i> กล้องหน้า
             </button>
-            <button type="button" class="btn btn-outline-secondary flex-fill py-2 fw-medium rounded-3" onclick="openNativeCamera()">
-              <i class="bi bi-camera-fill me-1"></i> กล้องเครื่อง / แนบรูป
-            </button>
-            <button type="button" class="btn btn-outline-dark py-2 rounded-3" id="switchCameraBtn" onclick="toggleCameraFacing()" title="สลับกล้องหน้า/หลัง" style="display:none;">
-              <i class="bi bi-arrow-repeat"></i>
+            <button type="button" class="btn btn-outline-success flex-fill py-2 fw-medium rounded-3" id="rearCameraBtn" onclick="openCamera('environment')">
+              <i class="bi bi-camera-fill me-1"></i> กล้องหลัง
             </button>
           </div>
           <div class="small text-muted mt-1">
-            <i class="bi bi-info-circle me-1"></i>หากเปิดผ่านแอป LINE หรือกล้องสดถูกบล็อก ให้กด <strong>"กล้องเครื่อง / แนบรูป"</strong> แทนได้ทันที
+            <i class="bi bi-shield-check me-1 text-primary"></i>ใช้เฉพาะ<strong>กล้องหน้าหรือกล้องหลังแบบถ่ายสดเท่านั้น</strong> (ไม่สามารถเลือกรูปจากเครื่องได้) • หากเปิดผ่าน LINE ให้เปิดด้วย Chrome / Safari
           </div>
 
-          <input type="file" id="nativeCameraInput" accept="image/*" capture="user" class="d-none" onchange="handleNativeCameraFile(event)">
           <div class="camera-stage" id="cameraStage">
+            <div class="camera-mode-pill" id="cameraModePill"><i class="bi bi-record-circle-fill text-danger me-1"></i>กล้องหน้า</div>
             <video id="cameraPreview" autoplay playsinline muted></video>
             <div class="camera-viewfinder">
-              <div class="face-guide-oval"></div>
-              <div class="viewfinder-label"><i class="bi bi-person-bounding-box me-1"></i>จัดใบหน้าให้อยู่ในกรอบ</div>
+              <div class="face-guide-oval" id="faceGuideOval"></div>
+              <div class="viewfinder-label" id="viewfinderLabel"><i class="bi bi-person-bounding-box me-1"></i>จัดใบหน้าให้อยู่ในกรอบ</div>
             </div>
             <div class="camera-flash" id="cameraFlash"></div>
           </div>
@@ -808,7 +953,7 @@
     </footer>
   </main>
 
-  <!-- มุมมอง D: Dashboard ผู้บริหาร (Layout A Civic Navy Sidebar — รวมในตัวสำหรับ GitHub Pages) -->
+  <!-- มุมมอง D: Dashboard ผู้บริหาร (Layout A Civic Navy Sidebar) -->
 <!-- =========================================================================
      dashboard.html — Executive Dashboard (Layout A: Civic Navy Sidebar 260px)
      Thai Civic & EdTech Vibrant UI/UX Design System:
@@ -824,28 +969,38 @@
   .dash-layout-shell { display: flex; min-height: 100vh; width: 100%; }
 
   .dash-sidebar {
-    width: 260px; flex-shrink: 0;
+    width: 248px; flex-shrink: 0;
     background: linear-gradient(180deg, #0f172a 0%, #13203c 65%, #0f172a 100%);
     color: #e2e8f0; display: flex; flex-direction: column;
     position: sticky; top: 0; height: 100vh; z-index: 1040;
     box-shadow: 6px 0 24px rgba(15, 23, 42, 0.25);
     transition: transform 0.25s ease;
   }
-  .dash-sb-brand { padding: 20px 18px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+  .dash-sb-brand { padding: 18px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
   .dash-sb-emblem {
-    width: 44px; height: 44px; border-radius: 14px;
+    width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
     background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-    display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
     box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
   }
-  .dash-sb-menu { padding: 14px 12px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .dash-sb-close {
+    margin-left: auto; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(255,255,255,0.08);
+    color: #e2e8f0; width: 34px; height: 34px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .dash-sb-menu { padding: 12px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
   .dash-sb-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; padding: 6px 12px 2px; font-weight: 600; }
   .dash-sb-btn {
     border: none; width: 100%; text-align: left; background: transparent; color: #cbd5e1;
-    border-radius: 12px; padding: 10px 14px; font-size: 0.88rem; font-weight: 500;
+    border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; font-weight: 500;
     display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
-    transition: all 0.2s ease;
+    transition: all 0.2s ease; white-space: nowrap;
   }
+  .dash-sb-btn .sb-ico {
+    width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.08);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0;
+  }
+  .dash-sb-btn.active .sb-ico { background: rgba(8, 47, 73, 0.16); color: #082f49; }
   .dash-sb-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
   .dash-sb-btn.active {
     background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%);
@@ -954,7 +1109,8 @@
   .civic-prog-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, #2563eb 0%, #f59e0b 100%); transition: width 0.5s ease; }
 
   /* Thai 7-Color Day Calendar */
-  .thai-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .cal-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .thai-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; min-width: 560px; }
   .cal-head {
     color: #ffffff; font-weight: 700; text-align: center; font-size: 0.82rem;
     padding: 8px 4px; border-radius: 10px;
@@ -1017,11 +1173,15 @@
   .chart-box { position: relative; height: 240px; width: 100%; }
 
   @media (max-width: 991px) {
-    .dash-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+    .dash-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); width: 272px; }
     .dash-sidebar.open { transform: translateX(0); }
-    .dash-content-pad { padding: 14px; }
-    .cal-cell { min-height: 68px; padding: 4px; }
-    .cal-pill { font-size: 0.6rem; padding: 1px 4px; }
+    .dash-topbar { padding: 10px 14px; }
+    .dash-content-pad { padding: 14px 12px; }
+    .dash-panel { padding: 16px 14px; }
+    .dash-kpi-card { padding: 14px; }
+    .dash-kpi-value { font-size: 1.65rem; }
+    .cal-cell { min-height: 78px; padding: 5px; }
+    .cal-pill { font-size: 0.66rem; padding: 1px 5px; }
   }
 
   /* Numeric PIN Keypad & Shake Effect */
@@ -1101,40 +1261,41 @@
   <div id="dashboardContent" class="dash-layout-shell d-none">
     <div class="dash-sb-backdrop" id="dashSbBackdrop" onclick="toggleDashSidebar(false)"></div>
 
-    <!-- Sidebar 260px -->
+    <!-- Sidebar 248px -->
     <aside class="dash-sidebar" id="dashSidebar">
-      <div class="dash-sb-brand d-flex align-items-center gap-3">
+      <div class="dash-sb-brand d-flex align-items-center gap-2">
         <div class="dash-sb-emblem">🚑</div>
-        <div>
-          <div class="fw-bold text-white" style="font-size:0.98rem;">EMS Command</div>
-          <div class="text-info" style="font-size:0.72rem;">อบต.พลับพลาไชย</div>
+        <div class="min-w-0">
+          <div class="fw-bold text-white text-truncate" style="font-size:0.95rem;">ศูนย์ผู้บริหาร</div>
+          <div class="text-info text-truncate" style="font-size:0.72rem;">อบต.พลับพลาไชย</div>
         </div>
+        <button type="button" class="dash-sb-close d-lg-none" onclick="toggleDashSidebar(false)" aria-label="ปิดเมนู"><i class="bi bi-x-lg"></i></button>
       </div>
 
       <div class="dash-sb-menu">
-        <div class="dash-sb-label">รายงานผู้บริหาร</div>
+        <div class="dash-sb-label">รายงาน</div>
         <button type="button" class="dash-sb-btn active" id="tabDailyModeBtn" onclick="switchDashboardMode('daily')">
-          <i class="bi bi-speedometer2"></i> สรุปรายวัน
+          <span class="sb-ico"><i class="bi bi-speedometer2"></i></span> สรุปรายวัน
         </button>
         <button type="button" class="dash-sb-btn" id="tabMonthlyModeBtn" onclick="switchDashboardMode('monthly')">
-          <i class="bi bi-file-earmark-excel-fill"></i> สรุปรายเดือน & Excel
+          <span class="sb-ico"><i class="bi bi-file-earmark-excel-fill"></i></span> สรุปรายเดือน
         </button>
         <button type="button" class="dash-sb-btn" id="tabCalendarModeBtn" onclick="switchDashboardMode('calendar')">
-          <i class="bi bi-calendar3"></i> ปฏิทินเวร 7 สี
+          <span class="sb-ico"><i class="bi bi-calendar3"></i></span> ปฏิทินเวร 7 สี
         </button>
         <button type="button" class="dash-sb-btn" id="tabCompareModeBtn" onclick="switchDashboardMode('compare')">
-          <i class="bi bi-layout-split"></i> เปรียบเทียบ 2 เดือน
+          <span class="sb-ico"><i class="bi bi-layout-split"></i></span> เทียบ 2 เดือน
         </button>
 
-        <div class="dash-sb-label mt-3">สลับหน้าหลัก</div>
+        <div class="dash-sb-label mt-3">สลับหน้า</div>
         <button type="button" class="dash-sb-btn" onclick="switchView('form')">
-          <i class="bi bi-geo-alt-fill text-info"></i> กลับหน้าลงเวลา
+          <span class="sb-ico text-info"><i class="bi bi-geo-alt-fill"></i></span> ลงเวลา
         </button>
         <a href="./report.html" class="dash-sb-btn" id="dashSbReportLink">
-          <i class="bi bi-printer-fill text-warning"></i> รายงานราชการ A4
+          <span class="sb-ico text-warning"><i class="bi bi-printer-fill"></i></span> รายงาน A4
         </a>
         <a href="./admin.html" class="dash-sb-btn" id="dashSbAdminLink">
-          <i class="bi bi-gear-fill text-success"></i> ศูนย์ผู้ดูแลระบบ (Admin)
+          <span class="sb-ico text-success"><i class="bi bi-gear-fill"></i></span> ผู้ดูแลระบบ
         </a>
       </div>
 
@@ -1143,11 +1304,11 @@
           <span class="avatar-circle" style="background:#0ea5e9; width:36px; height:36px;">ผบ</span>
           <div style="min-width:0;">
             <div class="fw-semibold text-white small text-truncate">ผู้บริหาร / หัวหน้าชุด</div>
-            <div style="font-size:0.7rem; color:#94a3b8;">สิทธิ์เข้าถึงรายงาน</div>
+            <div style="font-size:0.7rem; color:#94a3b8;">สิทธิ์ดูรายงาน</div>
           </div>
         </div>
         <button type="button" class="dash-lock-btn" id="dashSidebarLockBtn" onclick="logoutPin(true)">
-          <i class="bi bi-box-arrow-right me-1"></i> ออกจากระบบ / ล็อกหน้าจอ
+          <i class="bi bi-box-arrow-right me-1"></i> ออกจากระบบ
         </button>
       </div>
     </aside>
@@ -1155,31 +1316,42 @@
     <!-- Main Content Column -->
     <div class="dash-main">
       <div class="dash-topbar">
-        <div class="d-flex align-items-center gap-2">
-          <button type="button" class="btn btn-sm btn-outline-primary d-lg-none rounded-3" onclick="toggleDashSidebar(true)">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button type="button" class="btn btn-sm btn-outline-primary d-lg-none rounded-3 d-inline-flex align-items-center justify-content-center" style="width:40px;height:40px;" onclick="toggleDashSidebar(true)" aria-label="เปิดเมนู">
             <i class="bi bi-list fs-5"></i>
           </button>
-          <div>
-            <h5 class="fw-bold mb-0" id="dashTopTitle">Dashboard สรุปรายวัน</h5>
-            <div class="text-muted small" id="dashTopSub">หน่วยกู้ชีพ อบต.พลับพลาไชย • เวร 12 ชม. (07:01–19:00 / 19:01–06:59)</div>
+          <div class="min-w-0">
+            <h5 class="fw-bold mb-0 text-truncate" id="dashTopTitle">สรุปรายวัน</h5>
+            <div class="text-muted small d-none d-sm-block text-truncate" id="dashTopSub">หน่วยกู้ชีพ อบต.พลับพลาไชย</div>
           </div>
         </div>
-        <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
           <span class="badge rounded-pill bg-danger tv-clock-pill" id="dashTvClock"><span class="live-pulse-dot" style="background:#fff;"></span>LIVE <span id="dashTvTime">--:--:--</span> (<span id="dashTvCountdown">60</span>s)</span>
-          <span class="btn-group btn-group-sm" title="ปรับขนาดตัวอักษร">
-            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAppFontScale(92)">ก-</button>
-            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAppFontScale(100)">ก</button>
-            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAppFontScale(112)">ก+</button>
-          </span>
-          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" id="dashTvModeBtn" onclick="toggleDashTvMode()" title="โหมดจอทีวีศูนย์สั่งการ (Esc เพื่อออก)">
-            <i class="bi bi-tv me-1"></i><span id="dashTvBtnLabel">โหมดจอทีวี</span>
+          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2 px-sm-3" id="dashTvModeBtn" onclick="toggleDashTvMode()" title="โหมดจอทีวีศูนย์สั่งการ (Esc เพื่อออก)">
+            <i class="bi bi-tv"></i><span class="d-none d-sm-inline ms-1" id="dashTvBtnLabel">จอทีวี</span>
           </button>
-          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="toggleVisualTheme()">
-            <i class="bi bi-palette-fill me-1"></i>ธีม
-          </button>
-          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="toggleDarkMode()">
-            <i class="bi bi-moon-stars-fill me-1" id="dashDarkBtnIcon"></i><span id="dashDarkBtnLabel">โหมดมืด</span>
-          </button>
+          <div class="display-menu-wrap">
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2 px-sm-3" onclick="toggleDisplayPopover('dashDisplayMenu', event)" title="ปรับหน้าจอ">
+              <i class="bi bi-sliders2"></i><span class="d-none d-sm-inline ms-1">ปรับหน้าจอ</span>
+            </button>
+            <div class="display-popover" id="dashDisplayMenu">
+              <div class="dp-title"><i class="bi bi-sliders2 me-1"></i>ปรับการแสดงผล</div>
+              <button type="button" class="dp-row" onclick="toggleDarkMode()">
+                <span><i class="bi bi-moon-stars-fill me-2" id="dashDarkBtnIcon"></i>โหมดหน้าจอ</span>
+                <span class="dp-pill" id="dashDarkBtnLabel">กลางวัน</span>
+              </button>
+              <button type="button" class="dp-row" onclick="toggleVisualTheme()">
+                <span><i class="bi bi-palette-fill me-2"></i>สไตล์ธีม</span>
+                <span class="dp-pill" id="dashThemeLabel">EMS</span>
+              </button>
+              <div class="small fw-semibold mt-2 mb-1">ขนาดตัวอักษร</div>
+              <div class="dp-fs-row">
+                <button type="button" class="dp-fs-btn" data-fs="92" onclick="setAppFontScale(92)">ก- เล็ก</button>
+                <button type="button" class="dp-fs-btn" data-fs="100" onclick="setAppFontScale(100)">ก ปกติ</button>
+                <button type="button" class="dp-fs-btn" data-fs="112" onclick="setAppFontScale(112)">ก+ ใหญ่</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="tv-countdown-bar"><div class="tv-countdown-fill" id="dashTvCountFill"></div></div>
@@ -1304,6 +1476,7 @@
               <button type="button" class="dash-qchip warn" id="dqchip-NOTE" onclick="setDashQuickChip('NOTE')">⚠️ มีหมายเหตุ / แจ้งปัญหา</button>
             </div>
 
+            <div class="d-md-none small text-muted mb-2"><i class="bi bi-arrows-expand-vertical me-1"></i>ปัดซ้าย-ขวาเพื่อดูคอลัมน์ทั้งหมด</div>
             <div class="rb-table-wrap" id="dashTableWrapper">
               <table class="rb-table">
                 <thead>
@@ -1355,6 +1528,7 @@
               <div class="col-md-6"><h6 class="fw-bold mb-0"><i class="bi bi-person-lines-fill text-success me-1"></i>ตารางสรุปชั่วโมงปฏิบัติงานรายบุคคล</h6></div>
               <div class="col-md-6 d-flex justify-content-md-end"><input type="text" id="monthlySearchInput" class="form-control form-control-sm" style="max-width:240px;" placeholder="ค้นหาชื่อเจ้าหน้าที่..." oninput="renderMonthlyTable()"></div>
             </div>
+            <div class="d-md-none small text-muted mb-2"><i class="bi bi-arrows-expand-vertical me-1"></i>ปัดซ้าย-ขวาเพื่อดูคอลัมน์ทั้งหมด</div>
             <div class="rb-table-wrap">
               <table class="rb-table">
                 <thead>
@@ -1396,16 +1570,19 @@
           </div>
 
           <div class="dash-panel">
-            <div class="thai-cal-grid mb-2">
-              <div class="cal-head cal-sun">อาทิตย์</div>
-              <div class="cal-head cal-mon">จันทร์</div>
-              <div class="cal-head cal-tue">อังคาร</div>
-              <div class="cal-head cal-wed">พุธ</div>
-              <div class="cal-head cal-thu">พฤหัสบดี</div>
-              <div class="cal-head cal-fri">ศุกร์</div>
-              <div class="cal-head cal-sat">เสาร์</div>
+            <div class="d-md-none small text-muted mb-2"><i class="bi bi-arrows-expand-vertical me-1"></i>ปัดซ้าย-ขวาเพื่อดูปฏิทินครบทุกวัน</div>
+            <div class="cal-scroll-wrap">
+              <div class="thai-cal-grid mb-2">
+                <div class="cal-head cal-sun">อาทิตย์</div>
+                <div class="cal-head cal-mon">จันทร์</div>
+                <div class="cal-head cal-tue">อังคาร</div>
+                <div class="cal-head cal-wed">พุธ</div>
+                <div class="cal-head cal-thu">พฤหัสบดี</div>
+                <div class="cal-head cal-fri">ศุกร์</div>
+                <div class="cal-head cal-sat">เสาร์</div>
+              </div>
+              <div class="thai-cal-grid" id="calGridBody"><div class="text-center text-muted py-4" style="grid-column:span 7;">กำลังโหลดปฏิทิน...</div></div>
             </div>
-            <div class="thai-cal-grid" id="calGridBody"><div class="text-center text-muted py-4" style="grid-column:span 7;">กำลังโหลดปฏิทิน...</div></div>
           </div>
 
           <!-- Trend Line Chart รายวันตลอดเดือน -->
@@ -1503,14 +1680,14 @@
   function stopDashTvMode() {
     document.body.classList.remove('dash-tv-mode');
     const lbl = document.getElementById('dashTvBtnLabel');
-    if (lbl) lbl.textContent = 'โหมดจอทีวี';
+    if (lbl) lbl.textContent = 'จอทีวี';
     if (dashTvTimer) { clearInterval(dashTvTimer); dashTvTimer = null; }
   }
   function toggleDashTvMode() {
     const on = !document.body.classList.contains('dash-tv-mode');
     if (on) {
       document.body.classList.add('dash-tv-mode');
-      document.getElementById('dashTvBtnLabel').textContent = 'ออกจากโหมดทีวี';
+      document.getElementById('dashTvBtnLabel').textContent = 'ออกจอทีวี';
       dashTvSecLeft = 60;
       updateDashTvClockText();
       document.getElementById('dashTvCountdown').textContent = '60';
@@ -1611,7 +1788,6 @@
     document.getElementById('cmpMonthA').value = ymPrev;
     document.getElementById('cmpMonthB').value = ymNow;
 
-
     // Event delegation สำหรับปุ่มดูรูปถ่ายทุกจุดใน Dashboard (รวมเวรข้ามวัน ตาราง และการ์ด)
     document.getElementById('dashboardSectionWrapper')?.addEventListener('click', e => {
       const btn = e.target.closest('.dash-photo-btn');
@@ -1684,10 +1860,10 @@
     dashMode = mode;
     toggleDashSidebar(false);
     const map = {
-      daily: { btn: 'tabDailyModeBtn', pane: 'dailyDashboardPane', title: 'Dashboard สรุปรายวัน' },
-      monthly: { btn: 'tabMonthlyModeBtn', pane: 'monthlyDashboardPane', title: 'สรุปการปฏิบัติงานรายเดือน & Excel' },
-      calendar: { btn: 'tabCalendarModeBtn', pane: 'calendarDashboardPane', title: 'ปฏิทินเวร 7 สีประจำวันของไทย' },
-      compare: { btn: 'tabCompareModeBtn', pane: 'compareDashboardPane', title: 'เปรียบเทียบผลการปฏิบัติงาน 2 เดือน' }
+      daily: { btn: 'tabDailyModeBtn', pane: 'dailyDashboardPane', title: 'สรุปรายวัน' },
+      monthly: { btn: 'tabMonthlyModeBtn', pane: 'monthlyDashboardPane', title: 'สรุปรายเดือน' },
+      calendar: { btn: 'tabCalendarModeBtn', pane: 'calendarDashboardPane', title: 'ปฏิทินเวร 7 สี' },
+      compare: { btn: 'tabCompareModeBtn', pane: 'compareDashboardPane', title: 'เปรียบเทียบ 2 เดือน' }
     };
     Object.keys(map).forEach(k => {
       document.getElementById(map[k].btn).classList.toggle('active', k === mode);
@@ -2171,7 +2347,6 @@
     let rawCapturedCanvas = null;
     let cameraStream = null;
     let currentFacingMode = 'user';
-    let lastCameraMode = 'live';
 
     const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
     const THAI_DAYS = ['วันอาทิตย์','วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์','วันเสาร์'];
@@ -2256,14 +2431,51 @@
       document.body.setAttribute('data-theme', localStorage.getItem(THEME_MODE_KEY) || 'ems');
       document.body.setAttribute('data-dark', localStorage.getItem(DARK_MODE_KEY) === 'true' ? 'true' : 'false');
       const fs = Number(localStorage.getItem('ems_plabplachai_font_scale') || 100);
-      document.documentElement.style.fontSize = (fs >= 85 && fs <= 120 ? fs : 100) + '%';
+      const safeFs = (fs >= 85 && fs <= 120 ? fs : 100);
+      document.documentElement.style.fontSize = safeFs + '%';
+      syncFontScaleButtons(safeFs);
       updateAppearanceButtons();
       updateSoundButton();
     }
+    function syncFontScaleButtons(pct) {
+      document.querySelectorAll('.dp-fs-btn[data-fs]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-fs')) === Number(pct));
+      });
+    }
+    function toggleDisplayPopover(menuId, evt) {
+      if (evt) evt.stopPropagation();
+      const target = document.getElementById(menuId);
+      if (!target) return;
+      const willOpen = !target.classList.contains('show');
+      document.querySelectorAll('.display-popover.show').forEach(el => el.classList.remove('show'));
+      if (willOpen) target.classList.add('show');
+    }
+    function toggleMobileMoreSheet(forceState) {
+      const sheet = document.getElementById('mobileMoreSheet');
+      const bd = document.getElementById('mbnSheetBackdrop');
+      const btn = document.getElementById('mbnMore');
+      if (!sheet || !bd) return;
+      const open = typeof forceState === 'boolean' ? forceState : !sheet.classList.contains('show');
+      sheet.classList.toggle('show', open);
+      bd.classList.toggle('show', open);
+      if (btn) btn.classList.toggle('active', open);
+    }
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.display-menu-wrap')) {
+        document.querySelectorAll('.display-popover.show').forEach(el => el.classList.remove('show'));
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.display-popover.show').forEach(el => el.classList.remove('show'));
+        toggleMobileMoreSheet(false);
+      }
+    });
     function setAppFontScale(pct) {
       const safe = [92, 100, 112].includes(Number(pct)) ? Number(pct) : 100;
       document.documentElement.style.fontSize = safe + '%';
       localStorage.setItem('ems_plabplachai_font_scale', String(safe));
+      syncFontScaleButtons(safe);
     }
     function isSoundEnabled() {
       const pref = localStorage.getItem('ems_plabplachai_sound');
@@ -2278,9 +2490,14 @@
     }
     function updateSoundButton() {
       const on = isSoundEnabled();
-      const ico = document.getElementById('soundIcon'), lbl = document.getElementById('soundLabel');
-      if (ico) ico.className = on ? 'bi bi-volume-up-fill text-warning' : 'bi bi-volume-mute-fill opacity-75';
-      if (lbl) lbl.textContent = on ? 'เสียงเปิด' : 'เสียงปิด';
+      ['soundIcon', 'soundIconMob', 'soundIconSheet'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = on ? 'bi bi-volume-up-fill text-primary me-2' : 'bi bi-volume-mute-fill text-muted me-2';
+      });
+      ['soundLabel', 'soundLabelMob', 'soundLabelSheet'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = on ? 'เปิด' : 'ปิด';
+      });
     }
     function playEmsSound(kind) {
       if (!isSoundEnabled()) return;
@@ -2323,16 +2540,15 @@
     function updateAppearanceButtons() {
       const theme = document.body.getAttribute('data-theme') || 'ems';
       const isDark = document.body.getAttribute('data-dark') === 'true';
-      const lbl = document.getElementById('themeToggleLabel');
-      const ico = document.getElementById('darkModeIcon');
-      const dLbl = document.getElementById('darkModeLabel');
-      const dashIco = document.getElementById('dashDarkBtnIcon');
-      const dashLbl = document.getElementById('dashDarkBtnLabel');
-      if (lbl) lbl.textContent = theme === 'glass' ? 'Glass' : 'EMS';
-      if (ico) ico.className = isDark ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
-      if (dLbl) dLbl.textContent = isDark ? 'กลางคืน' : 'กลางวัน';
-      if (dashIco) dashIco.className = isDark ? 'bi bi-sun-fill text-warning me-1' : 'bi bi-moon-stars-fill me-1';
-      if (dashLbl) dashLbl.textContent = isDark ? 'โหมดสว่าง' : 'โหมดมืด';
+      ['themeToggleLabel', 'themeToggleLabelMob', 'themeToggleLabelSheet', 'dashThemeLabel'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = theme === 'glass' ? 'Glass' : 'EMS';
+      });
+      ['darkModeIcon', 'darkModeIconMob', 'darkModeIconSheet', 'dashDarkBtnIcon'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.className = isDark ? 'bi bi-sun-fill text-warning me-2' : 'bi bi-moon-stars-fill me-2';
+      });
+      ['darkModeLabel', 'darkModeLabelMob', 'darkModeLabelSheet', 'dashDarkBtnLabel'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = isDark ? 'กลางคืน' : 'กลางวัน';
+      });
     }
 
     // =========================================================================
@@ -2367,7 +2583,6 @@
     document.addEventListener('DOMContentLoaded', () => {
       initAppearance();
       document.getElementById('currentYear').textContent = new Date().getFullYear() + 543;
-
 
       renderRecentNameChips();
       updateThaiDateTime();
@@ -2672,11 +2887,14 @@
       const vCheckin = document.getElementById('viewCheckin');
       const vHistory = document.getElementById('viewHistory');
       const dashWrap = document.getElementById('dashboardSectionWrapper');
+      const fallback = document.getElementById('localDashFallback');
 
       if (target !== 'form') closeCamera();
+      toggleMobileMoreSheet(false);
+      document.querySelectorAll('.display-popover.show').forEach(el => el.classList.remove('show'));
       if (target !== 'dashboard' && typeof stopDashTvMode === 'function') stopDashTvMode();
       ['navCheckinBtn', 'navHistoryBtn', 'navDashboardBtn'].forEach(id => document.getElementById(id)?.classList.remove('active'));
-      [vCheckin, vHistory].forEach(el => el?.classList.add('d-none'));
+      [vCheckin, vHistory, fallback].forEach(el => el?.classList.add('d-none'));
 
       if (target === 'dashboard') {
         document.getElementById('navDashboardBtn').classList.add('active');
@@ -2688,6 +2906,10 @@
           pills.classList.add('d-none');
           dashWrap.classList.remove('d-none');
           if (typeof onEnterDashboardTab === 'function') onEnterDashboardTab();
+        } else {
+          hero.classList.remove('d-none');
+          pills.classList.remove('d-none');
+          fallback?.classList.remove('d-none');
         }
       } else {
         document.body.classList.remove('dash-fullscreen-active');
@@ -2793,42 +3015,113 @@
     }
 
     // =========================================================================
-    // 9. Camera + Watermark
+    // 9. Camera + Watermark (Live Front/Rear Camera Only — No File Upload)
     // =========================================================================
-    async function openCamera() {
-      lastCameraMode = 'live'; closeCamera();
-      const stage = document.getElementById('cameraStage'); const video = document.getElementById('cameraPreview');
-      const buttons = document.getElementById('cameraButtons'); const capBtn = document.getElementById('captureBtn');
-      const swBtn = document.getElementById('switchCameraBtn');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Swal.fire({ icon: 'info', title: 'แนะนำใช้กล้องเครื่อง', confirmButtonText: 'เปิดกล้องเครื่อง' }).then(r => { if (r.isConfirmed) openNativeCamera(); });
-      try {
-        try { cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); }
-        catch (e) { cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); }
-        video.srcObject = cameraStream; stage.style.display = 'block'; document.getElementById('capturedImage').style.display = 'none';
-        buttons.classList.remove('d-none'); buttons.classList.add('d-flex'); capBtn.classList.remove('d-none'); swBtn.style.display = 'inline-block';
-        await video.play();
-      } catch (err) {
-        closeCamera();
-        Swal.fire({ icon: 'info', title: 'เปิดกล้องสดไม่ได้', text: 'ใช้ปุ่ม "กล้องเครื่อง / แนบรูป" แทนได้ทันที', showCancelButton: true, confirmButtonText: 'เปิดกล้องเครื่อง', cancelButtonText: 'ปิด' }).then(r => { if (r.isConfirmed) openNativeCamera(); });
+    function updateCameraButtonStates(activeMode) {
+      const fBtn = document.getElementById('frontCameraBtn');
+      const rBtn = document.getElementById('rearCameraBtn');
+      if (fBtn) {
+        fBtn.classList.toggle('btn-primary', activeMode === 'user');
+        fBtn.classList.toggle('btn-outline-primary', activeMode !== 'user');
+      }
+      if (rBtn) {
+        rBtn.classList.toggle('btn-success', activeMode === 'environment');
+        rBtn.classList.toggle('btn-outline-success', activeMode !== 'environment');
       }
     }
-    function openNativeCamera() { lastCameraMode = 'native'; closeCamera(); const inp = document.getElementById('nativeCameraInput'); inp.value = ''; inp.click(); }
-    function handleNativeCameraFile(event) {
-      const f = event.target.files && event.target.files[0]; if (!f) return;
-      if (!f.type || !f.type.startsWith('image/')) return Swal.fire('ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกไฟล์รูปภาพเท่านั้น', 'warning');
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          rawCapturedCanvas = createResizedCanvas(img, img.width, img.height, 800, 600);
-          refreshWatermarkedImage();
-          const b = document.getElementById('cameraButtons'); b.classList.remove('d-none'); b.classList.add('d-flex'); document.getElementById('captureBtn').classList.add('d-none');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(f);
+    function applyCameraStageMode(facing) {
+      const video = document.getElementById('cameraPreview');
+      const oval = document.getElementById('faceGuideOval');
+      const pill = document.getElementById('cameraModePill');
+      const label = document.getElementById('viewfinderLabel');
+      const isFront = facing !== 'environment';
+      if (video) video.classList.toggle('mirror-front', isFront);
+      if (oval) oval.classList.toggle('d-none', !isFront);
+      if (pill) pill.innerHTML = `<i class="bi bi-record-circle-fill text-danger me-1"></i>${isFront ? 'กล้องหน้า' : 'กล้องหลัง'}`;
+      if (label) {
+        label.innerHTML = isFront
+          ? '<i class="bi bi-person-bounding-box me-1"></i>จัดใบหน้าให้อยู่ในกรอบ'
+          : '<i class="bi bi-camera-fill me-1"></i>โหมดกล้องหลัง • เล็งภาพให้ชัดเจน';
+      }
     }
-    function toggleCameraFacing() { currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user'; openCamera(); }
+    function showCameraBlockedAlert(err) {
+      const isInApp = /Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent || '');
+      const isDenied = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError' || err.name === 'SecurityError');
+      const shareUrl = window.location.href;
+      let htmlMsg = '<div class="small text-start">ระบบอนุญาตให้บันทึกภาพจาก<strong>กล้องหน้าหรือกล้องหลังแบบถ่ายสดเท่านั้น</strong> (ไม่รองรับการเลือกรูปจากเครื่อง)<br><br>';
+      if (isInApp) {
+        htmlMsg += '📱 <strong>ตรวจพบว่าเปิดผ่านแอปแชท (เช่น LINE):</strong> กรุณากดปุ่มจุด 3 จุดมุมหน้าจอ แล้วเลือก <b>"เปิดด้วย Chrome / Safari"</b> เพื่อใช้งานกล้องสดครับ</div>';
+      } else if (isDenied) {
+        htmlMsg += '🔒 <strong>เบราว์เซอร์ยังไม่ได้รับสิทธิ์กล้อง:</strong> กรุณากดไอคอนรูปกุญแจ/ตั้งค่าข้างแถบ URL แล้วเลือก <b>อนุญาต (Allow)</b> สำหรับกล้อง จากนั้นลองกดเปิดกล้องอีกครั้งครับ</div>';
+      } else {
+        htmlMsg += '📷 ไม่พบกล้องหรืออุปกรณ์ไม่อนุญาตให้เข้าถึงกล้องสด กรุณาเปิดผ่าน <b>Chrome (Android)</b> หรือ <b>Safari (iOS)</b> และอนุญาตสิทธิ์กล้องครับ</div>';
+      }
+      Swal.fire({
+        icon: 'warning',
+        title: 'ไม่สามารถเปิดกล้องสดได้',
+        html: htmlMsg,
+        showCancelButton: true,
+        confirmButtonText: '<i class="bi bi-clipboard me-1"></i>คัดลอกลิงก์เปิดในเบราว์เซอร์',
+        cancelButtonText: 'ปิด'
+      }).then(r => {
+        if (r.isConfirmed && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(() => {
+            Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'คัดลอกลิงก์แล้ว นำไปวางใน Chrome / Safari ได้เลย', showConfirmButton: false, timer: 2400 });
+          }).catch(() => {});
+        }
+      });
+    }
+    async function openCamera(requestedFacing) {
+      if (requestedFacing === 'user' || requestedFacing === 'environment') {
+        currentFacingMode = requestedFacing;
+      }
+      closeCamera();
+      const stage = document.getElementById('cameraStage'); const video = document.getElementById('cameraPreview');
+      const buttons = document.getElementById('cameraButtons'); const capBtn = document.getElementById('captureBtn');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showCameraBlockedAlert(null);
+      }
+      let fellBackToSingleCam = false;
+      try {
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { exact: currentFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false
+          });
+        } catch (e1) {
+          if (e1 && (e1.name === 'NotAllowedError' || e1.name === 'PermissionDeniedError' || e1.name === 'SecurityError')) throw e1;
+          try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+              audio: false
+            });
+          } catch (e2) {
+            if (e2 && (e2.name === 'NotAllowedError' || e2.name === 'PermissionDeniedError' || e2.name === 'SecurityError')) throw e2;
+            fellBackToSingleCam = true;
+            cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          }
+        }
+        const track = cameraStream.getVideoTracks && cameraStream.getVideoTracks()[0];
+        const actualFacing = (track && typeof track.getSettings === 'function' && track.getSettings().facingMode) || '';
+        const effectiveFacing = (actualFacing === 'user' || actualFacing === 'environment') ? actualFacing : currentFacingMode;
+        if (actualFacing && actualFacing !== currentFacingMode) fellBackToSingleCam = true;
+        currentFacingMode = effectiveFacing;
+
+        video.srcObject = cameraStream;
+        applyCameraStageMode(effectiveFacing);
+        updateCameraButtonStates(effectiveFacing);
+        stage.style.display = 'block';
+        document.getElementById('capturedImage').style.display = 'none';
+        buttons.classList.remove('d-none'); buttons.classList.add('d-flex'); capBtn.classList.remove('d-none');
+        await video.play();
+        if (fellBackToSingleCam) {
+          Swal.fire({ toast: true, position: 'top-end', icon: 'info', title: 'อุปกรณ์นี้มีกล้องเดียว กำลังเปิดกล้องที่มีอยู่', showConfirmButton: false, timer: 2000 });
+        }
+      } catch (err) {
+        closeCamera();
+        showCameraBlockedAlert(err);
+      }
+    }
     function captureImage() {
       const v = document.getElementById('cameraPreview');
       if (!cameraStream || v.readyState < 2 || v.videoWidth === 0) return Swal.fire('กล้องยังไม่พร้อม', 'รอสักครู่แล้วกดใหม่', 'warning');
@@ -2842,10 +3135,11 @@
     function closeCamera() {
       if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
       const v = document.getElementById('cameraPreview'); if (v) v.srcObject = null;
-      document.getElementById('cameraStage').style.display = 'none'; document.getElementById('switchCameraBtn').style.display = 'none';
+      document.getElementById('cameraStage').style.display = 'none';
+      updateCameraButtonStates(null);
       if (!document.getElementById('imageData').value) { const b = document.getElementById('cameraButtons'); b.classList.remove('d-flex'); b.classList.add('d-none'); }
     }
-    function retakeImage() { rawCapturedCanvas = null; document.getElementById('imageData').value = ''; document.getElementById('capturedImage').style.display = 'none'; updateCheckinStepper(); lastCameraMode === 'native' ? openNativeCamera() : openCamera(); }
+    function retakeImage() { rawCapturedCanvas = null; document.getElementById('imageData').value = ''; document.getElementById('capturedImage').style.display = 'none'; updateCheckinStepper(); openCamera(currentFacingMode); }
     function clearPhotoOrCloseCamera() {
       if (document.getElementById('imageData').value) {
         resetCameraUI();
@@ -3059,11 +3353,50 @@
       box.querySelectorAll('.hist-photo-btn').forEach(b => b.addEventListener('click', () => previewDrivePhoto(b.getAttribute('data-url'), b.getAttribute('data-title'))));
     }
   </script>
-  <!-- แถบนำทางล่างสำหรับมือถือ (< 768px) -->
+  <!-- เมนูลัด "เมนูอื่น" สำหรับมือถือ (< 768px) -->
+  <div id="mbnSheetBackdrop" class="mbn-sheet-backdrop" onclick="toggleMobileMoreSheet(false)"></div>
+  <div id="mobileMoreSheet" class="mbn-more-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+      <span class="fw-bold small"><i class="bi bi-grid-fill text-primary me-1"></i>เมนูอื่น ๆ</span>
+      <button type="button" class="btn btn-sm btn-link text-muted p-0" onclick="toggleMobileMoreSheet(false)" aria-label="ปิด"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <a href="./report.html" class="mbn-sheet-link" id="mbnReportLink">
+      <span class="mbn-sheet-ico" style="background:linear-gradient(135deg,#ec4899,#e11d48);"><i class="bi bi-file-earmark-text-fill"></i></span>
+      <div><div>รายงานราชการ A4</div><div class="small text-muted fw-normal">พิมพ์ / ส่งออก Excel & Word</div></div>
+    </a>
+    <a href="./admin.html" class="mbn-sheet-link" id="mbnAdminLink">
+      <span class="mbn-sheet-ico" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);"><i class="bi bi-gear-fill"></i></span>
+      <div><div>ศูนย์ผู้ดูแลระบบ (Admin)</div><div class="small text-muted fw-normal">บุคลากร เช็กลิสต์ ตั้งค่าระบบ</div></div>
+    </a>
+    <div class="pt-2 mt-2 border-top">
+      <div class="dp-title mb-2"><i class="bi bi-sliders2 me-1"></i>ปรับการแสดงผล</div>
+      <button type="button" class="dp-row" onclick="toggleDarkMode()">
+        <span><i class="bi bi-moon-stars-fill me-2" id="darkModeIconSheet"></i>โหมดหน้าจอ</span>
+        <span class="dp-pill" id="darkModeLabelSheet">กลางวัน</span>
+      </button>
+      <button type="button" class="dp-row" onclick="toggleVisualTheme()">
+        <span><i class="bi bi-palette-fill me-2"></i>สไตล์ธีม</span>
+        <span class="dp-pill" id="themeToggleLabelSheet">EMS</span>
+      </button>
+      <button type="button" class="dp-row" onclick="toggleSoundMode()">
+        <span><i class="bi bi-volume-up-fill me-2" id="soundIconSheet"></i>เสียงแจ้งเตือน</span>
+        <span class="dp-pill" id="soundLabelSheet">เปิด</span>
+      </button>
+      <div class="small fw-semibold mt-2 mb-1">ขนาดตัวอักษร</div>
+      <div class="dp-fs-row">
+        <button type="button" class="dp-fs-btn" data-fs="92" onclick="setAppFontScale(92)">ก- เล็ก</button>
+        <button type="button" class="dp-fs-btn" data-fs="100" onclick="setAppFontScale(100)">ก ปกติ</button>
+        <button type="button" class="dp-fs-btn" data-fs="112" onclick="setAppFontScale(112)">ก+ ใหญ่</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- แถบนำทางล่าง 4 ช่องสำหรับมือถือ (< 768px) -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav visible">
     <button type="button" class="mbn-btn active" id="mbnForm" onclick="switchView('form')"><i class="bi bi-geo-alt-fill"></i><span>ลงเวลา</span></button>
     <button type="button" class="mbn-btn" id="mbnHistory" onclick="switchView('history')"><i class="bi bi-clock-history"></i><span>ประวัติ</span></button>
-    <button type="button" class="mbn-btn" id="mbnDash" onclick="switchView('dashboard')"><i class="bi bi-speedometer2"></i><span>Dashboard</span></button>
+    <button type="button" class="mbn-btn" id="mbnDash" onclick="switchView('dashboard')"><i class="bi bi-speedometer2"></i><span>ผู้บริหาร</span></button>
+    <button type="button" class="mbn-btn" id="mbnMore" onclick="toggleMobileMoreSheet()"><i class="bi bi-grid-fill"></i><span>เมนูอื่น</span></button>
   </nav>
 </body>
 </html>

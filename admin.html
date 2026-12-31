@@ -45,7 +45,42 @@
       --input-bg: #0f172a; --text-main: #f1f5f9; --text-muted: #94a3b8;
     }
     * { font-family: 'Prompt', 'Sarabun', sans-serif; box-sizing: border-box; }
-    body { background-color: var(--bg-surface); background-image: var(--bg-gradient); background-attachment: fixed; color: var(--text-main); margin: 0; min-height: 100vh; }
+    body { background-color: var(--bg-surface); background-image: var(--bg-gradient); background-attachment: fixed; color: var(--text-main); margin: 0; min-height: 100vh; line-height: 1.55; }
+    p, td, th, .form-control, .form-select, .small, small { font-family: 'Sarabun', 'Prompt', sans-serif; }
+
+    /* Unified Display Settings Popover (⚙️ ปรับหน้าจอ) */
+    .display-menu-wrap { position: relative; display: inline-block; }
+    .display-popover {
+      position: absolute; top: calc(100% + 8px); right: 0; z-index: 1060;
+      width: 252px; border-radius: 16px; padding: 12px;
+      background: #ffffff; color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+      display: none; text-align: left;
+    }
+    .display-popover.show { display: block; }
+    @media (max-width: 575px) {
+      .display-popover {
+        position: fixed; top: 62px; right: 12px; left: auto;
+        width: min(280px, calc(100vw - 24px));
+      }
+      #staffSearchInput, #chkPosFilter, #chkSearchInput { max-width: 100% !important; width: 100% !important; }
+    }
+    body[data-dark="true"] .display-popover { background: #1e293b; color: #f1f5f9; border-color: rgba(148, 163, 184, 0.28); box-shadow: 0 16px 36px rgba(0,0,0,0.52); }
+    .dp-title { font-size: 0.74rem; font-weight: 600; color: #64748b; margin-bottom: 8px; }
+    body[data-dark="true"] .dp-title { color: #94a3b8; }
+    .dp-row {
+      width: 100%; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(148, 163, 184, 0.08);
+      color: inherit; border-radius: 11px; padding: 9px 12px; font-size: 0.84rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; margin-bottom: 7px;
+    }
+    .dp-row:hover { background: rgba(14, 165, 233, 0.14); }
+    .dp-pill { font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 50px; background: rgba(14, 165, 233, 0.16); color: #0284c7; }
+    body[data-dark="true"] .dp-pill { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    .dp-fs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .dp-fs-btn { border: 1px solid rgba(148, 163, 184, 0.30); background: transparent; color: inherit; border-radius: 10px; padding: 7px 0; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .dp-fs-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
 
     body[data-dark="true"] .form-control, body[data-dark="true"] .form-select { background-color: var(--input-bg); border-color: rgba(148,163,184,0.26); color: var(--text-main); }
     body[data-dark="true"] .form-select option { background-color: #0f172a; color: #f1f5f9; }
@@ -64,24 +99,28 @@
     .pin-card { background: #ffffff; color: #0f172a; border-radius: 22px; padding: 34px 26px; max-width: 410px; width: 100%; box-shadow: 0 18px 40px rgba(0,0,0,0.28); text-align: center; }
     .pin-input { font-size: 1.5rem; letter-spacing: 6px; text-align: center; font-weight: 700; border-radius: 12px; padding: 12px; }
 
-    /* Layout A: Civic Navy Sidebar 260px */
+    /* Layout A: Civic Navy Sidebar 248px */
     .admin-shell { display: flex; min-height: 100vh; width: 100%; }
     .admin-sidebar {
-      width: 260px; flex-shrink: 0;
+      width: 248px; flex-shrink: 0;
       background: linear-gradient(180deg, #0f172a 0%, #13203c 65%, #0f172a 100%);
       color: #e2e8f0; display: flex; flex-direction: column;
       position: sticky; top: 0; height: 100vh; z-index: 1040;
       box-shadow: 6px 0 24px rgba(15, 23, 42, 0.25); transition: transform 0.25s ease;
     }
-    .sb-brand { padding: 20px 18px; border-bottom: 1px solid rgba(148,163,184,0.16); }
-    .sb-emblem { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #0ea5e9, #2563eb); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: 0 6px 16px rgba(14,165,233,0.4); }
-    .sb-menu { padding: 14px 12px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .sb-brand { padding: 18px 16px; border-bottom: 1px solid rgba(148,163,184,0.16); }
+    .sb-emblem { width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0; background: linear-gradient(135deg, #0ea5e9, #2563eb); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 6px 16px rgba(14,165,233,0.4); }
+    .sb-close-btn { margin-left: auto; border: 1px solid rgba(148,163,184,0.28); background: rgba(255,255,255,0.08); color: #e2e8f0; width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .sb-menu { padding: 12px 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .sb-label { font-size: 0.7rem; letter-spacing: 0.8px; color: #64748b; padding: 6px 12px 2px; font-weight: 600; }
     .admin-tab-btn {
       border: none; width: 100%; text-align: left; background: transparent; color: #cbd5e1;
-      border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; font-weight: 500;
-      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; transition: all 0.2s ease;
+      border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
+      transition: all 0.2s ease; white-space: nowrap;
     }
+    .admin-tab-btn .sb-ico { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.08); display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+    .admin-tab-btn.active .sb-ico { background: rgba(8,47,73,0.16); color: #082f49; }
     .admin-tab-btn:hover { background: rgba(255,255,255,0.08); color: #ffffff; }
     .admin-tab-btn.active {
       background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%);
@@ -99,6 +138,8 @@
     .admin-content { padding: 22px; max-width: 1320px; width: 100%; margin: 0 auto; }
 
     .admin-panel { background: var(--card-bg); backdrop-filter: var(--card-backdrop); border: 1px solid var(--card-border); border-radius: 18px; padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); }
+    .pin-sheet-notice { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; border-radius: 12px; padding: 10px 14px; font-size: 0.82rem; line-height: 1.55; }
+    body[data-dark="true"] .pin-sheet-notice { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.38); color: #fde68a; }
 
     /* Gradient KPI Cards */
     .admin-kpi { border-radius: 18px; padding: 18px; color: #ffffff; position: relative; overflow: hidden; height: 100%; box-shadow: 0 8px 20px rgba(15,23,42,0.14); }
@@ -127,9 +168,16 @@
     body[data-dark="true"] .pt-indigo { background: rgba(79,70,229,0.14); } body[data-dark="true"] .pt-slate { background: rgba(148,163,184,0.10); }
 
     @media (max-width: 991px) {
-      .admin-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+      .admin-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); width: 272px; }
       .admin-sidebar.open { transform: translateX(0); }
-      .admin-content { padding: 14px; }
+      .admin-topbar { padding: 10px 14px; }
+      .admin-content { padding: 14px 12px; }
+      .admin-panel { padding: 16px 14px; }
+      .admin-kpi { padding: 14px; }
+    }
+    @media (max-width: 767px) {
+      .form-control-sm, .form-select-sm { min-height: 40px; font-size: 0.92rem; }
+      .rb-table .btn-sm { min-height: 32px; min-width: 32px; }
     }
 
     /* Custom Scrollbar */
@@ -157,7 +205,6 @@
   </style>
 </head>
 <body data-theme="ems" data-dark="false">
-
 
   <!-- PIN Gate -->
   <div id="adminPinGate" class="pin-gate-wrapper">
@@ -193,27 +240,28 @@
     <div class="sb-backdrop" id="admSbBackdrop" onclick="toggleAdmSidebar(false)"></div>
 
     <aside class="admin-sidebar" id="admSidebar">
-      <div class="sb-brand d-flex align-items-center gap-3">
+      <div class="sb-brand d-flex align-items-center gap-2">
         <div class="sb-emblem"><i class="bi bi-gear-wide-connected text-white"></i></div>
-        <div>
-          <div class="fw-bold text-white" style="font-size:0.96rem;">EMS Admin</div>
-          <div class="text-info" style="font-size:0.72rem;">อบต.พลับพลาไชย</div>
+        <div class="min-w-0">
+          <div class="fw-bold text-white text-truncate" style="font-size:0.95rem;">ผู้ดูแลระบบ</div>
+          <div class="text-info text-truncate" style="font-size:0.72rem;">อบต.พลับพลาไชย</div>
         </div>
+        <button type="button" class="sb-close-btn d-lg-none" onclick="toggleAdmSidebar(false)" aria-label="ปิดเมนู"><i class="bi bi-x-lg"></i></button>
       </div>
 
       <div class="sb-menu">
-        <div class="sb-label">เมนูจัดการระบบ</div>
-        <button type="button" class="admin-tab-btn active" id="tabBtn-overview" onclick="switchAdminTab('overview')"><i class="bi bi-grid-1x2-fill"></i> ภาพรวมระบบ</button>
-        <button type="button" class="admin-tab-btn" id="tabBtn-staff" onclick="switchAdminTab('staff')"><i class="bi bi-people-fill"></i> จัดการบุคลากร</button>
-        <button type="button" class="admin-tab-btn" id="tabBtn-checklists" onclick="switchAdminTab('checklists')"><i class="bi bi-clipboard2-check-fill"></i> เช็กลิสต์ตามตำแหน่ง</button>
-        <button type="button" class="admin-tab-btn" id="tabBtn-settings" onclick="switchAdminTab('settings')"><i class="bi bi-sliders"></i> ตั้งค่า / Telegram / PIN</button>
-        <button type="button" class="admin-tab-btn" id="tabBtn-attendance" onclick="switchAdminTab('attendance')"><i class="bi bi-clock-history"></i> จัดการเวร / ปิดเวรค้าง <span class="sb-badge bg-warning text-dark d-none" id="sbBadgeUnclosed">0</span></button>
-        <button type="button" class="admin-tab-btn" id="tabBtn-maintenance" onclick="switchAdminTab('maintenance')"><i class="bi bi-wrench-adjustable-circle-fill"></i> บำรุงรักษา (เฟส 5)</button>
+        <div class="sb-label">จัดการระบบ</div>
+        <button type="button" class="admin-tab-btn active" id="tabBtn-overview" onclick="switchAdminTab('overview')"><span class="sb-ico"><i class="bi bi-grid-1x2-fill"></i></span> ภาพรวม</button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-staff" onclick="switchAdminTab('staff')"><span class="sb-ico"><i class="bi bi-people-fill"></i></span> บุคลากร</button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-checklists" onclick="switchAdminTab('checklists')"><span class="sb-ico"><i class="bi bi-clipboard2-check-fill"></i></span> เช็กลิสต์</button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-settings" onclick="switchAdminTab('settings')"><span class="sb-ico"><i class="bi bi-sliders"></i></span> ตั้งค่าระบบ</button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-attendance" onclick="switchAdminTab('attendance')"><span class="sb-ico"><i class="bi bi-clock-history"></i></span> จัดการเวร <span class="sb-badge bg-warning text-dark d-none" id="sbBadgeUnclosed">0</span></button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-maintenance" onclick="switchAdminTab('maintenance')"><span class="sb-ico"><i class="bi bi-wrench-adjustable-circle-fill"></i></span> บำรุงรักษา</button>
 
-        <div class="sb-label mt-3">สลับหน้าหลัก</div>
-        <a href="./index.html" class="admin-tab-btn" id="admLinkForm"><i class="bi bi-geo-alt-fill text-info"></i> หน้าลงเวลา</a>
-        <a href="./index.html?page=dashboard" class="admin-tab-btn" id="admLinkDash"><i class="bi bi-speedometer2 text-primary"></i> Dashboard ผู้บริหาร</a>
-        <a href="./report.html" class="admin-tab-btn" id="admLinkReport"><i class="bi bi-printer-fill text-warning"></i> รายงานราชการ A4</a>
+        <div class="sb-label mt-3">สลับหน้า</div>
+        <a href="./index.html" class="admin-tab-btn" id="admLinkForm"><span class="sb-ico text-info"><i class="bi bi-geo-alt-fill"></i></span> ลงเวลา</a>
+        <a href="./index.html?page=dashboard" class="admin-tab-btn" id="admLinkDash"><span class="sb-ico text-primary"><i class="bi bi-speedometer2"></i></span> ผู้บริหาร</a>
+        <a href="./report.html" class="admin-tab-btn" id="admLinkReport"><span class="sb-ico text-warning"><i class="bi bi-printer-fill"></i></span> รายงาน A4</a>
       </div>
 
       <div class="sb-footer">
@@ -227,21 +275,34 @@
 
     <div class="admin-main">
       <div class="admin-topbar">
-        <div class="d-flex align-items-center gap-2">
-          <button type="button" class="btn btn-sm btn-outline-primary d-lg-none rounded-3" onclick="toggleAdmSidebar(true)"><i class="bi bi-list fs-5"></i></button>
-          <div>
-            <h5 class="fw-bold mb-0" id="admTopTitle">ภาพรวมระบบผู้ดูแล</h5>
-            <div class="text-muted small">หน่วยกู้ชีพ อบต.พลับพลาไชย • เวร 12 ชม. (07:01–19:00 / 19:01–06:59)</div>
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button type="button" class="btn btn-sm btn-outline-primary d-lg-none rounded-3 d-inline-flex align-items-center justify-content-center" style="width:40px;height:40px;" onclick="toggleAdmSidebar(true)" aria-label="เปิดเมนู"><i class="bi bi-list fs-5"></i></button>
+          <div class="min-w-0">
+            <h5 class="fw-bold mb-0 text-truncate" id="admTopTitle">ภาพรวมระบบ</h5>
+            <div class="text-muted small d-none d-sm-block text-truncate">หน่วยกู้ชีพ อบต.พลับพลาไชย</div>
           </div>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-          <span class="btn-group btn-group-sm" title="ปรับขนาดตัวอักษร">
-            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAdmFontScale(92)">ก-</button>
-            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAdmFontScale(100)">ก</button>
-            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAdmFontScale(112)">ก+</button>
-          </span>
-          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="toggleAdmTheme()"><i class="bi bi-palette-fill me-1"></i>ธีม</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="toggleAdminDark()"><i class="bi bi-moon-stars-fill" id="adminDarkIcon"></i></button>
+        <div class="display-menu-wrap flex-shrink-0">
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2 px-sm-3" onclick="toggleAdmDisplayPopover(event)" title="ปรับหน้าจอ">
+            <i class="bi bi-sliders2"></i><span class="d-none d-sm-inline ms-1">ปรับหน้าจอ</span>
+          </button>
+          <div class="display-popover" id="admDisplayMenu">
+            <div class="dp-title"><i class="bi bi-sliders2 me-1"></i>ปรับการแสดงผล</div>
+            <button type="button" class="dp-row" onclick="toggleAdminDark()">
+              <span><i class="bi bi-moon-stars-fill me-2" id="adminDarkIcon"></i>โหมดหน้าจอ</span>
+              <span class="dp-pill" id="adminDarkLabel">กลางวัน</span>
+            </button>
+            <button type="button" class="dp-row" onclick="toggleAdmTheme()">
+              <span><i class="bi bi-palette-fill me-2"></i>สไตล์ธีม</span>
+              <span class="dp-pill" id="adminThemeLabel">EMS</span>
+            </button>
+            <div class="small fw-semibold mt-2 mb-1">ขนาดตัวอักษร</div>
+            <div class="dp-fs-row">
+              <button type="button" class="dp-fs-btn" data-fs="92" onclick="setAdmFontScale(92)">ก- เล็ก</button>
+              <button type="button" class="dp-fs-btn" data-fs="100" onclick="setAdmFontScale(100)">ก ปกติ</button>
+              <button type="button" class="dp-fs-btn" data-fs="112" onclick="setAdmFontScale(112)">ก+ ใหญ่</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="rainbow-accent-bar"></div>
@@ -281,11 +342,12 @@
           <div class="admin-panel border-top border-4 border-primary">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <h5 class="fw-bold mb-0"><i class="bi bi-people-fill text-primary me-1"></i>จัดการรายชื่อเจ้าหน้าที่ (ชีต name)</h5>
-              <div class="d-flex gap-2">
+              <div class="d-flex flex-wrap gap-2">
                 <input type="text" id="staffSearchInput" class="form-control form-control-sm" style="max-width:220px;" placeholder="ค้นหาชื่อ / ตำแหน่ง..." oninput="renderStaffTable()">
-                <button type="button" class="btn btn-sm btn-success rounded-pill px-3" onclick="openStaffModal(null)"><i class="bi bi-person-plus-fill me-1"></i>เพิ่มเจ้าหน้าที่</button>
+                <button type="button" class="btn btn-sm btn-success rounded-pill px-3 text-nowrap" onclick="openStaffModal(null)"><i class="bi bi-person-plus-fill me-1"></i>เพิ่มเจ้าหน้าที่</button>
               </div>
             </div>
+            <div class="d-md-none small text-muted mb-2"><i class="bi bi-arrows-expand-vertical me-1"></i>ปัดซ้าย-ขวาเพื่อดูคอลัมน์ทั้งหมด</div>
             <div class="rb-wrap">
               <table class="rb-table">
                 <thead><tr><th class="rh-slate text-center">#</th><th class="rh-blue">ชื่อ-นามสกุล</th><th class="rh-purple">ตำแหน่ง / ชุดปฏิบัติการ</th><th class="rh-orange">หน้าที่หลัก</th><th class="rh-emerald text-center">สถานะ</th><th class="rh-pink text-center">จัดการ</th></tr></thead>
@@ -308,9 +370,10 @@
                   <option value="ALL">ทุกตำแหน่ง</option>
                 </select>
                 <input type="text" id="chkSearchInput" class="form-control form-control-sm" style="max-width:200px;" placeholder="ค้นหารายการเช็กลิสต์..." oninput="renderChecklistsTable()">
-                <button type="button" class="btn btn-sm btn-success rounded-pill px-3" onclick="openChecklistModal(null)"><i class="bi bi-plus-circle-fill me-1"></i>เพิ่มรายการเช็กลิสต์</button>
+                <button type="button" class="btn btn-sm btn-success rounded-pill px-3 text-nowrap" onclick="openChecklistModal(null)"><i class="bi bi-plus-circle-fill me-1"></i>เพิ่มรายการเช็กลิสต์</button>
               </div>
             </div>
+            <div class="d-md-none small text-muted mb-2"><i class="bi bi-arrows-expand-vertical me-1"></i>ปัดซ้าย-ขวาเพื่อดูคอลัมน์ทั้งหมด</div>
             <div class="rb-wrap">
               <table class="rb-table">
                 <thead><tr><th class="rh-slate text-center">#</th><th class="rh-purple">ตำแหน่ง</th><th class="rh-blue">รายการเช็กลิสต์ความพร้อมรถ / อุปกรณ์</th><th class="rh-emerald text-center">สถานะ</th><th class="rh-pink text-center">จัดการ</th></tr></thead>
@@ -351,11 +414,15 @@
           </form>
 
           <div class="admin-panel border-start border-4 border-warning">
-            <h6 class="fw-bold mb-3"><i class="bi bi-key-fill text-warning me-1"></i>เปลี่ยนรหัส PIN ผู้บริหาร (SHA-256 + Salt)</h6>
+            <h6 class="fw-bold mb-2"><i class="bi bi-key-fill text-warning me-1"></i>เปลี่ยนรหัส PIN ผู้บริหาร (ดึงจากชีต data_list ช่อง B3)</h6>
+            <div class="pin-sheet-notice mb-3">
+              <div><i class="bi bi-file-earmark-spreadsheet-fill me-1"></i><strong>คู่มือ:</strong> ระบบดึงรหัส PIN ผู้บริหารโดยตรงจากชีต <code>data_list</code> ช่อง <code>B3</code> — สามารถแก้ไขผ่านฟอร์มด้านล่างนี้ หรือเปิดแก้ไขโดยตรงใน Google Sheet ช่อง <code>B3</code> ได้ทันที (มีผลทันที และรองรับเลข <code>0</code> นำหน้า)</div>
+              <div class="mt-1 opacity-90"><i class="bi bi-shield-lock-fill me-1"></i><strong>ข้อควรระวังความปลอดภัย:</strong> ควรจำกัดสิทธิ์แชร์ไฟล์ Google Sheet นี้เฉพาะผู้ดูแลระบบ/ผู้บริหาร และป้องกันหรือซ่อนชีต <code>data_list</code> ไว้เสมอ</div>
+            </div>
             <form id="changePinForm" class="row g-2 align-items-end">
               <div class="col-md-4"><label class="form-label small">รหัส PIN ใหม่</label><input type="password" id="newPinInput" class="form-control form-control-sm" minlength="4" maxlength="20" required></div>
               <div class="col-md-4"><label class="form-label small">ยืนยันรหัส PIN ใหม่</label><input type="password" id="confirmPinInput" class="form-control form-control-sm" minlength="4" maxlength="20" required></div>
-              <div class="col-md-4"><button type="submit" class="btn btn-warning text-dark fw-semibold btn-sm w-100 py-2 rounded-pill">อัปเดตรหัส PIN</button></div>
+              <div class="col-md-4"><button type="submit" class="btn btn-warning text-dark fw-semibold btn-sm w-100 py-2 rounded-pill">อัปเดตรหัส PIN ลงชีต B3</button></div>
             </form>
           </div>
         </section>
@@ -372,8 +439,9 @@
               <div class="col-md-4"><h6 class="fw-bold mb-0"><i class="bi bi-table text-primary me-1"></i>ประวัติการลงเวลา (แก้ไข / ลบ)</h6></div>
               <div class="col-6 col-md-3"><input type="date" id="attDateFilter" class="form-control form-control-sm" onchange="loadAttendanceAdmin()"></div>
               <div class="col-6 col-md-3"><input type="text" id="attKeyword" class="form-control form-control-sm" placeholder="ค้นหาชื่อ / หมายเหตุ..."></div>
-              <div class="col-md-2 d-flex gap-1"><button type="button" class="btn btn-sm btn-primary flex-fill rounded-pill" onclick="loadAttendanceAdmin()">ค้นหา</button><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="document.getElementById('attDateFilter').value='';loadAttendanceAdmin();">ทั้งหมด</button></div>
+              <div class="col-md-2 d-flex gap-1"><button type="button" class="btn btn-sm btn-primary flex-fill rounded-pill" onclick="loadAttendanceAdmin()">ค้นหา</button><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="document.getElementById('attDateFilter').value='';document.getElementById('attKeyword').value='';loadAttendanceAdmin();">ทั้งหมด</button></div>
             </div>
+            <div class="d-md-none small text-muted mb-2"><i class="bi bi-arrows-expand-vertical me-1"></i>ปัดซ้าย-ขวาเพื่อดูคอลัมน์ทั้งหมด</div>
             <div class="rb-wrap"><table class="rb-table"><thead><tr><th class="rh-slate">วันที่ / เวลา</th><th class="rh-blue">ชื่อ-นามสกุล</th><th class="rh-purple">ประเภท / กะ</th><th class="rh-emerald">หน้าที่</th><th class="rh-orange">เช็กลิสต์ / หมายเหตุ</th><th class="rh-indigo">ระยะเวลา</th><th class="rh-pink text-center">จัดการ</th></tr></thead><tbody id="attTableBody"><tr><td colspan="7" class="text-center text-muted py-4">กำลังโหลด...</td></tr></tbody></table></div>
           </div>
         </section>
@@ -448,7 +516,9 @@
       attEditModal = new bootstrap.Modal(document.getElementById('attEditModal'));
       lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
       const savedFs = Number(localStorage.getItem('ems_plabplachai_font_scale') || 100);
-      document.documentElement.style.fontSize = (savedFs >= 85 && savedFs <= 120 ? savedFs : 100) + '%';
+      const safeFs = (savedFs >= 85 && savedFs <= 120 ? savedFs : 100);
+      document.documentElement.style.fontSize = safeFs + '%';
+      syncAdmFontScaleBtns(safeFs);
       document.getElementById('archiveYearInput').value = new Date().getFullYear() - 1;
       const saved = sessionStorage.getItem(PIN_STORAGE_KEY);
       if (saved) verifyAdminAccess(saved, true);
@@ -462,14 +532,37 @@
     });
 
     function toggleAdmSidebar(open) { document.getElementById('admSidebar').classList.toggle('open', Boolean(open)); document.getElementById('admSbBackdrop').classList.toggle('show', Boolean(open)); }
+    function toggleAdmDisplayPopover(evt) {
+      if (evt) evt.stopPropagation();
+      const menu = document.getElementById('admDisplayMenu');
+      if (menu) menu.classList.toggle('show');
+    }
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.display-menu-wrap')) {
+        const menu = document.getElementById('admDisplayMenu');
+        if (menu) menu.classList.remove('show');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const menu = document.getElementById('admDisplayMenu');
+        if (menu) menu.classList.remove('show');
+      }
+    });
     function applySavedAppearance() {
-      document.body.setAttribute('data-theme', localStorage.getItem(THEME_MODE_KEY) || 'ems');
+      const th = localStorage.getItem(THEME_MODE_KEY) || 'ems';
+      document.body.setAttribute('data-theme', th);
       const d = localStorage.getItem(DARK_MODE_KEY) === 'true';
       document.body.setAttribute('data-dark', d ? 'true' : 'false');
-      document.getElementById('adminDarkIcon').className = d ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
+      const dIco = document.getElementById('adminDarkIcon'); if (dIco) dIco.className = d ? 'bi bi-sun-fill text-warning me-2' : 'bi bi-moon-stars-fill me-2';
+      const dLbl = document.getElementById('adminDarkLabel'); if (dLbl) dLbl.textContent = d ? 'กลางคืน' : 'กลางวัน';
+      const tLbl = document.getElementById('adminThemeLabel'); if (tLbl) tLbl.textContent = th === 'glass' ? 'Glass' : 'EMS';
     }
     function toggleAdmTheme() { localStorage.setItem(THEME_MODE_KEY, (localStorage.getItem(THEME_MODE_KEY) || 'ems') === 'ems' ? 'glass' : 'ems'); applySavedAppearance(); }
     function toggleAdminDark() { localStorage.setItem(DARK_MODE_KEY, localStorage.getItem(DARK_MODE_KEY) === 'true' ? 'false' : 'true'); applySavedAppearance(); }
+    function syncAdmFontScaleBtns(pct) {
+      document.querySelectorAll('.dp-fs-btn[data-fs]').forEach(b => b.classList.toggle('active', Number(b.getAttribute('data-fs')) === Number(pct)));
+    }
 
     function renderAdmPinDots() {
       const len = (document.getElementById('adminPinInput')?.value || '').length;
@@ -480,7 +573,7 @@
     function admKeyTap(d) { const i = document.getElementById('adminPinInput'); if (i.value.length < 20) { i.value += d; renderAdmPinDots(); } }
     function admKeyBack() { const i = document.getElementById('adminPinInput'); i.value = i.value.slice(0, -1); renderAdmPinDots(); }
     function admKeyClear() { const i = document.getElementById('adminPinInput'); i.value = ''; renderAdmPinDots(); }
-    function setAdmFontScale(pct) { const s = [92, 100, 112].includes(Number(pct)) ? Number(pct) : 100; document.documentElement.style.fontSize = s + '%'; localStorage.setItem('ems_plabplachai_font_scale', String(s)); }
+    function setAdmFontScale(pct) { const s = [92, 100, 112].includes(Number(pct)) ? Number(pct) : 100; document.documentElement.style.fontSize = s + '%'; localStorage.setItem('ems_plabplachai_font_scale', String(s)); syncAdmFontScaleBtns(s); }
     function updateSidebarBadges(unclosedCnt) {
       if (typeof unclosedCnt === 'number') {
         const b = document.getElementById('sbBadgeUnclosed');
@@ -534,7 +627,7 @@
 
     function switchAdminTab(tab) {
       toggleAdmSidebar(false);
-      const titles = { overview: 'ภาพรวมระบบผู้ดูแล', staff: 'จัดการรายชื่อบุคลากร', checklists: 'เช็กลิสต์ความพร้อมรถ/อุปกรณ์ แยกตามตำแหน่ง', settings: 'ตั้งค่าระบบ / Telegram / PIN', attendance: 'จัดการเวร & ปิดเวรค้างย้อนหลัง', maintenance: 'บำรุงรักษาระบบ (เฟส 5)' };
+      const titles = { overview: 'ภาพรวมระบบ', staff: 'จัดการบุคลากร', checklists: 'เช็กลิสต์ตามตำแหน่ง', settings: 'ตั้งค่าระบบ', attendance: 'จัดการเวรและปิดเวรค้าง', maintenance: 'บำรุงรักษาระบบ' };
       document.getElementById('admTopTitle').textContent = titles[tab] || 'Admin';
       ['overview','staff','checklists','settings','attendance','maintenance'].forEach(t => {
         document.getElementById('adminPane-' + t).classList.toggle('d-none', t !== tab);
@@ -579,8 +672,19 @@
           document.getElementById('admReadinessFill').style.width = '0%';
           document.getElementById('admReadinessBadge').innerHTML = '<span class="badge rounded-pill bg-secondary">รอข้อมูล</span>';
         }
+        const pinSrc = d.pinSource || (d.pinConfigured ? 'SHEET' : 'NONE');
+        const pinIcon = pinSrc === 'SHEET'
+          ? '<i class="bi bi-check-circle-fill text-success me-1"></i>'
+          : (pinSrc === 'SCRIPT_PROPERTIES_FALLBACK'
+            ? '<i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>'
+            : '<i class="bi bi-x-circle-fill text-danger me-1"></i>');
+        const pinLabel = pinSrc === 'SHEET'
+          ? 'ดึงจากชีต data_list (ช่อง B3)'
+          : (pinSrc === 'SCRIPT_PROPERTIES_FALLBACK'
+            ? 'ใช้ค่าสำรอง ScriptProperties (แนะนำกรอกใน data_list!B3)'
+            : 'ยังไม่ตั้งค่า (กรุณากรอกใน data_list!B3)');
         document.getElementById('ovStatusList').innerHTML = `
-          <li>${d.pinConfigured ? '<i class="bi bi-check-circle-fill text-success me-1"></i>' : '<i class="bi bi-x-circle-fill text-danger me-1"></i>'}Admin PIN: <b>${d.pinConfigured ? 'เข้ารหัสใน ScriptProperties' : 'ยังไม่ตั้งค่า'}</b></li>
+          <li>${pinIcon}Admin PIN: <b>${pinLabel}</b></li>
           <li>${d.hasTelegramConfigured ? '<i class="bi bi-check-circle-fill text-success me-1"></i>' : '<i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>'}Telegram Bot: <b>${d.hasTelegramConfigured ? 'พร้อมใช้งาน' : 'ยังไม่ตั้งค่า'}</b></li>
           <li>${d.trigger && d.trigger.installed ? '<i class="bi bi-check-circle-fill text-success me-1"></i>' : '<i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>'}Trigger รายงานรายวัน: <b>${d.trigger && d.trigger.installed ? `${String(d.trigger.configuredHour).padStart(2,'0')}:00 น.` : 'ยังไม่ติดตั้ง'}</b></li>
           <li><i class="bi bi-clock-fill text-primary me-1"></i>เวรวันนี้: กลางวัน <b>${d.today.shiftSummary.day}</b> / กลางคืน <b>${d.today.shiftSummary.night}</b></li>`;
@@ -736,7 +840,7 @@
       e.preventDefault();
       const np = document.getElementById('newPinInput').value.trim(), cp = document.getElementById('confirmPinInput').value.trim();
       if (np !== cp) return Swal.fire('รหัสไม่ตรงกัน', '', 'warning');
-      try { await runAdmGas('changeAdminPin', adminPin, np); adminPin = np; sessionStorage.setItem(PIN_STORAGE_KEY, np); document.getElementById('changePinForm').reset(); Swal.fire('เปลี่ยน PIN สำเร็จ', '', 'success'); } catch (err) { handleAuthError(err); }
+      try { await runAdmGas('changeAdminPin', adminPin, np); adminPin = np; sessionStorage.setItem(PIN_STORAGE_KEY, np); document.getElementById('changePinForm').reset(); Swal.fire('เปลี่ยน PIN สำเร็จ', 'อัปเดตรหัส PIN ลงชีต data_list ช่อง B3 แล้ว', 'success'); } catch (err) { handleAuthError(err); }
     }
 
     async function loadAttendanceAdmin() {

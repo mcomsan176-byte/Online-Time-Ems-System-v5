@@ -20,7 +20,65 @@
 
   <style>
     :root { --ems-primary: #0f4c81; --ems-bg: #eef2f6; }
-    body { font-family: 'Prompt', 'Sarabun', sans-serif; background-color: var(--ems-bg); color: #1e293b; margin: 0; padding-bottom: 48px; }
+    body { font-family: 'Prompt', 'Sarabun', sans-serif; background-color: var(--ems-bg); color: #1e293b; margin: 0; padding-bottom: 48px; line-height: 1.55; transition: background-color 0.25s ease, color 0.25s ease; }
+    p, td, .form-control, .form-select, .small, small { font-family: 'Sarabun', 'Prompt', sans-serif; }
+
+    /* Night-Shift Dark Mode (เฉพาะกรอบภายนอก — คงกระดาษเอกสาร A4 พื้นขาวมาตรฐานราชการ) */
+    body[data-dark="true"] { background-color: #0b1120; color: #f1f5f9; }
+    body[data-dark="true"] .control-panel { background: #1e293b; border-color: rgba(148, 163, 184, 0.24); color: #f1f5f9; }
+    body[data-dark="true"] .control-panel .form-select,
+    body[data-dark="true"] .control-panel .form-control { background: #0f172a; border-color: rgba(148, 163, 184, 0.30); color: #f1f5f9; }
+    body[data-dark="true"] .control-panel .form-select option { background: #0f172a; color: #f1f5f9; }
+    body[data-dark="true"] .control-panel .text-muted { color: #94a3b8 !important; }
+    body[data-dark="true"] .control-panel .border-top { border-color: rgba(148, 163, 184, 0.22) !important; }
+    body[data-dark="true"] .control-panel .badge.bg-light { background: rgba(148, 163, 184, 0.16) !important; color: #e2e8f0 !important; border-color: rgba(148, 163, 184, 0.28) !important; }
+    body[data-dark="true"] .pin-card { background: #1e293b; color: #f1f5f9; border: 1px solid rgba(148, 163, 184, 0.22); }
+    body[data-dark="true"] .pin-card .text-dark { color: #f8fafc !important; }
+    body[data-dark="true"] .pin-card .text-muted { color: #94a3b8 !important; }
+    body[data-dark="true"] .pin-card .pin-input { background: #0f172a; border-color: rgba(148, 163, 184, 0.32); color: #f8fafc; }
+    body[data-dark="true"] .pin-card .pin-key { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.24); color: #f1f5f9; }
+    body[data-dark="true"] .modal-content { background: #1e293b; color: #f1f5f9; border-color: rgba(148, 163, 184, 0.24); }
+    body[data-dark="true"] .modal-content .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+    body[data-dark="true"] .modal-content .table { color: #e2e8f0; }
+    body[data-dark="true"] .modal-content .table-light th { background: #0f172a; color: #f8fafc; border-color: rgba(148, 163, 184, 0.24); }
+    body[data-dark="true"] .display-popover { background: #1e293b; color: #f1f5f9; border-color: rgba(148, 163, 184, 0.28); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52); }
+    body[data-dark="true"] .dp-title { color: #94a3b8; }
+    body[data-dark="true"] .dp-pill:not(.is-on) { background: rgba(56, 189, 248, 0.20); color: #7dd3fc; }
+    body[data-dark="true"] .official-paper { background: #ffffff !important; color: #000000 !important; }
+
+    /* Unified Display Settings Popover (⚙️ ปรับหน้าจอ) */
+    .display-menu-wrap { position: relative; display: inline-block; }
+    .display-popover {
+      position: absolute; top: calc(100% + 8px); right: 0; z-index: 1060;
+      width: 256px; border-radius: 16px; padding: 12px;
+      background: #ffffff; color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+      display: none; text-align: left;
+    }
+    .display-popover.show { display: block; }
+    @media (max-width: 575px) {
+      .display-popover {
+        position: fixed; top: 62px; right: 12px; left: auto;
+        width: min(280px, calc(100vw - 24px));
+      }
+    }
+    .dp-title { font-size: 0.74rem; font-weight: 600; color: #64748b; margin-bottom: 8px; }
+    .dp-row {
+      width: 100%; border: 1px solid rgba(148, 163, 184, 0.26); background: rgba(148, 163, 184, 0.08);
+      color: inherit; border-radius: 11px; padding: 9px 12px; font-size: 0.84rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; margin-bottom: 7px;
+    }
+    .dp-row:hover { background: rgba(236, 72, 153, 0.10); }
+    .dp-pill { font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 50px; background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+    .dp-pill.is-on { background: #2563eb; color: #ffffff; }
+    .dp-fs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .dp-fs-btn {
+      border: 1px solid rgba(148, 163, 184, 0.34); background: transparent; color: inherit;
+      border-radius: 10px; padding: 7px 0; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .dp-fs-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
 
 
     .pin-gate-wrapper {
@@ -86,14 +144,16 @@
     .sig-line { margin-top: 32px; margin-bottom: 4px; }
 
     @media (max-width: 767px) {
-      .official-paper { padding: 16px; }
+      .control-panel { padding: 14px; border-radius: 14px; }
+      .control-panel .form-select, .control-panel .btn { min-height: 40px; }
+      .official-paper { padding: 16px 12px; }
       .summary-grid { grid-template-columns: repeat(2, 1fr); }
       .signature-section { grid-template-columns: 1fr; }
     }
 
     @media print {
       @page { size: A4 landscape; margin: 8mm 10mm; }
-      body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; }
+      body, body[data-dark="true"] { background: #ffffff !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; }
       .no-print { display: none !important; }
       .container-fluid { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
       .table-responsive { overflow: visible !important; }
@@ -126,7 +186,6 @@
 </head>
 <body>
 
-
   <!-- PIN Gate -->
   <div id="pinGate" class="pin-gate-wrapper no-print">
     <div class="pin-card">
@@ -158,61 +217,78 @@
 
   <!-- Main Report App -->
   <div id="reportApp" style="display:none;">
-    <header class="top-navbar mb-4 no-print">
-      <div class="container-fluid py-3 px-3 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div>
-          <div class="fw-bold fs-5"><i class="bi bi-file-earmark-text-fill me-2"></i>รายงานสรุปการปฏิบัติงานประจำเดือน</div>
-          <div class="small opacity-75">เอกสารราชการพร้อมพิมพ์ A4 / ส่งออก Excel & Word • เวร 12 ชม. (07:01–19:00 / 19:01–06:59)</div>
+    <header class="top-navbar mb-3 mb-md-4 no-print">
+      <div class="container-fluid py-2 py-md-3 px-3 px-md-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="min-w-0">
+          <div class="fw-bold fs-5 text-truncate"><i class="bi bi-file-earmark-text-fill me-2"></i>รายงานประจำเดือน A4</div>
+          <div class="small opacity-75 d-none d-sm-block">หน่วยกู้ชีพ อบต.พลับพลาไชย • พิมพ์ A4 / ส่งออก Excel & Word</div>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="btn-group btn-group-sm" title="ปรับขนาดตัวอักษร">
-            <button type="button" class="btn btn-outline-light fw-bold" onclick="setRepFontScale(92)">ก-</button>
-            <button type="button" class="btn btn-outline-light fw-bold" onclick="setRepFontScale(100)">ก</button>
-            <button type="button" class="btn btn-outline-light fw-bold" onclick="setRepFontScale(112)">ก+</button>
-          </span>
-          <a href="./index.html" class="btn btn-sm btn-outline-light rounded-pill px-3" id="repLinkForm"><i class="bi bi-geo-alt-fill me-1"></i>ลงเวลา</a>
-          <a href="./index.html?page=dashboard" class="btn btn-sm btn-info text-dark fw-semibold rounded-pill px-3" id="repLinkDash"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
-          <a href="./admin.html" class="btn btn-sm btn-warning text-dark fw-semibold rounded-pill px-3" id="repLinkAdmin"><i class="bi bi-gear-fill me-1"></i>Admin</a>
-          <button type="button" class="btn btn-sm btn-danger rounded-pill px-3" onclick="logoutAdmin()"><i class="bi bi-lock-fill me-1"></i>ล็อก</button>
+          <a href="./index.html" class="btn btn-sm btn-outline-light rounded-pill px-2 px-sm-3" id="repLinkForm"><i class="bi bi-geo-alt-fill"></i><span class="ms-1">ลงเวลา</span></a>
+          <a href="./index.html?page=dashboard" class="btn btn-sm btn-info text-dark fw-semibold rounded-pill px-2 px-sm-3" id="repLinkDash"><i class="bi bi-speedometer2"></i><span class="ms-1">ผู้บริหาร</span></a>
+          <a href="./admin.html" class="btn btn-sm btn-warning text-dark fw-semibold rounded-pill px-2 px-sm-3" id="repLinkAdmin"><i class="bi bi-gear-fill"></i><span class="ms-1 d-none d-sm-inline">ผู้ดูแลระบบ</span></a>
+          <div class="display-menu-wrap">
+            <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-2 px-sm-3" onclick="toggleRepDisplayPopover(event)" title="ปรับหน้าจอ">
+              <i class="bi bi-sliders2"></i><span class="d-none d-md-inline ms-1">ปรับหน้าจอ</span>
+            </button>
+            <div class="display-popover" id="repDisplayMenu">
+              <div class="dp-title"><i class="bi bi-sliders2 me-1"></i>ปรับการแสดงผลรายงาน</div>
+              <button type="button" class="dp-row" onclick="toggleRepDark()">
+                <span><i class="bi bi-moon-stars-fill me-2" id="repDarkIcon"></i>โหมดหน้าจอ</span>
+                <span class="dp-pill" id="repDarkLabel">กลางวัน</span>
+              </button>
+              <button type="button" class="dp-row" id="a4FrameBtn" onclick="toggleA4Frame()">
+                <span><i class="bi bi-file-earmark me-2"></i>จำลองขอบกระดาษ A4</span>
+                <span class="dp-pill" id="a4FrameBadge">ปิด</span>
+              </button>
+              <button type="button" class="dp-row" id="bwPreviewBtn" onclick="toggleBwPreview()">
+                <span><i class="bi bi-contrast me-2"></i>พรีวิวขาว-ดำ</span>
+                <span class="dp-pill" id="bwPreviewBadge">ปิด</span>
+              </button>
+              <div class="small fw-semibold mt-2 mb-1">ขนาดตัวอักษร</div>
+              <div class="dp-fs-row">
+                <button type="button" class="dp-fs-btn" data-fs="92" onclick="setRepFontScale(92)">ก- เล็ก</button>
+                <button type="button" class="dp-fs-btn" data-fs="100" onclick="setRepFontScale(100)">ก ปกติ</button>
+                <button type="button" class="dp-fs-btn" data-fs="112" onclick="setRepFontScale(112)">ก+ ใหญ่</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger rounded-pill px-2 px-sm-3" onclick="logoutAdmin()" title="ล็อกหน้าจอ"><i class="bi bi-lock-fill"></i><span class="d-none d-sm-inline ms-1">ล็อก</span></button>
         </div>
       </div>
       <div class="rainbow-accent-bar"></div>
     </header>
 
-    <div class="container-fluid px-3 px-md-4">
-      <!-- Action Toolbar (ชมพู=พิมพ์, เขียว=Excel, น้ำเงิน=Word) -->
+    <div class="container-fluid px-2 px-sm-3 px-md-4">
+      <!-- Action Toolbar (ชมพู=พิมพ์, เขียว=Excel, น้ำเงิน=Word + ตัวเลือกเพิ่มเติมแบบยุบเก็บได้) -->
       <div class="control-panel no-print">
-        <div class="row g-3 align-items-end">
-          <div class="col-6 col-md-2"><label class="form-label small fw-semibold mb-1" for="selectMonth">เลือกเดือน</label><select id="selectMonth" class="form-select form-select-sm"></select></div>
-          <div class="col-6 col-md-2"><label class="form-label small fw-semibold mb-1" for="selectYear">เลือกปี พ.ศ.</label><select id="selectYear" class="form-select form-select-sm"></select></div>
+        <div class="row g-2 g-md-3 align-items-end">
+          <div class="col-6 col-md-2"><label class="form-label small fw-semibold mb-1" for="selectMonth">เดือน</label><select id="selectMonth" class="form-select form-select-sm"></select></div>
+          <div class="col-6 col-md-2"><label class="form-label small fw-semibold mb-1" for="selectYear">ปี พ.ศ.</label><select id="selectYear" class="form-select form-select-sm"></select></div>
           <div class="col-12 col-md-8 d-flex flex-wrap gap-2 justify-content-md-end">
             <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="loadMonthlyReport()"><i class="bi bi-search me-1"></i>เรียกดู</button>
-            <button type="button" class="btn btn-sm btn-export-print rounded-pill px-3" onclick="window.print()"><i class="bi bi-printer-fill me-1"></i>พิมพ์รายงาน / PDF</button>
-            <button type="button" class="btn btn-sm btn-export-excel rounded-pill px-3" onclick="exportSummaryCsv()"><i class="bi bi-file-earmark-excel-fill me-1"></i>ส่งออก Excel (.CSV)</button>
-            <button type="button" class="btn btn-sm btn-export-word rounded-pill px-3" onclick="exportOfficialWordDoc()"><i class="bi bi-file-earmark-word-fill me-1"></i>ส่งออก Word (.DOC)</button>
-            <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="exportDetailedCsv()"><i class="bi bi-list-columns-reverse me-1"></i>ประวัติละเอียด</button>
+            <button type="button" class="btn btn-sm btn-export-print rounded-pill px-3" onclick="window.print()"><i class="bi bi-printer-fill me-1"></i>พิมพ์ / PDF</button>
+            <button type="button" class="btn btn-sm btn-export-excel rounded-pill px-3" onclick="exportSummaryCsv()"><i class="bi bi-file-earmark-excel-fill me-1"></i>Excel</button>
+            <button type="button" class="btn btn-sm btn-export-word rounded-pill px-3" onclick="exportOfficialWordDoc()"><i class="bi bi-file-earmark-word-fill me-1"></i>Word</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-toggle="collapse" data-bs-target="#reportExtraTools" aria-expanded="false">
+              <i class="bi bi-sliders me-1"></i>เพิ่มเติม
+            </button>
           </div>
         </div>
 
-        <div class="mt-3 pt-2 border-top">
-          <a class="small text-decoration-none fw-semibold text-primary" data-bs-toggle="collapse" href="#signatoryCollapse" role="button">
-            <i class="bi bi-pen-fill me-1"></i>ปรับแต่งชื่อและตำแหน่งผู้ลงนามท้ายรายงาน (บันทึกในเครื่องนี้อัตโนมัติ)
-          </a>
-          <div class="collapse mt-2" id="signatoryCollapse">
-            <div class="row g-2">
-              <div class="col-md-4"><input type="text" id="sig1Name" class="form-control form-control-sm mb-1" placeholder="ชื่อผู้จัดทำรายงาน" oninput="updateSignatures(true)"><input type="text" id="sig1Pos" class="form-control form-control-sm" value="เจ้าหน้าที่บันทึกข้อมูล / ผู้จัดทำรายงาน" oninput="updateSignatures(true)"></div>
-              <div class="col-md-4"><input type="text" id="sig2Name" class="form-control form-control-sm mb-1" placeholder="ชื่อผู้ตรวจสอบ" oninput="updateSignatures(true)"><input type="text" id="sig2Pos" class="form-control form-control-sm" value="หัวหน้าชุดปฏิบัติการกู้ชีพ / ผู้ตรวจสอบ" oninput="updateSignatures(true)"></div>
-              <div class="col-md-4"><input type="text" id="sig3Name" class="form-control form-control-sm mb-1" placeholder="ชื่อผู้อนุมัติ" oninput="updateSignatures(true)"><input type="text" id="sig3Pos" class="form-control form-control-sm" value="ปลัดองค์การบริหารส่วนตำบลพลับพลาไชย" oninput="updateSignatures(true)"></div>
+        <div class="collapse mt-3 pt-3 border-top" id="reportExtraTools">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="exportDetailedCsv()"><i class="bi bi-list-columns-reverse me-1"></i>ส่งออกประวัติละเอียด (.CSV)</button>
+              <span id="lateModeBadge" class="badge rounded-pill bg-light text-dark border py-2 px-3"></span>
             </div>
+            <span class="small text-muted"><i class="bi bi-hand-index me-1"></i>คลิกแถวรายชื่อเพื่อดูรายละเอียดเวรและรูปถ่าย</span>
           </div>
-        </div>
-
-        <div class="small text-muted mt-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
-          <span><i class="bi bi-info-circle me-1"></i>คลิกที่แถวรายชื่อเจ้าหน้าที่เพื่อดูรายละเอียดกะเวร เช็กลิสต์รถ/อุปกรณ์ หมายเหตุ และรูปถ่าย</span>
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0 px-2" id="a4FrameBtn" onclick="toggleA4Frame()"><i class="bi bi-file-earmark me-1"></i>จำลองขอบกระดาษ A4</button>
-            <button type="button" class="btn btn-sm btn-outline-dark rounded-pill py-0 px-2" id="bwPreviewBtn" onclick="toggleBwPreview()"><i class="bi bi-contrast me-1"></i>พรีวิวขาว-ดำ</button>
-            <span id="lateModeBadge" class="badge rounded-pill bg-light text-dark border"></span>
+          <div class="small fw-semibold text-primary mb-2"><i class="bi bi-pen-fill me-1"></i>ชื่อและตำแหน่งผู้ลงนามท้ายรายงาน (บันทึกอัตโนมัติในเครื่องนี้)</div>
+          <div class="row g-2">
+            <div class="col-md-4"><input type="text" id="sig1Name" class="form-control form-control-sm mb-1" placeholder="ชื่อผู้จัดทำรายงาน" oninput="updateSignatures(true)"><input type="text" id="sig1Pos" class="form-control form-control-sm" value="เจ้าหน้าที่บันทึกข้อมูล / ผู้จัดทำรายงาน" oninput="updateSignatures(true)"></div>
+            <div class="col-md-4"><input type="text" id="sig2Name" class="form-control form-control-sm mb-1" placeholder="ชื่อผู้ตรวจสอบ" oninput="updateSignatures(true)"><input type="text" id="sig2Pos" class="form-control form-control-sm" value="หัวหน้าชุดปฏิบัติการกู้ชีพ / ผู้ตรวจสอบ" oninput="updateSignatures(true)"></div>
+            <div class="col-md-4"><input type="text" id="sig3Name" class="form-control form-control-sm mb-1" placeholder="ชื่อผู้อนุมัติ" oninput="updateSignatures(true)"><input type="text" id="sig3Pos" class="form-control form-control-sm" value="ปลัดองค์การบริหารส่วนตำบลพลับพลาไชย" oninput="updateSignatures(true)"></div>
           </div>
         </div>
       </div>
@@ -237,6 +313,7 @@
 
         <!-- ตอนที่ 2 -->
         <div class="section-heading">ตอนที่ 2: ตารางสรุปการลงเวลาปฏิบัติงานรายบุคคล</div>
+        <div class="d-md-none small text-muted mb-2 no-print"><i class="bi bi-arrows-expand-vertical me-1"></i>ปัดซ้าย-ขวาเพื่อดูคอลัมน์ทั้งหมด</div>
         <div class="table-responsive">
           <table class="official-table" id="officialMainTable">
             <thead>
@@ -315,8 +392,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      applyRepDark();
       const savedFs = Number(localStorage.getItem('ems_plabplachai_font_scale') || 100);
-      document.documentElement.style.fontSize = (savedFs >= 85 && savedFs <= 120 ? savedFs : 100) + '%';
+      const safeFs = (savedFs >= 85 && savedFs <= 120 ? savedFs : 100);
+      document.documentElement.style.fontSize = safeFs + '%';
+      syncRepFontScaleBtns(safeFs);
       initMonthYearSelectors();
       loadSavedSignatures();
       detailModalInstance = new bootstrap.Modal(document.getElementById('staffDetailModal'));
@@ -343,14 +423,53 @@
     function repKeyTap(d) { const i = document.getElementById('pinInput'); if (i.value.length < 20) { i.value += d; renderRepPinDots(); } }
     function repKeyBack() { const i = document.getElementById('pinInput'); i.value = i.value.slice(0, -1); renderRepPinDots(); }
     function repKeyClear() { const i = document.getElementById('pinInput'); i.value = ''; renderRepPinDots(); }
-    function setRepFontScale(pct) { const s = [92, 100, 112].includes(Number(pct)) ? Number(pct) : 100; document.documentElement.style.fontSize = s + '%'; localStorage.setItem('ems_plabplachai_font_scale', String(s)); }
+    function applyRepDark() {
+      const isDark = localStorage.getItem('ems_plabplachai_dark') === 'true';
+      document.body.setAttribute('data-dark', isDark ? 'true' : 'false');
+      const ico = document.getElementById('repDarkIcon');
+      const lbl = document.getElementById('repDarkLabel');
+      if (ico) ico.className = isDark ? 'bi bi-sun-fill text-warning me-2' : 'bi bi-moon-stars-fill me-2';
+      if (lbl) lbl.textContent = isDark ? 'กลางคืน' : 'กลางวัน';
+    }
+    function toggleRepDark() {
+      localStorage.setItem('ems_plabplachai_dark', localStorage.getItem('ems_plabplachai_dark') === 'true' ? 'false' : 'true');
+      applyRepDark();
+    }
+    function toggleRepDisplayPopover(evt) {
+      if (evt) evt.stopPropagation();
+      const menu = document.getElementById('repDisplayMenu');
+      if (menu) menu.classList.toggle('show');
+    }
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.display-menu-wrap')) {
+        const menu = document.getElementById('repDisplayMenu');
+        if (menu) menu.classList.remove('show');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const menu = document.getElementById('repDisplayMenu');
+        if (menu) menu.classList.remove('show');
+      }
+    });
+    function syncRepFontScaleBtns(pct) {
+      document.querySelectorAll('.dp-fs-btn[data-fs]').forEach(b => b.classList.toggle('active', Number(b.getAttribute('data-fs')) === Number(pct)));
+    }
+    function setRepFontScale(pct) {
+      const s = [92, 100, 112].includes(Number(pct)) ? Number(pct) : 100;
+      document.documentElement.style.fontSize = s + '%';
+      localStorage.setItem('ems_plabplachai_font_scale', String(s));
+      syncRepFontScaleBtns(s);
+    }
     function toggleA4Frame() {
       const on = document.getElementById('printableDocument').classList.toggle('a4-preview-frame');
-      document.getElementById('a4FrameBtn').className = on ? 'btn btn-sm btn-primary rounded-pill py-0 px-2' : 'btn btn-sm btn-outline-secondary rounded-pill py-0 px-2';
+      const badge = document.getElementById('a4FrameBadge');
+      if (badge) { badge.textContent = on ? 'เปิด' : 'ปิด'; badge.classList.toggle('is-on', on); }
     }
     function toggleBwPreview() {
       const on = document.getElementById('printableDocument').classList.toggle('print-bw-preview');
-      document.getElementById('bwPreviewBtn').className = on ? 'btn btn-sm btn-dark rounded-pill py-0 px-2' : 'btn btn-sm btn-outline-dark rounded-pill py-0 px-2';
+      const badge = document.getElementById('bwPreviewBadge');
+      if (badge) { badge.textContent = on ? 'เปิด' : 'ปิด'; badge.classList.toggle('is-on', on); }
     }
 
     async function verifyAndUnlock(pin, isAuto) {
