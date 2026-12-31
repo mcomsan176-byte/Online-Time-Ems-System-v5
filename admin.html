@@ -255,7 +255,6 @@
         <button type="button" class="admin-tab-btn" id="tabBtn-staff" onclick="switchAdminTab('staff')"><span class="sb-ico"><i class="bi bi-people-fill"></i></span> บุคลากร</button>
         <button type="button" class="admin-tab-btn" id="tabBtn-checklists" onclick="switchAdminTab('checklists')"><span class="sb-ico"><i class="bi bi-clipboard2-check-fill"></i></span> เช็กลิสต์</button>
         <button type="button" class="admin-tab-btn" id="tabBtn-settings" onclick="switchAdminTab('settings')"><span class="sb-ico"><i class="bi bi-sliders"></i></span> ตั้งค่าระบบ</button>
-        <button type="button" class="admin-tab-btn" id="tabBtn-attendance" onclick="switchAdminTab('attendance')"><span class="sb-ico"><i class="bi bi-clock-history"></i></span> จัดการเวร <span class="sb-badge bg-warning text-dark d-none" id="sbBadgeUnclosed">0</span></button>
         <button type="button" class="admin-tab-btn" id="tabBtn-maintenance" onclick="switchAdminTab('maintenance')"><span class="sb-ico"><i class="bi bi-wrench-adjustable-circle-fill"></i></span> บำรุงรักษา</button>
 
         <div class="sb-label mt-3">สลับหน้า</div>
@@ -427,26 +426,7 @@
           </div>
         </section>
 
-        <!-- TAB 4: Attendance -->
-        <section id="adminPane-attendance" class="d-none">
-          <div class="admin-panel mb-4 border-start border-4 border-warning">
-            <div class="d-flex justify-content-between align-items-center mb-2"><h6 class="fw-bold mb-0"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>เข้างานค้างลงเวลาออก (ปิดเวรย้อนหลัง)</h6><span class="badge rounded-pill bg-warning text-dark" id="unclosedCountBadge">0</span></div>
-            <div class="rb-wrap"><table class="rb-table"><thead><tr><th class="rh-blue">ชื่อ-นามสกุล</th><th class="rh-purple">หน้าที่</th><th class="rh-indigo">กะ/เวร</th><th class="rh-emerald">เวลาเข้า</th><th class="rh-orange text-center">ดำเนินการ</th></tr></thead><tbody id="unclosedTableBody"><tr><td colspan="5" class="text-center text-muted py-3">ไม่มีรายการค้าง</td></tr></tbody></table></div>
-          </div>
-
-          <div class="admin-panel">
-            <div class="row g-2 align-items-end mb-3">
-              <div class="col-md-4"><h6 class="fw-bold mb-0"><i class="bi bi-table text-primary me-1"></i>ประวัติการลงเวลา (แก้ไข / ลบ)</h6></div>
-              <div class="col-6 col-md-3"><input type="date" id="attDateFilter" class="form-control form-control-sm" onchange="loadAttendanceAdmin()"></div>
-              <div class="col-6 col-md-3"><input type="text" id="attKeyword" class="form-control form-control-sm" placeholder="ค้นหาชื่อ / หมายเหตุ..."></div>
-              <div class="col-md-2 d-flex gap-1"><button type="button" class="btn btn-sm btn-primary flex-fill rounded-pill" onclick="loadAttendanceAdmin()">ค้นหา</button><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="document.getElementById('attDateFilter').value='';document.getElementById('attKeyword').value='';loadAttendanceAdmin();">ทั้งหมด</button></div>
-            </div>
-            <div class="d-md-none small text-muted mb-2"><i class="bi bi-arrows-expand-vertical me-1"></i>ปัดซ้าย-ขวาเพื่อดูคอลัมน์ทั้งหมด</div>
-            <div class="rb-wrap"><table class="rb-table"><thead><tr><th class="rh-slate">วันที่ / เวลา</th><th class="rh-blue">ชื่อ-นามสกุล</th><th class="rh-purple">ประเภท / กะ</th><th class="rh-emerald">หน้าที่</th><th class="rh-orange">เช็กลิสต์ / หมายเหตุ</th><th class="rh-indigo">ระยะเวลา</th><th class="rh-pink text-center">จัดการ</th></tr></thead><tbody id="attTableBody"><tr><td colspan="7" class="text-center text-muted py-4">กำลังโหลด...</td></tr></tbody></table></div>
-          </div>
-        </section>
-
-        <!-- TAB 5: Maintenance -->
+        <!-- TAB 4: Maintenance -->
         <section id="adminPane-maintenance" class="d-none">
           <div class="row g-3">
             <div class="col-lg-6">
@@ -495,15 +475,11 @@
 
   <div class="modal fade" id="checklistModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content rounded-4" id="checklistModalForm"><div class="modal-header"><h6 class="modal-title fw-bold" id="checklistModalTitle">เพิ่มรายการเช็กลิสต์ตามตำแหน่ง</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="cmRowIndex"><input type="hidden" id="cmExpectedItem"><div class="mb-3"><label class="form-label small fw-semibold">ตำแหน่ง *</label><input type="text" id="cmPosition" class="form-control" list="positionDatalist" placeholder="เลือกหรือพิมพ์ชื่อตำแหน่ง (หรือพิมพ์ ทั่วไป)" required></div><div class="mb-3"><label class="form-label small fw-semibold">รายการเช็กลิสต์ความพร้อมรถ / อุปกรณ์ *</label><textarea id="cmItem" class="form-control" rows="2" placeholder="เช่น ตรวจสภาพรถกู้ชีพ / ระบบเบรก / ลมยางพร้อม" required></textarea></div><div class="mb-2"><label class="form-label small fw-semibold">สถานะ</label><select id="cmStatus" class="form-select"><option value="ใช้งาน">ใช้งาน</option><option value="พักงาน">พักงาน</option></select></div></div><div class="modal-footer"><button type="button" class="btn btn-sm btn-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-success rounded-3 px-4">บันทึก</button></div></form></div></div>
 
-  <div class="modal fade" id="attEditModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content rounded-4" id="attEditForm"><div class="modal-header"><h6 class="modal-title fw-bold">แก้ไขรายการลงเวลา</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="aeRowIndex"><input type="hidden" id="aeExpectedName"><div class="mb-2 small text-muted" id="aeHeaderInfo"></div><div class="mb-3"><label class="form-label small fw-semibold">หน้าที่ปฏิบัติงาน</label><input type="text" id="aeRole" class="form-control form-control-sm"></div><div class="mb-3"><label class="form-label small fw-semibold">กะ/เวร</label><input type="text" id="aeShift" class="form-control form-control-sm"></div><div class="mb-3"><label class="form-label small fw-semibold">เช็กลิสต์รถ/อุปกรณ์</label><textarea id="aeChecklist" class="form-control form-control-sm" rows="2"></textarea></div><div class="mb-2"><label class="form-label small fw-semibold">หมายเหตุ</label><textarea id="aeNote" class="form-control form-control-sm" rows="2"></textarea></div></div><div class="modal-footer"><button type="button" class="btn btn-sm btn-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary rounded-3 px-4">บันทึก</button></div></form></div></div>
-
-  <div class="modal fade" id="lightboxModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content rounded-4"><div class="modal-header"><h6 class="modal-title fw-bold" id="lbTitle">ดูรูปภาพ</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="d-flex justify-content-center gap-2 mb-2"><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="setLbZoom(1)">100%</button><button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="setLbZoom(1.5)">150%</button><button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="setLbZoom(2)">200%</button><a href="#" target="_blank" rel="noopener noreferrer" id="lbDriveLink" class="btn btn-sm btn-outline-success rounded-pill"><i class="bi bi-box-arrow-up-right me-1"></i>เปิดต้นฉบับ</a></div><div class="lb-img-wrap"><img id="lbImage" src="" alt="ภาพขยาย"></div></div></div></div></div>
-
   <script>
     const PIN_STORAGE_KEY = 'ems_plabplachai_admin_pin';
     const THEME_MODE_KEY = 'ems_plabplachai_theme';
     const DARK_MODE_KEY = 'ems_plabplachai_dark';
-    let adminPin = '', staffCache = [], attCache = [], checklistCache = [], positionListCache = [], staffModal = null, checklistModal = null, attEditModal = null, lightboxModal = null;
+    let adminPin = '', staffCache = [], checklistCache = [], positionListCache = [], staffModal = null, checklistModal = null;
 
     function runAdmGas(fnName, ...args) {
       return window.callGasApi(fnName, ...args);
@@ -513,8 +489,6 @@
       applySavedAppearance();
       staffModal = new bootstrap.Modal(document.getElementById('staffModal'));
       checklistModal = new bootstrap.Modal(document.getElementById('checklistModal'));
-      attEditModal = new bootstrap.Modal(document.getElementById('attEditModal'));
-      lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
       const savedFs = Number(localStorage.getItem('ems_plabplachai_font_scale') || 100);
       const safeFs = (savedFs >= 85 && savedFs <= 120 ? savedFs : 100);
       document.documentElement.style.fontSize = safeFs + '%';
@@ -528,7 +502,6 @@
       document.getElementById('checklistModalForm').addEventListener('submit', saveChecklistFromModal);
       document.getElementById('settingsForm').addEventListener('submit', saveSettingsSubmit);
       document.getElementById('changePinForm').addEventListener('submit', changePinSubmit);
-      document.getElementById('attEditForm').addEventListener('submit', saveAttEditSubmit);
     });
 
     function toggleAdmSidebar(open) { document.getElementById('admSidebar').classList.toggle('open', Boolean(open)); document.getElementById('admSbBackdrop').classList.toggle('show', Boolean(open)); }
@@ -574,31 +547,6 @@
     function admKeyBack() { const i = document.getElementById('adminPinInput'); i.value = i.value.slice(0, -1); renderAdmPinDots(); }
     function admKeyClear() { const i = document.getElementById('adminPinInput'); i.value = ''; renderAdmPinDots(); }
     function setAdmFontScale(pct) { const s = [92, 100, 112].includes(Number(pct)) ? Number(pct) : 100; document.documentElement.style.fontSize = s + '%'; localStorage.setItem('ems_plabplachai_font_scale', String(s)); syncAdmFontScaleBtns(s); }
-    function updateSidebarBadges(unclosedCnt) {
-      if (typeof unclosedCnt === 'number') {
-        const b = document.getElementById('sbBadgeUnclosed');
-        b.textContent = unclosedCnt; b.classList.toggle('d-none', unclosedCnt <= 0);
-      }
-    }
-    function normalizeDriveImageUrl(url) {
-      const raw = safeUrl(url);
-      if (!raw) return { thumbUrl: '', viewUrl: '' };
-      const m = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/) || raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (m && raw.includes('drive.google.com')) {
-        return { thumbUrl: `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`, viewUrl: `https://drive.google.com/file/d/${m[1]}/view` };
-      }
-      return { thumbUrl: raw, viewUrl: raw };
-    }
-    function openLightbox(url, title) {
-      const { thumbUrl, viewUrl } = normalizeDriveImageUrl(url);
-      if (!thumbUrl) return;
-      document.getElementById('lbTitle').textContent = title || 'ดูรูปภาพ';
-      document.getElementById('lbImage').src = thumbUrl;
-      document.getElementById('lbDriveLink').href = viewUrl;
-      setLbZoom(1);
-      lightboxModal.show();
-    }
-    function setLbZoom(scale) { const img = document.getElementById('lbImage'); img.style.transform = `scale(${scale})`; img.style.width = scale > 1 ? '100%' : 'auto'; }
 
     async function verifyAdminAccess(pin, isSilent) {
       const btn = document.getElementById('adminPinBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> ตรวจสอบ...';
@@ -627,9 +575,9 @@
 
     function switchAdminTab(tab) {
       toggleAdmSidebar(false);
-      const titles = { overview: 'ภาพรวมระบบ', staff: 'จัดการบุคลากร', checklists: 'เช็กลิสต์ตามตำแหน่ง', settings: 'ตั้งค่าระบบ', attendance: 'จัดการเวรและปิดเวรค้าง', maintenance: 'บำรุงรักษาระบบ' };
+      const titles = { overview: 'ภาพรวมระบบ', staff: 'จัดการบุคลากร', checklists: 'เช็กลิสต์ตามตำแหน่ง', settings: 'ตั้งค่าระบบ', maintenance: 'บำรุงรักษาระบบ' };
       document.getElementById('admTopTitle').textContent = titles[tab] || 'Admin';
-      ['overview','staff','checklists','settings','attendance','maintenance'].forEach(t => {
+      ['overview','staff','checklists','settings','maintenance'].forEach(t => {
         document.getElementById('adminPane-' + t).classList.toggle('d-none', t !== tab);
         document.getElementById('tabBtn-' + t).classList.toggle('active', t === tab);
       });
@@ -637,7 +585,6 @@
       else if (tab === 'staff') loadStaffAdmin();
       else if (tab === 'checklists') loadChecklistsAdmin();
       else if (tab === 'settings') loadSettingsAdmin();
-      else if (tab === 'attendance') loadAttendanceAdmin();
       else if (tab === 'maintenance') loadTriggerStatusOnly();
     }
 
@@ -649,7 +596,6 @@
         const unclosedTotal = typeof d.unclosedTotalCount === 'number' ? d.unclosedTotalCount : d.today.notCheckoutCount;
         document.getElementById('ovNotOut').textContent = unclosedTotal;
         document.getElementById('ovShiftSplit').textContent = `${(d.today.shiftSummary && d.today.shiftSummary.day) || 0} / ${(d.today.shiftSummary && d.today.shiftSummary.night) || 0}`;
-        updateSidebarBadges(unclosedTotal);
 
         const posMap = d.checklistsByPosition || {};
         refreshPositionDatalist(Object.keys(posMap).filter(p => p && p !== 'ทั่วไป'));
@@ -841,62 +787,6 @@
       const np = document.getElementById('newPinInput').value.trim(), cp = document.getElementById('confirmPinInput').value.trim();
       if (np !== cp) return Swal.fire('รหัสไม่ตรงกัน', '', 'warning');
       try { await runAdmGas('changeAdminPin', adminPin, np); adminPin = np; sessionStorage.setItem(PIN_STORAGE_KEY, np); document.getElementById('changePinForm').reset(); Swal.fire('เปลี่ยน PIN สำเร็จ', 'อัปเดตรหัส PIN ลงชีต data_list ช่อง B3 แล้ว', 'success'); } catch (err) { handleAuthError(err); }
-    }
-
-    async function loadAttendanceAdmin() {
-      try {
-        const res = await runAdmGas('getAttendanceForAdmin', adminPin, document.getElementById('attDateFilter').value, document.getElementById('attKeyword').value.trim());
-        attCache = res.rows || [];
-        renderUnclosedTable(res.unclosedShifts || []);
-        renderAttTable();
-      } catch (e) { handleAuthError(e); }
-    }
-    function addOneDayIso(isoStr) {
-      const p = String(isoStr || '').split('-').map(Number);
-      if (p.length !== 3 || p.some(isNaN)) return isoStr;
-      const d = new Date(p[0], p[1] - 1, p[2] + 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-    function renderUnclosedTable(list) {
-      document.getElementById('unclosedCountBadge').textContent = list.length;
-      updateSidebarBadges(list.length);
-      const tb = document.getElementById('unclosedTableBody');
-      if (list.length === 0) { tb.innerHTML = '<tr><td colspan="5" class="text-center text-success py-3">ไม่มีรายการค้าง</td></tr>'; return; }
-      tb.innerHTML = list.map(u => `<tr><td class="pt-blue fw-semibold">${escapeHtml(u.name)}</td><td class="pt-purple">${escapeHtml(u.role)}</td><td class="pt-indigo small">${escapeHtml(u.shift)}</td><td class="pt-emerald small">${escapeHtml(u.checkInDisplay)}</td><td class="pt-orange text-center"><button type="button" class="btn btn-sm btn-warning text-dark fw-semibold rounded-pill py-0 px-3 cs-btn" data-row="${u.inRowIndex}" data-name="${escapeHtml(u.name)}" data-date="${escapeHtml(u.checkInDateStr)}" data-shift="${escapeHtml(u.shift)}">ปิดเวร</button></td></tr>`).join('');
-      tb.querySelectorAll('.cs-btn').forEach(b => b.addEventListener('click', () => {
-        const rIdx = Number(b.getAttribute('data-row')), nm = b.getAttribute('data-name'), dt = b.getAttribute('data-date'), sh = b.getAttribute('data-shift') || '';
-        const isDay = sh.includes('กลางวัน');
-        const defDate = isDay ? dt : addOneDayIso(dt);
-        const defTime = isDay ? '19:00' : '07:00';
-        Swal.fire({ title: `ปิดเวรให้: ${nm}`, html: `<div class="text-start small"><div class="text-muted mb-2">กะเดิม: ${escapeHtml(sh || '-')} (ต้องปิดภายใน 24 ชม.จากเวลาเข้า)</div><label>วันที่ออก</label><input type="date" id="swalOutDate" class="form-control form-control-sm mb-2" value="${escapeHtml(defDate)}"><label>เวลาออก</label><input type="time" id="swalOutTime" class="form-control form-control-sm mb-2" value="${defTime}"><label>หมายเหตุ</label><input type="text" id="swalOutNote" class="form-control form-control-sm" value="ปิดเวรย้อนหลังโดยผู้ดูแลระบบ"></div>`, showCancelButton: true, confirmButtonText: 'ยืนยัน', preConfirm: () => ({ inRowIndex: rIdx, name: nm, outDateStr: document.getElementById('swalOutDate').value, outTimeStr: document.getElementById('swalOutTime').value, note: document.getElementById('swalOutNote').value }) }).then(async r => {
-          if (!r.isConfirmed) return;
-          try { const x = await runAdmGas('closeForgotShift', adminPin, r.value); Swal.fire('ปิดเวรสำเร็จ', `ระยะเวลา: ${x.workTime}`, 'success'); loadAttendanceAdmin(); } catch (e) { handleAuthError(e); }
-        });
-      }));
-    }
-    function renderAttTable() {
-      const tb = document.getElementById('attTableBody');
-      if (attCache.length === 0) { tb.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">ไม่พบข้อมูล</td></tr>'; return; }
-      tb.innerHTML = attCache.map(r => { const iu = safeUrl(r.imageUrl); return `<tr><td class="pt-slate text-nowrap">${escapeHtml(r.displayDate)}<br><span class="text-muted">${escapeHtml(r.timeStr)}</span></td><td class="pt-blue fw-semibold">${escapeHtml(r.name)}</td><td class="pt-purple"><span class="badge rounded-pill ${r.type==='เข้างาน'?'bg-success':'bg-danger'}">${escapeHtml(r.type)}</span><div class="small text-muted">${escapeHtml(r.shift || '-')}</div></td><td class="pt-emerald">${escapeHtml(r.role || '-')}</td><td class="pt-orange">${r.checklist ? `<div class="text-success small">${escapeHtml(r.checklist)}</div>` : ''}${r.note ? `<div class="text-muted small">${escapeHtml(r.note)}</div>` : ''}</td><td class="pt-indigo text-nowrap">${escapeHtml(r.workTime || '-')}</td><td class="pt-pink text-center text-nowrap">${iu ? `<button type="button" class="btn btn-sm btn-outline-info rounded-pill py-0 px-2 me-1 lb-btn" data-url="${escapeHtml(iu)}" data-title="${escapeHtml(r.name + ' - ' + r.type)}"><i class="bi bi-zoom-in"></i></button>` : ''}<button type="button" class="btn btn-sm btn-outline-primary rounded-pill py-0 px-2 me-1 ae-ed" data-row="${r.rowIndex}"><i class="bi bi-pencil"></i></button><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2 ae-dl" data-row="${r.rowIndex}" data-name="${escapeHtml(r.name)}"><i class="bi bi-trash"></i></button></td></tr>`; }).join('');
-      tb.querySelectorAll('.lb-btn').forEach(b => b.addEventListener('click', () => openLightbox(b.getAttribute('data-url'), b.getAttribute('data-title'))));
-      tb.querySelectorAll('.ae-ed').forEach(b => b.addEventListener('click', () => {
-        const it = attCache.find(x => x.rowIndex === Number(b.getAttribute('data-row'))); if (!it) return;
-        document.getElementById('aeRowIndex').value = it.rowIndex; document.getElementById('aeExpectedName').value = it.name;
-        document.getElementById('aeHeaderInfo').textContent = `${it.name} • ${it.displayDate} ${it.timeStr}`;
-        document.getElementById('aeRole').value = it.role || ''; document.getElementById('aeShift').value = it.shift || '';
-        document.getElementById('aeChecklist').value = it.checklist || ''; document.getElementById('aeNote').value = it.note || '';
-        attEditModal.show();
-      }));
-      tb.querySelectorAll('.ae-dl').forEach(b => b.addEventListener('click', () => {
-        const rIdx = Number(b.getAttribute('data-row')), nm = b.getAttribute('data-name');
-        Swal.fire({ title: `ลบรายการของ "${nm}"?`, icon: 'warning', showCancelButton: true, confirmButtonText: 'ลบ', confirmButtonColor: '#dc3545' }).then(async r => {
-          if (!r.isConfirmed) return; try { await runAdmGas('deleteAttendanceRecord', adminPin, rIdx, nm); loadAttendanceAdmin(); } catch (e) { handleAuthError(e); }
-        });
-      }));
-    }
-    async function saveAttEditSubmit(e) {
-      e.preventDefault();
-      try { await runAdmGas('updateAttendanceRecord', adminPin, { rowIndex: document.getElementById('aeRowIndex').value, expectedName: document.getElementById('aeExpectedName').value, role: document.getElementById('aeRole').value, shift: document.getElementById('aeShift').value, checklist: document.getElementById('aeChecklist').value, note: document.getElementById('aeNote').value }); attEditModal.hide(); loadAttendanceAdmin(); } catch (err) { handleAuthError(err); }
     }
 
     async function runHealthCheck() {

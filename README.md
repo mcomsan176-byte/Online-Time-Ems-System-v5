@@ -8,7 +8,7 @@
 ## รายการไฟล์ในชุด GitHub Pages (6 ไฟล์)
 - `index.html` — หน้าลงเวลาปฏิบัติงาน + ประวัติวันนี้ + Dashboard ผู้บริหาร (รวมสมบูรณ์ในตัว)
 - `report.html` — หน้ารายงานเอกสารราชการ A4 (พิมพ์/PDF, ส่งออก Excel `.CSV` และ Word `.DOC`)
-- `admin.html` — ศูนย์ผู้ดูแลระบบ (บุคลากร, เช็กลิสต์ตามตำแหน่ง, ตั้งค่า/Telegram/PIN, ปิดเวรค้าง, บำรุงรักษา)
+- `admin.html` — ศูนย์ผู้ดูแลระบบ (ภาพรวม, บุคลากร, เช็กลิสต์ตามตำแหน่ง, ตั้งค่า/Telegram/PIN, บำรุงรักษา)
 - `config.js` — ไฟล์เก็บลิงก์ Google Apps Script Web App API (`GAS_API_URL`) จุดเดียว
 - `manifest.json` และ `icon.svg` — ไฟล์ตั้งค่า PWA สำหรับติดตั้งลงหน้าจอมือถือ (Add to Home Screen)
 
