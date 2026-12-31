@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="กู้ชีพลงเวลา">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='26' y='14' width='12' height='36' rx='3' fill='%23ef4444'/%3E%3Crect x='14' y='26' width='36' height='12' rx='3' fill='%23ef4444'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='26' y='14' width='12' height='36' rx='3' fill='%23ef4444'/%3E%3Crect x='14' y='26' width='36' height='12' rx='3' fill='%23ef4444'/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <title>ระบบลงเวลาปฏิบัติงานออนไลน์ | หน่วยกู้ชีพ อบต.พลับพลาไชย</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -17,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="./config.js"></script>
 
   <style>
     /* =====================================================================
@@ -412,14 +414,6 @@
       border-top-color: #38bdf8; border-radius: 50%; animation: spinRotate 0.9s linear infinite;
     }
 
-    .demo-banner {
-      background: linear-gradient(90deg, #fef3c7, #fde68a);
-      color: #78350f;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      text-align: center;
-    }
 
     .app-footer { text-align: center; margin-top: 32px; font-size: 0.78rem; color: var(--text-muted); }
 
@@ -494,10 +488,6 @@
 </head>
 <body data-theme="ems" data-dark="false">
 
-  <!-- แจ้งเตือนอัตโนมัติเมื่อเปิดไฟล์นอก Google Apps Script (โหมดข้อมูลจำลอง) -->
-  <div id="demoModeBanner" class="demo-banner d-none">
-    <i class="bi bi-flask-fill me-1"></i>โหมดตัวอย่าง (Preview Mock Data) — แสดงข้อมูลจำลองอัตโนมัติเนื่องจากเปิดไฟล์นอก Google Apps Script (ไม่กระทบฐานข้อมูลจริง)
-  </div>
 
   <!-- Loading Overlay -->
   <div class="loading-overlay" id="loadingOverlay">
@@ -538,7 +528,7 @@
                 <button type="button" class="hero-ctrl-btn" onclick="setAppFontScale(112)">ก+</button>
               </span>
               <span class="hero-ctrl-btn" id="envBadgeHero" style="cursor:default;">
-                <i class="bi bi-cloud-check-fill text-warning"></i><span id="envBadgeText">เชื่อมต่อ GAS</span>
+                <i class="bi bi-cloud-check-fill text-warning"></i><span id="envBadgeText">เชื่อมต่อ API</span>
               </span>
             </div>
           </div>
@@ -570,10 +560,10 @@
       <button type="button" class="portal-pill-btn pill-purple" id="navDashboardBtn" onclick="switchView('dashboard')">
         <i class="bi bi-speedometer2"></i> Dashboard ผู้บริหาร
       </button>
-      <a href="<?= webAppUrl ?>?page=report" target="_top" class="portal-pill-btn pill-rose" id="navReportLink">
+      <a href="./report.html" class="portal-pill-btn pill-rose" id="navReportLink">
         <i class="bi bi-file-earmark-text-fill"></i> รายงานราชการ A4
       </a>
-      <a href="<?= webAppUrl ?>?page=admin" target="_top" class="portal-pill-btn pill-navy" id="navAdminLink">
+      <a href="./admin.html" class="portal-pill-btn pill-navy" id="navAdminLink">
         <i class="bi bi-gear-fill"></i> Admin
       </a>
     </div>
@@ -591,9 +581,6 @@
           <h5 class="fw-bold mb-0"><i class="bi bi-person-badge-fill text-primary me-1"></i>บันทึกเวลาปฏิบัติงาน</h5>
           <small class="text-muted">กะกลางวัน 07:01–19:00 น. • กะกลางคืน 19:01–06:59 น.</small>
         </div>
-        <button type="button" id="demoGpsFillBtn" class="btn btn-sm btn-outline-warning rounded-pill d-none" onclick="fillMockGps()">
-          <i class="bi bi-magic me-1"></i>จำลองพิกัดในพื้นที่
-        </button>
       </div>
 
       <div id="configWarningAlert" class="alert alert-warning small d-none rounded-3" role="alert">
@@ -821,29 +808,1345 @@
     </footer>
   </main>
 
-  <!-- มุมมอง D: Dashboard ผู้บริหาร (Layout A Civic Navy Sidebar — ฝังจาก dashboard.html บน GAS) -->
-  <?!= include('dashboard'); ?>
+  <!-- มุมมอง D: Dashboard ผู้บริหาร (Layout A Civic Navy Sidebar — รวมในตัวสำหรับ GitHub Pages) -->
+<!-- =========================================================================
+     dashboard.html — Executive Dashboard (Layout A: Civic Navy Sidebar 260px)
+     Thai Civic & EdTech Vibrant UI/UX Design System:
+     - Civic Navy Sidebar + Cyan Active Glow Pill + Profile Card + Rose Lock Btn
+     - Gradient KPI Cards + Translucent Geometric Circles & Watermark Icons
+     - Rainbow Header & Pastel Tinted Columns Tables (+ Dark Mode Support)
+     - Chart.js Annotated Donut & Rounded Bar Charts + Blue→Amber Progress Bars
+     - Thai 7-Color Day Calendar (Click day to inspect shifts & leaves)
+     - Side-by-Side 2-Month Comparison (Sky vs Rose + Amber Compare Button)
+     ========================================================================= -->
+<style>
+  /* Layout A: Civic Navy Sidebar Shell */
+  .dash-layout-shell { display: flex; min-height: 100vh; width: 100%; }
 
-  <!-- Fallback Card เมื่อเปิด form.html ตรง ๆ นอก Google Apps Script (เพราะ include() ไม่ถูกประมวลผล) -->
-  <div id="localDashFallback" class="staff-wrapper d-none">
-    <div class="form-card text-center">
-      <i class="bi bi-speedometer2 text-primary fs-1 mb-2 d-block"></i>
-      <h5 class="fw-bold">Dashboard ผู้บริหาร (โหมด Preview)</h5>
-      <p class="text-muted small">เมื่อรันบน Google Apps Script คำสั่ง <code>include('dashboard')</code> จะฝังหน้า Dashboard แบบ Civic Navy Sidebar ลงตรงนี้อัตโนมัติครับ<br>*(หมายเหตุ: <code>dashboard.html</code> เป็นไฟล์ส่วนย่อยสำหรับฝังใน GAS จึงไม่สามารถเปิดเดี่ยว ๆ ได้ — หากต้องการพรีวิวหน้าอื่นให้เปิดไฟล์ <code>report.html</code> หรือ <code>admin.html</code>)*</p>
-      <button type="button" class="btn btn-primary rounded-pill px-4" onclick="switchView('form')"><i class="bi bi-arrow-left me-1"></i>กลับหน้าลงเวลา</button>
+  .dash-sidebar {
+    width: 260px; flex-shrink: 0;
+    background: linear-gradient(180deg, #0f172a 0%, #13203c 65%, #0f172a 100%);
+    color: #e2e8f0; display: flex; flex-direction: column;
+    position: sticky; top: 0; height: 100vh; z-index: 1040;
+    box-shadow: 6px 0 24px rgba(15, 23, 42, 0.25);
+    transition: transform 0.25s ease;
+  }
+  .dash-sb-brand { padding: 20px 18px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+  .dash-sb-emblem {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
+  }
+  .dash-sb-menu { padding: 14px 12px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .dash-sb-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; padding: 6px 12px 2px; font-weight: 600; }
+  .dash-sb-btn {
+    border: none; width: 100%; text-align: left; background: transparent; color: #cbd5e1;
+    border-radius: 12px; padding: 10px 14px; font-size: 0.88rem; font-weight: 500;
+    display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .dash-sb-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+  .dash-sb-btn.active {
+    background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%);
+    color: #082f49; font-weight: 700;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+  }
+  .dash-sb-footer { padding: 14px; border-top: 1px solid rgba(148, 163, 184, 0.16); background: rgba(2, 6, 23, 0.35); }
+  .dash-profile-card {
+    display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06); margin-bottom: 10px;
+  }
+  .dash-lock-btn {
+    width: 100%; border: none; border-radius: 10px; padding: 8px 12px;
+    background: #e11d48; color: #ffffff; font-weight: 600; font-size: 0.84rem;
+    cursor: pointer; transition: opacity 0.2s ease;
+  }
+  .dash-lock-btn:hover { opacity: 0.9; }
+
+  .dash-sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 1035; }
+  .dash-sb-backdrop.show { display: block; }
+
+  .dash-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .dash-topbar {
+    background: var(--card-bg); backdrop-filter: var(--card-backdrop);
+    padding: 12px 20px; border-bottom: 1px solid var(--card-border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    position: sticky; top: 0; z-index: 1020;
+  }
+  .dash-content-pad { padding: 20px; max-width: 1320px; width: 100%; margin: 0 auto; }
+
+  /* PIN Gate */
+  .pin-gate-container { max-width: 440px; margin: 60px auto; padding: 0 16px; }
+  .pin-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 22px; padding: 34px 26px; box-shadow: var(--shadow-md); text-align: center;
+  }
+  .pin-input { font-size: 1.5rem; letter-spacing: 8px; text-align: center; font-weight: 700; border-radius: 12px; padding: 12px; }
+
+  /* Accent-Bordered Panels */
+  .dash-panel {
+    background: var(--card-bg); backdrop-filter: var(--card-backdrop);
+    border: 1px solid var(--card-border); border-radius: 18px;
+    padding: 20px; box-shadow: var(--shadow-sm); height: 100%;
+  }
+
+  /* Decorative Gradient KPI Cards */
+  .dash-kpi-card {
+    border-radius: 18px; padding: 18px; color: #ffffff;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    cursor: pointer; position: relative; overflow: hidden; height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .dash-kpi-card::before {
+    content: ""; position: absolute; width: 88px; height: 88px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14); top: -24px; right: -18px; pointer-events: none;
+  }
+  .dash-kpi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.20); }
+  .dash-kpi-card.active-filter { outline: 3px solid #facc15; outline-offset: 2px; }
+  .dash-kpi-bg-icon { position: absolute; right: 8px; bottom: -10px; font-size: 3.6rem; opacity: 0.22; pointer-events: none; }
+  .dash-kpi-value { font-size: 2rem; font-weight: 700; line-height: 1.15; }
+  .dash-kpi-label { font-size: 0.83rem; opacity: 0.94; font-weight: 500; }
+
+  .kpi-grad-slate  { background: linear-gradient(135deg, #334155 0%, #64748b 100%); }
+  .kpi-grad-blue   { background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%); }
+  .kpi-grad-green  { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+  .kpi-grad-amber  { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); }
+  .kpi-grad-cyan   { background: linear-gradient(135deg, #0284c7 0%, #22d3ee 100%); }
+  .kpi-grad-purple { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); }
+
+  /* Rainbow Header & Pastel Tinted Columns Table */
+  .rb-table-wrap { border-radius: 16px; overflow-x: auto; border: 1px solid var(--card-border); }
+  .rb-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; margin-bottom: 0; }
+  .rb-table thead th { color: #ffffff !important; font-weight: 600; padding: 11px 10px; border: none; white-space: nowrap; }
+  .rb-table tbody td { padding: 10px 10px; vertical-align: middle; border-bottom: 1px solid rgba(148, 163, 184, 0.22); }
+  .rb-table tbody tr:last-child td { border-bottom: none; }
+
+  .rh-blue    { background-color: #2563eb !important; }
+  .rh-purple  { background-color: #7c3aed !important; }
+  .rh-emerald { background-color: #059669 !important; }
+  .rh-pink    { background-color: #db2777 !important; }
+  .rh-orange  { background-color: #ea580c !important; }
+  .rh-cyan    { background-color: #0891b2 !important; }
+  .rh-indigo  { background-color: #4f46e5 !important; }
+  .rh-slate   { background-color: #334155 !important; }
+
+  .pt-blue    { background-color: rgba(239, 246, 255, 0.82); }
+  .pt-purple  { background-color: rgba(245, 243, 255, 0.82); }
+  .pt-emerald { background-color: rgba(236, 253, 245, 0.82); }
+  .pt-pink    { background-color: rgba(253, 242, 248, 0.82); }
+  .pt-orange  { background-color: rgba(255, 247, 237, 0.82); }
+  .pt-cyan    { background-color: rgba(236, 254, 255, 0.82); }
+  .pt-indigo  { background-color: rgba(238, 242, 255, 0.82); }
+  .pt-slate   { background-color: rgba(248, 250, 252, 0.82); }
+
+  body[data-dark="true"] .pt-blue    { background-color: rgba(37, 99, 235, 0.14); }
+  body[data-dark="true"] .pt-purple  { background-color: rgba(124, 58, 237, 0.14); }
+  body[data-dark="true"] .pt-emerald { background-color: rgba(16, 185, 129, 0.14); }
+  body[data-dark="true"] .pt-pink    { background-color: rgba(219, 39, 119, 0.14); }
+  body[data-dark="true"] .pt-orange  { background-color: rgba(234, 88, 12, 0.14); }
+  body[data-dark="true"] .pt-cyan    { background-color: rgba(8, 145, 178, 0.14); }
+  body[data-dark="true"] .pt-indigo  { background-color: rgba(79, 70, 229, 0.14); }
+  body[data-dark="true"] .pt-slate   { background-color: rgba(148, 163, 184, 0.10); }
+
+  /* Horizontal Blue → Amber Progress Bar */
+  .civic-prog-track { width: 100%; height: 11px; border-radius: 50px; background: rgba(148, 163, 184, 0.24); overflow: hidden; }
+  .civic-prog-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, #2563eb 0%, #f59e0b 100%); transition: width 0.5s ease; }
+
+  /* Thai 7-Color Day Calendar */
+  .thai-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .cal-head {
+    color: #ffffff; font-weight: 700; text-align: center; font-size: 0.82rem;
+    padding: 8px 4px; border-radius: 10px;
+  }
+  .cal-sun { background: #ef4444; }
+  .cal-mon { background: #eab308; color: #422006; }
+  .cal-tue { background: #ec4899; }
+  .cal-wed { background: #10b981; }
+  .cal-thu { background: #f97316; }
+  .cal-fri { background: #0ea5e9; }
+  .cal-sat { background: #8b5cf6; }
+
+  .cal-cell {
+    min-height: 92px; border-radius: 12px; padding: 6px;
+    border: 1px solid var(--card-border); background: var(--card-bg);
+    cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .cal-cell:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12); border-color: #3b82f6; }
+  .cal-cell.empty { background: transparent; border: none; cursor: default; pointer-events: none; min-height: 20px; }
+  .cal-day-num {
+    width: 26px; height: 26px; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-weight: 700; font-size: 0.82rem;
+  }
+  .cal-cell.is-today .cal-day-num { background: #2563eb; color: #ffffff; box-shadow: 0 3px 8px rgba(37, 99, 235, 0.45); }
+  .cal-pill { font-size: 0.68rem; border-radius: 50px; padding: 1px 6px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-pill-day { background: rgba(245, 158, 11, 0.22); color: #92400e; }
+  .cal-pill-night { background: rgba(37, 99, 235, 0.18); color: #1d4ed8; }
+  .cal-pill-leave { background: rgba(6, 182, 212, 0.20); color: #0e7490; }
+  body[data-dark="true"] .cal-pill-day { background: rgba(245, 158, 11, 0.26); color: #fde68a; }
+  body[data-dark="true"] .cal-pill-night { background: rgba(59, 130, 246, 0.28); color: #93c5fd; }
+  body[data-dark="true"] .cal-pill-leave { background: rgba(6, 182, 212, 0.26); color: #67e8f9; }
+
+  /* Side-by-Side Comparison Cards */
+  .cmp-card-left {
+    background: #e0f2fe; border: 2px solid #7dd3fc; border-radius: 18px; padding: 20px; color: #0c4a6e; height: 100%;
+  }
+  .cmp-card-right {
+    background: #ffe4e6; border: 2px solid #fda4af; border-radius: 18px; padding: 20px; color: #881337; height: 100%;
+  }
+  body[data-dark="true"] .cmp-card-left { background: rgba(14, 165, 233, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #e0f2fe; }
+  body[data-dark="true"] .cmp-card-right { background: rgba(244, 63, 94, 0.16); border-color: rgba(251, 113, 133, 0.45); color: #ffe4e6; }
+  .cmp-btn-center {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff; border: none; border-radius: 50px; font-weight: 700;
+    padding: 12px 22px; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+  }
+
+  .staff-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 6px;
+    border-radius: 50px; font-size: 0.82rem; font-weight: 500; margin: 0 6px 8px 0;
+    border: 1px solid var(--card-border); background: rgba(148, 163, 184, 0.12); color: var(--text-main);
+  }
+  .live-pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; display: inline-block; position: relative; margin-right: 4px; }
+  .live-pulse-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #10b981; animation: dashLivePulse 1.6s ease-out infinite; }
+  @keyframes dashLivePulse { 0% { transform: scale(0.8); opacity: 0.95; } 100% { transform: scale(1.9); opacity: 0; } }
+
+  .record-mobile-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 15px; box-shadow: var(--shadow-sm); height: 100%; }
+  .pill-list { max-height: 220px; overflow-y: auto; }
+  .chart-box { position: relative; height: 240px; width: 100%; }
+
+  @media (max-width: 991px) {
+    .dash-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+    .dash-sidebar.open { transform: translateX(0); }
+    .dash-content-pad { padding: 14px; }
+    .cal-cell { min-height: 68px; padding: 4px; }
+    .cal-pill { font-size: 0.6rem; padding: 1px 4px; }
+  }
+
+  /* Numeric PIN Keypad & Shake Effect */
+  .pin-dots { display: flex; justify-content: center; gap: 10px; min-height: 22px; margin-bottom: 14px; flex-wrap: wrap; }
+  .pin-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #94a3b8; transition: all 0.15s ease; }
+  .pin-dot.filled { background: #2563eb; border-color: #2563eb; transform: scale(1.15); }
+  .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 260px; margin: 0 auto 14px; }
+  .pin-key { border: 1px solid var(--card-border); background: rgba(148,163,184,0.12); color: var(--text-main); border-radius: 14px; padding: 11px 0; font-size: 1.2rem; font-weight: 700; cursor: pointer; transition: transform 0.1s ease, background 0.15s ease; }
+  .pin-key:hover { background: rgba(14,165,233,0.18); }
+  .pin-key:active { transform: scale(0.94); }
+  @keyframes pinShake { 0%,100%{transform:translateX(0);} 20%,60%{transform:translateX(-10px);} 40%,80%{transform:translateX(10px);} }
+  .pin-shake { animation: pinShake 0.4s ease; }
+
+  /* TV Kiosk Command Center Mode */
+  body.dash-tv-mode .dash-sidebar,
+  body.dash-tv-mode #dashSbBackdrop { display: none !important; }
+  body.dash-tv-mode .dash-content-pad { max-width: 100%; padding: 16px 24px; }
+  body.dash-tv-mode .dash-kpi-value { font-size: 2.8rem; }
+  .tv-countdown-bar { height: 4px; background: rgba(148,163,184,0.22); overflow: hidden; display: none; }
+  body.dash-tv-mode .tv-countdown-bar { display: block; }
+  .tv-countdown-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9, #f59e0b); width: 100%; transition: width 1s linear; }
+  .tv-clock-pill { display: none; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; }
+  body.dash-tv-mode .tv-clock-pill { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Quick Shift/Issue Filter Chips */
+  .dash-qchip { border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-main); border-radius: 50px; padding: 4px 12px; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.15s ease; }
+  .dash-qchip.active { background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #ffffff; border-color: transparent; box-shadow: 0 3px 10px rgba(37,99,235,0.3); }
+  .dash-qchip.warn.active { background: linear-gradient(135deg, #d97706, #f59e0b); }
+</style>
+
+<div id="dashboardSectionWrapper" class="d-none">
+
+  <!-- PIN Gate -->
+  <div id="pinGateSection" class="pin-gate-container d-none">
+    <div class="pin-card">
+      <div class="mb-3">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary" style="width:68px;height:68px;">
+          <i class="bi bi-shield-lock-fill fs-2"></i>
+        </span>
+      </div>
+      <h4 class="fw-bold mb-1">Dashboard ผู้บริหาร</h4>
+      <p class="text-muted small mb-4">กรุณากรอกรหัส PIN ผู้บริหารเพื่อเข้าดูรายงานสรุป</p>
+      <form id="pinForm">
+        <div class="pin-dots" id="dashPinDots">
+          <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+        <div class="mb-2">
+          <input type="password" id="pinInput" class="form-control pin-input" placeholder="••••" inputmode="numeric" autocomplete="off" required oninput="renderDashPinDots()">
+        </div>
+        <div class="pin-keypad">
+          <button type="button" class="pin-key" onclick="dashKeyTap('1')">1</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('2')">2</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('3')">3</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('4')">4</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('5')">5</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('6')">6</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('7')">7</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('8')">8</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('9')">9</button>
+          <button type="button" class="pin-key text-danger" onclick="dashKeyClear()">C</button>
+          <button type="button" class="pin-key" onclick="dashKeyTap('0')">0</button>
+          <button type="button" class="pin-key" onclick="dashKeyBack()"><i class="bi bi-backspace"></i></button>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-semibold" id="pinSubmitBtn">
+          <i class="bi bi-unlock-fill me-1"></i> เข้าสู่ระบบ Dashboard
+        </button>
+      </form>
+      <div class="mt-3">
+        <button type="button" class="btn btn-link btn-sm text-decoration-none text-secondary" onclick="switchView('form')">
+          <i class="bi bi-arrow-left me-1"></i>กลับหน้าลงเวลาปฏิบัติงาน
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- Layout A: Civic Navy Sidebar + Executive Workspace -->
+  <div id="dashboardContent" class="dash-layout-shell d-none">
+    <div class="dash-sb-backdrop" id="dashSbBackdrop" onclick="toggleDashSidebar(false)"></div>
+
+    <!-- Sidebar 260px -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-sb-brand d-flex align-items-center gap-3">
+        <div class="dash-sb-emblem">🚑</div>
+        <div>
+          <div class="fw-bold text-white" style="font-size:0.98rem;">EMS Command</div>
+          <div class="text-info" style="font-size:0.72rem;">อบต.พลับพลาไชย</div>
+        </div>
+      </div>
+
+      <div class="dash-sb-menu">
+        <div class="dash-sb-label">รายงานผู้บริหาร</div>
+        <button type="button" class="dash-sb-btn active" id="tabDailyModeBtn" onclick="switchDashboardMode('daily')">
+          <i class="bi bi-speedometer2"></i> สรุปรายวัน
+        </button>
+        <button type="button" class="dash-sb-btn" id="tabMonthlyModeBtn" onclick="switchDashboardMode('monthly')">
+          <i class="bi bi-file-earmark-excel-fill"></i> สรุปรายเดือน & Excel
+        </button>
+        <button type="button" class="dash-sb-btn" id="tabCalendarModeBtn" onclick="switchDashboardMode('calendar')">
+          <i class="bi bi-calendar3"></i> ปฏิทินเวร 7 สี
+        </button>
+        <button type="button" class="dash-sb-btn" id="tabCompareModeBtn" onclick="switchDashboardMode('compare')">
+          <i class="bi bi-layout-split"></i> เปรียบเทียบ 2 เดือน
+        </button>
+
+        <div class="dash-sb-label mt-3">สลับหน้าหลัก</div>
+        <button type="button" class="dash-sb-btn" onclick="switchView('form')">
+          <i class="bi bi-geo-alt-fill text-info"></i> กลับหน้าลงเวลา
+        </button>
+        <a href="./report.html" class="dash-sb-btn" id="dashSbReportLink">
+          <i class="bi bi-printer-fill text-warning"></i> รายงานราชการ A4
+        </a>
+        <a href="./admin.html" class="dash-sb-btn" id="dashSbAdminLink">
+          <i class="bi bi-gear-fill text-success"></i> ศูนย์ผู้ดูแลระบบ (Admin)
+        </a>
+      </div>
+
+      <div class="dash-sb-footer">
+        <div class="dash-profile-card">
+          <span class="avatar-circle" style="background:#0ea5e9; width:36px; height:36px;">ผบ</span>
+          <div style="min-width:0;">
+            <div class="fw-semibold text-white small text-truncate">ผู้บริหาร / หัวหน้าชุด</div>
+            <div style="font-size:0.7rem; color:#94a3b8;">สิทธิ์เข้าถึงรายงาน</div>
+          </div>
+        </div>
+        <button type="button" class="dash-lock-btn" id="dashSidebarLockBtn" onclick="logoutPin(true)">
+          <i class="bi bi-box-arrow-right me-1"></i> ออกจากระบบ / ล็อกหน้าจอ
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="dash-main">
+      <div class="dash-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-outline-primary d-lg-none rounded-3" onclick="toggleDashSidebar(true)">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h5 class="fw-bold mb-0" id="dashTopTitle">Dashboard สรุปรายวัน</h5>
+            <div class="text-muted small" id="dashTopSub">หน่วยกู้ชีพ อบต.พลับพลาไชย • เวร 12 ชม. (07:01–19:00 / 19:01–06:59)</div>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="badge rounded-pill bg-danger tv-clock-pill" id="dashTvClock"><span class="live-pulse-dot" style="background:#fff;"></span>LIVE <span id="dashTvTime">--:--:--</span> (<span id="dashTvCountdown">60</span>s)</span>
+          <span class="btn-group btn-group-sm" title="ปรับขนาดตัวอักษร">
+            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAppFontScale(92)">ก-</button>
+            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAppFontScale(100)">ก</button>
+            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAppFontScale(112)">ก+</button>
+          </span>
+          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" id="dashTvModeBtn" onclick="toggleDashTvMode()" title="โหมดจอทีวีศูนย์สั่งการ (Esc เพื่อออก)">
+            <i class="bi bi-tv me-1"></i><span id="dashTvBtnLabel">โหมดจอทีวี</span>
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="toggleVisualTheme()">
+            <i class="bi bi-palette-fill me-1"></i>ธีม
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="toggleDarkMode()">
+            <i class="bi bi-moon-stars-fill me-1" id="dashDarkBtnIcon"></i><span id="dashDarkBtnLabel">โหมดมืด</span>
+          </button>
+        </div>
+      </div>
+      <div class="tv-countdown-bar"><div class="tv-countdown-fill" id="dashTvCountFill"></div></div>
+      <div class="rainbow-accent-bar"></div>
+
+      <div class="dash-content-pad">
+
+        <!-- ================= PANE 1: สรุปรายวัน ================= -->
+        <div id="dailyDashboardPane">
+          <div class="dash-panel mb-4 border-start border-4 border-primary">
+            <div class="row g-3 align-items-center justify-content-between">
+              <div class="col-md-5">
+                <div class="text-muted small">ข้อมูลประจำวันที่</div>
+                <h5 class="fw-bold mb-0"><span id="displayDateLabel">-</span> <small class="text-muted fw-normal fs-6" id="updatedAtLabel"></small></h5>
+              </div>
+              <div class="col-md-7 d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+                <input type="date" id="datePicker" class="form-control form-control-sm" style="width:155px; border-radius:8px;" onchange="loadDashboard()">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="setDashQuickDate(0)">วันนี้</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="setDashQuickDate(-1)">เมื่อวาน</button>
+                <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" onclick="loadDashboard()"><i class="bi bi-arrow-clockwise me-1"></i>รีเฟรช</button>
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="copyDashExecutiveSummary()"><i class="bi bi-clipboard-check me-1"></i>คัดลอกสรุป</button>
+                <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" onclick="exportDashDailyCsv()"><i class="bi bi-file-earmark-spreadsheet me-1"></i>CSV</button>
+                <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="confirmSendTelegram()"><i class="bi bi-telegram me-1"></i>ส่ง Telegram</button>
+              </div>
+            </div>
+            <div id="loadingBar" class="small text-primary mt-2 d-none"><span class="spinner-border spinner-border-sm me-2"></span>กำลังดึงข้อมูลล่าสุด...</div>
+          </div>
+
+          <!-- KPI 4 การ์ด -->
+          <div class="row g-3 mb-4 row-cols-2 row-cols-md-4">
+            <div class="col"><div class="dash-kpi-card kpi-grad-slate" id="dash-kpi-all" onclick="setDashFilter('ALL')"><div class="dash-kpi-label">เจ้าหน้าที่ทั้งหมด</div><div class="dash-kpi-value" id="totalStaffCount">0</div><i class="bi bi-people-fill dash-kpi-bg-icon"></i></div></div>
+            <div class="col"><div class="dash-kpi-card kpi-grad-blue" id="dash-kpi-in" onclick="setDashFilter('IN')"><div class="dash-kpi-label">มาปฏิบัติงานวันนี้</div><div class="dash-kpi-value" id="inCount">0</div><i class="bi bi-person-check-fill dash-kpi-bg-icon"></i></div></div>
+            <div class="col"><div class="dash-kpi-card kpi-grad-green" id="dash-kpi-completed" onclick="setDashFilter('COMPLETED')"><div class="dash-kpi-label">ลงเวลาออกครบ</div><div class="dash-kpi-value" id="outCount">0</div><i class="bi bi-door-open-fill dash-kpi-bg-icon"></i></div></div>
+            <div class="col"><div class="dash-kpi-card kpi-grad-amber" id="dash-kpi-working" onclick="setDashFilter('WORKING')"><div class="dash-kpi-label">ยังไม่ลงเวลาออก</div><div class="dash-kpi-value" id="notOutCount">0</div><i class="bi bi-hourglass-split dash-kpi-bg-icon"></i></div></div>
+          </div>
+
+          <!-- Chart.js Annotated Donut + Bar + Progress Bars -->
+          <div class="row g-3 mb-4">
+            <div class="col-lg-5">
+              <div class="dash-panel border-top border-4 border-primary">
+                <h6 class="fw-bold mb-2"><i class="bi bi-pie-chart-fill text-primary me-1"></i>สัดส่วนกำลังพลประจำวัน (ป้ายจำนวน + %)</h6>
+                <div class="chart-box"><canvas id="dashDonutCanvas"></canvas></div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="dash-panel border-top border-4 border-warning">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-fill text-warning me-1"></i>กราฟแท่งกำลังพลแยกเวร 12 ชม. & หน้าที่</h6>
+                  <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill" id="dashAttendanceRateBadge">อัตราเข้าเวร 0%</span>
+                </div>
+                <div class="chart-box" style="height:190px;"><canvas id="dashBarCanvas"></canvas></div>
+                <div class="mt-2">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="text-muted">ความพร้อมกำลังพลรวม (อัตราการเข้าเวรปฏิบัติงาน)</span>
+                    <strong id="dashReadinessPctLabel">0%</strong>
+                  </div>
+                  <div class="civic-prog-track"><div class="civic-prog-fill" id="dashReadinessProgFill" style="width:0%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- เวรข้ามวัน -->
+          <div id="carryOverCard" class="dash-panel mb-4 border-start border-4 border-info d-none">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+              <h6 class="fw-bold text-info-emphasis mb-0"><i class="bi bi-moon-stars-fill text-info me-1"></i>เวรข้ามวันจากเมื่อวาน (<span id="carryOverBadge">0</span>)</h6>
+              <span class="badge rounded-pill bg-info bg-opacity-10 text-info-emphasis border border-info border-opacity-25">19:01–06:59</span>
+            </div>
+            <div id="carryOverList" class="small"></div>
+          </div>
+
+          <!-- การ์ดความพร้อมรถ/อุปกรณ์ล่าสุด (Readiness Snapshot) -->
+          <div class="dash-panel mb-4 border-start border-4 border-success" id="dashReadinessCard">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-5">
+                <div class="small text-muted"><i class="bi bi-truck-front-fill text-success me-1"></i>ความพร้อมรถ / อุปกรณ์กู้ชีพจากเช็กลิสต์ล่าสุด</div>
+                <div class="fw-bold" id="dashReadinessHead">ยังไม่มีข้อมูลเช็กลิสต์ในวันที่เลือก</div>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex justify-content-between small mb-1"><span class="text-muted">รายการที่ตรวจผ่าน</span><strong id="dashChkRatioText">0/0</strong></div>
+                <div class="civic-prog-track"><div class="civic-prog-fill" id="dashChkRatioFill" style="width:0%;"></div></div>
+              </div>
+              <div class="col-md-3 text-md-end" id="dashReadinessBadgeWrap"><span class="badge rounded-pill bg-secondary">รอข้อมูล</span></div>
+            </div>
+          </div>
+
+          <!-- 2 กล่องรายชื่อ -->
+          <div class="row g-3 mb-4">
+            <div class="col-lg-6"><div class="dash-panel border-top border-4 border-warning"><h6 class="fw-bold mb-2"><i class="bi bi-clock-fill text-warning me-1"></i>ยังไม่ลงเวลาออก (<span id="notOutBadge">0</span>)</h6><div id="notOutList" class="pill-list small"></div></div></div>
+            <div class="col-lg-6"><div class="dash-panel border-top border-4 border-danger"><h6 class="fw-bold mb-2"><i class="bi bi-person-x-fill text-danger me-1"></i>ไม่พบข้อมูล / ยังไม่ลงเวลา (<span id="absentBadge">0</span>)</h6><div id="absentList" class="pill-list small"></div></div></div>
+          </div>
+
+          <!-- ตารางหัวสีรุ้ง + พื้นหลังพาสเทล -->
+          <div class="dash-panel">
+            <div class="row g-2 align-items-center justify-content-between mb-3">
+              <div class="col-md-5 d-flex flex-wrap align-items-center gap-2">
+                <h6 class="fw-bold mb-0"><i class="bi bi-table text-primary me-1"></i>รายละเอียดการลงเวลา</h6>
+                <span class="badge rounded-pill bg-light text-dark border" id="dashRecordCount">0 รายการ</span>
+                <span class="badge rounded-pill bg-primary d-none" id="dashActiveFilterBadge" style="cursor:pointer;" onclick="setDashFilter('ALL')"></span>
+              </div>
+              <div class="col-md-7 d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-primary" id="dashViewTableBtn" onclick="setDashViewMode('table')"><i class="bi bi-list-ul"></i> ตาราง</button>
+                  <button type="button" class="btn btn-outline-primary" id="dashViewCardBtn" onclick="setDashViewMode('card')"><i class="bi bi-grid-fill"></i> การ์ด</button>
+                </div>
+                <input type="text" id="searchInput" class="form-control form-control-sm" style="max-width:190px;" placeholder="ค้นหาชื่อ / หน้าที่..." oninput="renderDashRecords()">
+                <select id="statusFilter" class="form-select form-select-sm" style="max-width:155px;" onchange="setDashFilter(this.value)">
+                  <option value="ALL">สถานะทั้งหมด</option>
+                  <option value="COMPLETED">ลงเวลาครบ</option>
+                  <option value="WORKING">ยังไม่ลงเวลาออก</option>
+                  <option value="OVERNIGHT_OUT">ออกเวรข้ามคืน</option>
+                  <option value="ABSENT">ยังไม่มาลงเวลา</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+              <span class="small text-muted fw-semibold"><i class="bi bi-funnel me-1"></i>กรองด่วน:</span>
+              <button type="button" class="dash-qchip active" id="dqchip-ALL" onclick="setDashQuickChip('ALL')">ทั้งหมด</button>
+              <button type="button" class="dash-qchip" id="dqchip-DAY" onclick="setDashQuickChip('DAY')">☀️ กลางวัน (07:01–19:00)</button>
+              <button type="button" class="dash-qchip" id="dqchip-NIGHT" onclick="setDashQuickChip('NIGHT')">🌙 กลางคืน (19:01–06:59)</button>
+              <button type="button" class="dash-qchip warn" id="dqchip-NOTE" onclick="setDashQuickChip('NOTE')">⚠️ มีหมายเหตุ / แจ้งปัญหา</button>
+            </div>
+
+            <div class="rb-table-wrap" id="dashTableWrapper">
+              <table class="rb-table">
+                <thead>
+                  <tr>
+                    <th class="rh-blue">ชื่อ-นามสกุล / กะเวร</th>
+                    <th class="rh-purple">หน้าที่</th>
+                    <th class="rh-emerald text-center">เวลาเข้า</th>
+                    <th class="rh-pink text-center">เวลาออก</th>
+                    <th class="rh-indigo text-center">ระยะเวลา</th>
+                    <th class="rh-orange">เช็กลิสต์ / หมายเหตุ</th>
+                    <th class="rh-cyan text-center">สถานะ</th>
+                    <th class="rh-slate text-center">หลักฐาน</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"><tr><td colspan="8" class="text-center text-muted py-4">ยังไม่มีข้อมูล</td></tr></tbody>
+              </table>
+            </div>
+            <div class="row g-3 d-none" id="dashCardsWrapper"></div>
+          </div>
+        </div>
+
+        <!-- ================= PANE 2: สรุปรายเดือน ================= -->
+        <div id="monthlyDashboardPane" class="d-none">
+          <div class="dash-panel mb-4 border-start border-4 border-success">
+            <div class="row g-3 align-items-center justify-content-between">
+              <div class="col-md-5">
+                <div class="text-muted small">สรุปประจำเดือน</div>
+                <h5 class="fw-bold mb-0" id="displayMonthLabel">-</h5>
+              </div>
+              <div class="col-md-7 d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+                <input type="month" id="monthPicker" class="form-control form-control-sm" style="width:165px;" onchange="loadMonthlyDashboard()">
+                <button type="button" class="btn btn-primary btn-sm rounded-pill px-3" onclick="loadMonthlyDashboard()"><i class="bi bi-arrow-clockwise me-1"></i>คำนวณใหม่</button>
+                <button type="button" class="btn btn-success btn-sm rounded-pill px-3" onclick="exportMonthlySummaryCsv()"><i class="bi bi-download me-1"></i>Excel (.CSV)</button>
+                <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" onclick="exportDetailedShiftsCsv()"><i class="bi bi-list-columns-reverse me-1"></i>รายการละเอียด</button>
+              </div>
+            </div>
+            <div id="monthlyLoadingBar" class="small text-primary mt-2 d-none"><span class="spinner-border spinner-border-sm me-2"></span>กำลังประมวลผล...</div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3"><div class="dash-kpi-card kpi-grad-blue"><div class="dash-kpi-label">จำนวนเวรเข้างานรวม</div><div class="dash-kpi-value" id="mTotalShifts">-</div><i class="bi bi-calendar-check dash-kpi-bg-icon"></i></div></div>
+            <div class="col-6 col-lg-3"><div class="dash-kpi-card kpi-grad-green"><div class="dash-kpi-label">ชั่วโมงปฏิบัติงานรวม</div><div class="dash-kpi-value" style="font-size:1.5rem;" id="mTotalHours">-</div><i class="bi bi-stopwatch-fill dash-kpi-bg-icon"></i></div></div>
+            <div class="col-6 col-lg-3"><div class="dash-kpi-card kpi-grad-amber"><div class="dash-kpi-label">เวรยังไม่ลงเวลาออก</div><div class="dash-kpi-value" id="mIncompleteShifts">-</div><i class="bi bi-exclamation-circle dash-kpi-bg-icon"></i></div></div>
+            <div class="col-6 col-lg-3"><div class="dash-kpi-card kpi-grad-cyan"><div class="dash-kpi-label">อัตราลงเวลาออกครบ</div><div class="dash-kpi-value" id="mCompletionRate">-</div><i class="bi bi-patch-check-fill dash-kpi-bg-icon"></i></div></div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="row g-2 align-items-center justify-content-between mb-3">
+              <div class="col-md-6"><h6 class="fw-bold mb-0"><i class="bi bi-person-lines-fill text-success me-1"></i>ตารางสรุปชั่วโมงปฏิบัติงานรายบุคคล</h6></div>
+              <div class="col-md-6 d-flex justify-content-md-end"><input type="text" id="monthlySearchInput" class="form-control form-control-sm" style="max-width:240px;" placeholder="ค้นหาชื่อเจ้าหน้าที่..." oninput="renderMonthlyTable()"></div>
+            </div>
+            <div class="rb-table-wrap">
+              <table class="rb-table">
+                <thead>
+                  <tr>
+                    <th class="rh-slate text-center">#</th>
+                    <th class="rh-blue">ชื่อ-นามสกุล</th>
+                    <th class="rh-indigo text-center">รวมเวร</th>
+                    <th class="rh-purple text-center">กลางวัน/คืน</th>
+                    <th class="rh-emerald text-center">ออกครบ</th>
+                    <th class="rh-pink text-center">ค้างออก</th>
+                    <th class="rh-orange text-center">รวมเวลา</th>
+                    <th class="rh-cyan text-end">ชม.(ทศนิยม)</th>
+                  </tr>
+                </thead>
+                <tbody id="monthlyTableBody"><tr><td colspan="8" class="text-center text-muted py-4">กำลังโหลดข้อมูล...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANE 3: ปฏิทินเวร 7 สีประจำวันของไทย ================= -->
+        <div id="calendarDashboardPane" class="d-none">
+          <div class="dash-panel mb-4 border-start border-4 border-info">
+            <div class="row g-3 align-items-center justify-content-between">
+              <div class="col-md-6">
+                <h5 class="fw-bold mb-0"><i class="bi bi-calendar3 text-info me-2"></i>ปฏิทินเวร 7 สีประจำวันของไทย</h5>
+                <div class="small text-muted">เดือน: <strong id="calMonthTitle">-</strong> • คลิกที่แต่ละวันเพื่อดูรายชื่อเข้าเวรกลางวัน/กลางคืน</div>
+              </div>
+              <div class="col-md-6 d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+                <input type="month" id="calMonthPicker" class="form-control form-control-sm" style="width:165px;" onchange="loadCalendarDashboard()">
+                <button type="button" class="btn btn-info text-dark fw-semibold btn-sm rounded-pill px-3" onclick="loadCalendarDashboard()"><i class="bi bi-arrow-clockwise me-1"></i>โหลดปฏิทิน</button>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-2 small">
+              <span class="badge rounded-pill bg-warning text-dark">☀️ กลางวัน (07:01–19:00)</span>
+              <span class="badge rounded-pill bg-primary">🌙 กลางคืน (19:01–06:59)</span>
+              <span class="badge rounded-pill bg-danger">⏳ ค้างลงออก</span>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="thai-cal-grid mb-2">
+              <div class="cal-head cal-sun">อาทิตย์</div>
+              <div class="cal-head cal-mon">จันทร์</div>
+              <div class="cal-head cal-tue">อังคาร</div>
+              <div class="cal-head cal-wed">พุธ</div>
+              <div class="cal-head cal-thu">พฤหัสบดี</div>
+              <div class="cal-head cal-fri">ศุกร์</div>
+              <div class="cal-head cal-sat">เสาร์</div>
+            </div>
+            <div class="thai-cal-grid" id="calGridBody"><div class="text-center text-muted py-4" style="grid-column:span 7;">กำลังโหลดปฏิทิน...</div></div>
+          </div>
+
+          <!-- Trend Line Chart รายวันตลอดเดือน -->
+          <div class="dash-panel mt-4 border-top border-4 border-primary">
+            <h6 class="fw-bold mb-2"><i class="bi bi-graph-up-arrow text-primary me-1"></i>กราฟแนวโน้มการเข้าเวรกลางวัน / กลางคืนรายวันตลอดเดือน</h6>
+            <div class="chart-box" style="height:230px;"><canvas id="dashTrendCanvas"></canvas></div>
+          </div>
+        </div>
+
+        <!-- ================= PANE 4: เปรียบเทียบ 2 เดือน (Side-by-Side) ================= -->
+        <div id="compareDashboardPane" class="d-none">
+          <div class="dash-panel mb-4 border-start border-4 border-warning">
+            <h5 class="fw-bold mb-1"><i class="bi bi-layout-split text-warning me-2"></i>เปรียบเทียบผลการปฏิบัติงาน 2 เดือน (Side-by-Side)</h5>
+            <div class="small text-muted">เลือกเดือนที่ต้องการเทียบฝั่งซ้าย (ฟ้า) กับฝั่งขวา (ชมพู) แล้วกดปุ่มเปรียบเทียบตรงกลาง</div>
+          </div>
+
+          <div class="row g-3 align-items-stretch mb-4">
+            <div class="col-lg-5">
+              <div class="cmp-card-left">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="fw-bold"><i class="bi bi-calendar2-week me-1"></i>ชุดข้อมูลฝั่งซ้าย (A)</span>
+                  <input type="month" id="cmpMonthA" class="form-control form-control-sm" style="width:155px;">
+                </div>
+                <div id="cmpLeftStats" class="small">เลือกเดือนแล้วกด "เปรียบเทียบ"</div>
+              </div>
+            </div>
+
+            <div class="col-lg-2 d-flex align-items-center justify-content-center">
+              <button type="button" class="cmp-btn-center" onclick="runMonthComparison()">
+                <i class="bi bi-arrow-left-right me-1"></i><br class="d-none d-lg-inline">เปรียบเทียบ
+              </button>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="cmp-card-right">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="fw-bold"><i class="bi bi-calendar2-check me-1"></i>ชุดข้อมูลฝั่งขวา (B)</span>
+                  <input type="month" id="cmpMonthB" class="form-control form-control-sm" style="width:155px;">
+                </div>
+                <div id="cmpRightStats" class="small">เลือกเดือนแล้วกด "เปรียบเทียบ"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-panel border-top border-4 border-warning">
+            <h6 class="fw-bold mb-2"><i class="bi bi-bar-chart-line-fill text-primary me-1"></i>กราฟแท่งเปรียบเทียบยอดปฏิบัติงาน A vs B</h6>
+            <div class="chart-box" style="height:260px;"><canvas id="dashCompareCanvas"></canvas></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DASH_PIN_STORAGE_KEY = 'ems_plabplachai_admin_pin';
+  let dashCurrentPin = '';
+  let dashPinRequired = true;
+  let dashUnlocked = false;
+  let dashConfigReady = false;
+  let dashMode = 'daily';
+  let dashLatestData = null;
+  let dashActiveFilter = 'ALL';
+  let dashQuickChip = 'ALL';
+  let dashViewMode = 'table';
+  let dashMonthlyCache = null;
+  let dashCalendarCache = null;
+  let dashCompareCache = null;
+  let dashDonutChart = null;
+  let dashBarChart = null;
+  let dashCompareChart = null;
+  let dashTrendChart = null;
+  let dashTvTimer = null;
+  let dashTvSecLeft = 60;
+
+  // Numeric Keypad & Shake helpers
+  function renderDashPinDots() {
+    const len = (document.getElementById('pinInput')?.value || '').length;
+    const count = Math.max(4, Math.min(8, len));
+    const el = document.getElementById('dashPinDots');
+    if (el) el.innerHTML = Array.from({ length: count }, (_, i) => `<span class="pin-dot${i < len ? ' filled' : ''}"></span>`).join('');
+  }
+  function dashKeyTap(d) { const inp = document.getElementById('pinInput'); if (inp.value.length < 20) { inp.value += d; renderDashPinDots(); } }
+  function dashKeyBack() { const inp = document.getElementById('pinInput'); inp.value = inp.value.slice(0, -1); renderDashPinDots(); }
+  function dashKeyClear() { const inp = document.getElementById('pinInput'); inp.value = ''; renderDashPinDots(); }
+  function shakeDashPinCard() { const c = document.querySelector('#pinGateSection .pin-card'); if (!c) return; c.classList.remove('pin-shake'); void c.offsetWidth; c.classList.add('pin-shake'); }
+
+  // TV Kiosk Command Center Mode
+  function updateDashTvClockText() {
+    const now = new Date();
+    const el = document.getElementById('dashTvTime');
+    if (el) el.textContent = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  }
+  function stopDashTvMode() {
+    document.body.classList.remove('dash-tv-mode');
+    const lbl = document.getElementById('dashTvBtnLabel');
+    if (lbl) lbl.textContent = 'โหมดจอทีวี';
+    if (dashTvTimer) { clearInterval(dashTvTimer); dashTvTimer = null; }
+  }
+  function toggleDashTvMode() {
+    const on = !document.body.classList.contains('dash-tv-mode');
+    if (on) {
+      document.body.classList.add('dash-tv-mode');
+      document.getElementById('dashTvBtnLabel').textContent = 'ออกจากโหมดทีวี';
+      dashTvSecLeft = 60;
+      updateDashTvClockText();
+      document.getElementById('dashTvCountdown').textContent = '60';
+      document.getElementById('dashTvCountFill').style.width = '100%';
+      if (dashTvTimer) clearInterval(dashTvTimer);
+      dashTvTimer = setInterval(() => {
+        if (!dashUnlocked || document.getElementById('dashboardSectionWrapper')?.classList.contains('d-none')) {
+          stopDashTvMode();
+          return;
+        }
+        updateDashTvClockText();
+        dashTvSecLeft--;
+        document.getElementById('dashTvCountdown').textContent = String(Math.max(0, dashTvSecLeft));
+        document.getElementById('dashTvCountFill').style.width = `${Math.max(0, (dashTvSecLeft / 60) * 100)}%`;
+        if (dashTvSecLeft <= 0) { dashTvSecLeft = 60; loadActiveDashboardPane(); }
+      }, 1000);
+    } else {
+      stopDashTvMode();
+    }
+    setTimeout(refreshDashChartThemes, 150);
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('dash-tv-mode')) toggleDashTvMode(); });
+
+  function setDashQuickChip(chip) {
+    dashQuickChip = chip;
+    ['ALL','DAY','NIGHT','NOTE'].forEach(k => document.getElementById('dqchip-' + k)?.classList.toggle('active', k === chip));
+    renderDashRecords();
+  }
+
+  // Chart.js Custom Inline Plugins (ป้ายตัวเลขฝังในแท่ง/ลอยเหนือยอด + ป้ายแคปซูลบนชิ้นโดนัท)
+  const civicDonutLabelPlugin = {
+    id: 'civicDonutLabel',
+    afterDatasetsDraw(chart) {
+      if (chart.config.type !== 'doughnut') return;
+      const { ctx } = chart;
+      const meta = chart.getDatasetMeta(0);
+      const data = chart.data.datasets[0].data || [];
+      const total = data.reduce((a, b) => a + b, 0);
+      if (!total) return;
+      ctx.save();
+      meta.data.forEach((arc, i) => {
+        const val = data[i]; if (!val || (val / total) < 0.08) return;
+        const pos = arc.tooltipPosition();
+        const txt = `${val} (${Math.round((val / total) * 100)}%)`;
+        ctx.font = 'bold 11px Prompt, sans-serif';
+        const tw = ctx.measureText(txt).width + 12;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(pos.x - tw / 2, pos.y - 10, tw, 20, 10) : ctx.rect(pos.x - tw / 2, pos.y - 10, tw, 20);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(txt, pos.x, pos.y);
+      });
+      ctx.restore();
+    }
+  };
+
+  const civicBarLabelPlugin = {
+    id: 'civicBarLabel',
+    afterDatasetsDraw(chart) {
+      if (chart.config.type !== 'bar') return;
+      const { ctx } = chart;
+      const isDark = document.body.getAttribute('data-dark') === 'true';
+      ctx.save();
+      chart.data.datasets.forEach((ds, dIdx) => {
+        const meta = chart.getDatasetMeta(dIdx);
+        meta.data.forEach((bar, i) => {
+          const val = ds.data[i];
+          if (val === null || typeof val === 'undefined') return;
+          const txt = String(val);
+          ctx.font = 'bold 11px Prompt, sans-serif';
+          const tw = Math.max(24, ctx.measureText(txt).width + 10);
+          const yTop = bar.y - 12;
+          ctx.fillStyle = isDark ? 'rgba(30,41,59,0.92)' : 'rgba(255,255,255,0.94)';
+          ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.4)' : 'rgba(15,23,42,0.18)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(bar.x - tw / 2, yTop - 9, tw, 18, 9) : ctx.rect(bar.x - tw / 2, yTop - 9, tw, 18);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(txt, bar.x, yTop);
+        });
+      });
+      ctx.restore();
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setDashDefaultDate(0);
+    const now = new Date();
+    const ymNow = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const ymPrev = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`;
+    document.getElementById('monthPicker').value = ymNow;
+    document.getElementById('calMonthPicker').value = ymNow;
+    document.getElementById('cmpMonthA').value = ymPrev;
+    document.getElementById('cmpMonthB').value = ymNow;
+
+
+    // Event delegation สำหรับปุ่มดูรูปถ่ายทุกจุดใน Dashboard (รวมเวรข้ามวัน ตาราง และการ์ด)
+    document.getElementById('dashboardSectionWrapper')?.addEventListener('click', e => {
+      const btn = e.target.closest('.dash-photo-btn');
+      if (btn) previewDrivePhoto(btn.getAttribute('data-url'), btn.getAttribute('data-title'));
+    });
+
+    if (typeof updateAppearanceButtons === 'function') updateAppearanceButtons();
+
+    document.getElementById('pinForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const p = document.getElementById('pinInput').value.trim();
+      if (p) verifyDashPin(p, false);
+    });
+  });
+
+  function toggleDashSidebar(open) {
+    document.getElementById('dashSidebar').classList.toggle('open', Boolean(open));
+    document.getElementById('dashSbBackdrop').classList.toggle('show', Boolean(open));
+  }
+
+  function initDashboardConfig(requirePinFlag) {
+    dashPinRequired = Boolean(requirePinFlag);
+    dashConfigReady = true;
+    if (!document.getElementById('dashboardSectionWrapper').classList.contains('d-none')) onEnterDashboardTab();
+  }
+
+  function onEnterDashboardTab() {
+    if (!dashConfigReady) { if (window.isConfigLoading) return; initDashboardConfig(true); return; }
+    if (dashUnlocked && dashCurrentPin) { showDashboardArea(); loadActiveDashboardPane(); return; }
+    const saved = sessionStorage.getItem(DASH_PIN_STORAGE_KEY);
+    if (saved) verifyDashPin(saved, true);
+    else { document.getElementById('dashboardContent').classList.add('d-none'); document.getElementById('pinGateSection').classList.remove('d-none'); }
+  }
+
+  async function verifyDashPin(pinToCheck, isSilent) {
+    const btn = document.getElementById('pinSubmitBtn');
+    const orig = '<i class="bi bi-unlock-fill me-1"></i> เข้าสู่ระบบ Dashboard';
+    btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> กำลังตรวจสอบ...';
+    try {
+      const res = await runGas('verifyAdminPin', pinToCheck);
+      if (res && res.valid) {
+        dashCurrentPin = pinToCheck; dashUnlocked = true;
+        sessionStorage.setItem(DASH_PIN_STORAGE_KEY, pinToCheck);
+        showDashboardArea(); loadActiveDashboardPane();
+      } else {
+        dashUnlocked = false; dashCurrentPin = ''; sessionStorage.removeItem(DASH_PIN_STORAGE_KEY);
+        document.getElementById('pinGateSection').classList.remove('d-none');
+        if (!isSilent) { shakeDashPinCard(); Swal.fire('รหัส PIN ไม่ถูกต้อง', (res && res.message) || 'กรุณาตรวจสอบอีกครั้ง', 'error'); document.getElementById('pinInput').value = ''; renderDashPinDots(); }
+      }
+    } catch (err) { Swal.fire('เกิดข้อผิดพลาด', err.message, 'error'); }
+    finally { btn.disabled = false; btn.innerHTML = orig; }
+  }
+
+  function showDashboardArea() {
+    document.getElementById('pinGateSection').classList.add('d-none');
+    document.getElementById('dashboardContent').classList.remove('d-none');
+  }
+  function logoutPin(showToast) {
+    stopDashTvMode();
+    sessionStorage.removeItem(DASH_PIN_STORAGE_KEY); dashCurrentPin = ''; dashUnlocked = false;
+    document.getElementById('pinInput').value = '';
+    renderDashPinDots();
+    document.getElementById('dashboardContent').classList.add('d-none');
+    document.getElementById('pinGateSection').classList.remove('d-none');
+    toggleDashSidebar(false);
+    if (showToast) Swal.fire({ icon: 'info', title: 'ล็อกหน้าจอ Dashboard แล้ว', timer: 1200, showConfirmButton: false });
+  }
+
+  function switchDashboardMode(mode) {
+    dashMode = mode;
+    toggleDashSidebar(false);
+    const map = {
+      daily: { btn: 'tabDailyModeBtn', pane: 'dailyDashboardPane', title: 'Dashboard สรุปรายวัน' },
+      monthly: { btn: 'tabMonthlyModeBtn', pane: 'monthlyDashboardPane', title: 'สรุปการปฏิบัติงานรายเดือน & Excel' },
+      calendar: { btn: 'tabCalendarModeBtn', pane: 'calendarDashboardPane', title: 'ปฏิทินเวร 7 สีประจำวันของไทย' },
+      compare: { btn: 'tabCompareModeBtn', pane: 'compareDashboardPane', title: 'เปรียบเทียบผลการปฏิบัติงาน 2 เดือน' }
+    };
+    Object.keys(map).forEach(k => {
+      document.getElementById(map[k].btn).classList.toggle('active', k === mode);
+      document.getElementById(map[k].pane).classList.toggle('d-none', k !== mode);
+    });
+    document.getElementById('dashTopTitle').textContent = map[mode].title;
+    loadActiveDashboardPane();
+  }
+
+  function loadActiveDashboardPane() {
+    if (dashMode === 'monthly') loadMonthlyDashboard();
+    else if (dashMode === 'calendar') loadCalendarDashboard();
+    else if (dashMode === 'compare') runMonthComparison();
+    else loadDashboard();
+  }
+
+  function refreshDashChartThemes() {
+    if (dashLatestData) renderDashCharts(dashLatestData);
+    if (dashCompareCache) renderCompareChart(dashCompareCache.a, dashCompareCache.b);
+    if (dashCalendarCache) renderCalTrendChart(dashCalendarCache);
+  }
+
+  // ---------- DAILY ----------
+  function setDashDefaultDate(offsetDays) { document.getElementById('datePicker').value = getLocalIsoDate(offsetDays); }
+  function setDashQuickDate(offsetDays) { setDashDefaultDate(offsetDays); loadDashboard(); }
+
+  async function loadDashboard() {
+    const dateStr = document.getElementById('datePicker').value || getLocalIsoDate(0);
+    document.getElementById('loadingBar').classList.remove('d-none');
+    try {
+      const data = await runGas('getDashboardSummary', dateStr, dashCurrentPin);
+      dashLatestData = data; renderDashboard(data);
+    } catch (err) {
+      if ((err.message || '').includes('PIN')) logoutPin(false);
+      Swal.fire('โหลดข้อมูลไม่สำเร็จ', err.message, 'error');
+    } finally { document.getElementById('loadingBar').classList.add('d-none'); }
+  }
+
+  function animateDashCount(id, targetVal) {
+    const el = document.getElementById(id); if (!el) return;
+    const t = Math.max(0, Number(targetVal) || 0), st = performance.now();
+    function tick(now) { const p = Math.min(1, (now - st) / 380); el.textContent = Math.round(t * p).toLocaleString('th-TH'); if (p < 1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  }
+
+  function renderDashboard(data) {
+    document.getElementById('displayDateLabel').textContent = data.displayDate || '-';
+    document.getElementById('updatedAtLabel').textContent = `(อัปเดต ${data.generatedAt || '-'} น.)`;
+    animateDashCount('totalStaffCount', data.totalStaff);
+    animateDashCount('inCount', data.checkInCount);
+    animateDashCount('outCount', data.completedCount);
+    animateDashCount('notOutCount', data.notCheckoutCount);
+    document.getElementById('notOutBadge').textContent = data.notCheckoutCount || 0;
+    document.getElementById('absentBadge').textContent = data.absentCount || 0;
+
+    const attPct = data.totalStaff > 0 ? Math.min(100, Math.round(((data.checkInCount || 0) / data.totalStaff) * 100)) : 0;
+    document.getElementById('dashAttendanceRateBadge').textContent = `เข้าเวร ${attPct}%`;
+    document.getElementById('dashReadinessPctLabel').textContent = `${attPct}%`;
+    document.getElementById('dashReadinessProgFill').style.width = `${attPct}%`;
+
+    renderDashCharts(data);
+
+    // Carry-over
+    const coCard = document.getElementById('carryOverCard');
+    const carryShifts = data.carryOverShifts || [];
+    if (carryShifts.length > 0) {
+      coCard.classList.remove('d-none');
+      document.getElementById('carryOverBadge').textContent = carryShifts.length;
+      document.getElementById('carryOverList').innerHTML = carryShifts.map(item => `
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom py-2 gap-2">
+          <div><span class="fw-semibold">${escapeHtml(item.name)}</span> <span class="badge rounded-pill bg-light text-dark border ms-1">${escapeHtml(item.role || '-')}</span> <span class="text-muted ms-2">เข้า: ${escapeHtml(item.checkInTime)}</span></div>
+          <div class="d-flex align-items-center gap-2">${item.status === 'COMPLETED' ? `<span class="badge rounded-pill bg-success-subtle text-success">ออกแล้ว (${escapeHtml(item.checkOutTime)})</span>` : '<span class="badge rounded-pill bg-info text-dark"><span class="live-pulse-dot"></span>กำลังปฏิบัติงาน</span>'}${buildDashEvidenceButtons(item)}</div>
+        </div>`).join('');
+    } else coCard.classList.add('d-none');
+
+    // Lists
+    const notOutItems = data.notCheckoutList || [];
+    document.getElementById('notOutList').innerHTML = notOutItems.length === 0
+      ? '<div class="text-success py-2"><i class="bi bi-check-circle-fill me-1"></i>ลงเวลาออกครบแล้ว</div>'
+      : notOutItems.map(i => `<div class="d-flex justify-content-between align-items-center border-bottom py-2 gap-2"><div><div class="fw-medium"><span class="live-pulse-dot"></span>${escapeHtml(i.name)}</div><div class="text-muted" style="font-size:0.75rem;">${escapeHtml(i.role || '-')} • ${escapeHtml(i.shift || '-')}</div></div><span class="badge rounded-pill bg-warning text-dark">เข้า ${escapeHtml(i.checkInTime)}</span></div>`).join('');
+
+    const absList = data.absentList || [];
+    document.getElementById('absentList').innerHTML = absList.length === 0
+      ? '<div class="text-success py-2"><i class="bi bi-check-circle-fill me-1"></i>มาปฏิบัติงานครบทุกคนแล้ว</div>'
+      : absList.map(n => `<span class="staff-chip"><span class="avatar-circle avatar-sm" style="background:${getAvatarColor(n)}">${escapeHtml(getInitials(n))}</span>${escapeHtml(n)}</span>`).join('');
+
+    // อัปเดตการ์ดสถานะความพร้อมรถ/อุปกรณ์ล่าสุด (ใช้จำนวนเช็กลิสต์เฉพาะตำแหน่งจริง)
+    const withChk = (data.records || []).filter(r => r.checklist || r.note);
+    const defaultChkCfg = (typeof APP_CONFIG !== 'undefined' && Array.isArray(APP_CONFIG.defaultChecklistItems) && APP_CONFIG.defaultChecklistItems.length)
+      ? APP_CONFIG.defaultChecklistItems.length
+      : ((typeof APP_CONFIG !== 'undefined' && Array.isArray(APP_CONFIG.checklistItems) && APP_CONFIG.checklistItems.length) ? APP_CONFIG.checklistItems.length : 4);
+    if (withChk.length > 0) {
+      const latest = withChk[withChk.length - 1];
+      const posMap = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.checklistsByPosition) ? APP_CONFIG.checklistsByPosition : {};
+      const totalChkCfg = (latest.role && Array.isArray(posMap[latest.role]) && posMap[latest.role].length) ? posMap[latest.role].length : defaultChkCfg;
+      const doneCnt = latest.checklist ? latest.checklist.split(',').filter(Boolean).length : 0;
+      const pct = Math.min(100, Math.round((doneCnt / totalChkCfg) * 100));
+      document.getElementById('dashReadinessHead').textContent = `${latest.name}${latest.role && latest.role !== '-' ? ' • ' + latest.role : ''} (${latest.checkInTime}) ${latest.note ? '• ' + latest.note : ''}`;
+      document.getElementById('dashChkRatioText').textContent = `${doneCnt}/${totalChkCfg}`;
+      document.getElementById('dashChkRatioFill').style.width = `${pct}%`;
+      document.getElementById('dashReadinessBadgeWrap').innerHTML = (latest.note || doneCnt < totalChkCfg)
+        ? '<span class="badge rounded-pill bg-warning text-dark px-3 py-2">⚠️ ควรตรวจสอบ / มีหมายเหตุ</span>'
+        : '<span class="badge rounded-pill bg-success px-3 py-2">✅ พร้อมออกเหตุเต็มที่</span>';
+    } else {
+      document.getElementById('dashReadinessHead').textContent = 'ยังไม่มีข้อมูลเช็กลิสต์ในวันที่เลือก';
+      document.getElementById('dashChkRatioText').textContent = `0/${defaultChkCfg}`;
+      document.getElementById('dashChkRatioFill').style.width = '0%';
+      document.getElementById('dashReadinessBadgeWrap').innerHTML = '<span class="badge rounded-pill bg-secondary">รอข้อมูล</span>';
+    }
+
+    updateDashFilterUI();
+    renderDashRecords();
+  }
+
+  function renderDashCharts(data) {
+    if (typeof Chart === 'undefined') return;
+    const isDark = document.body.getAttribute('data-dark') === 'true';
+    const txtColor = isDark ? '#cbd5e1' : '#334155';
+    const gridColor = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.08)';
+
+    // Donut (นับรายบุคคลไม่ซ้ำ — รวมกลุ่มออกเวรข้ามคืนเมื่อมี)
+    const dCtx = document.getElementById('dashDonutCanvas');
+    if (dashDonutChart) dashDonutChart.destroy();
+    const db = data.donutBreakdown || {
+      completed: data.completedCount || 0,
+      working: data.notCheckoutCount || 0,
+      carryOver: 0,
+      absent: data.absentCount || 0
+    };
+    const donutLabels = ['ออกเวรครบ', 'กำลังปฏิบัติงาน'];
+    const donutValues = [db.completed || 0, db.working || 0];
+    const donutColors = ['#10b981', '#f59e0b'];
+    if ((db.carryOver || 0) > 0) {
+      donutLabels.push('ออกเวรข้ามคืน');
+      donutValues.push(db.carryOver);
+      donutColors.push('#6366f1');
+    }
+    donutLabels.push('ไม่พบข้อมูล');
+    donutValues.push(db.absent || 0);
+    donutColors.push('#f43f5e');
+
+    dashDonutChart = new Chart(dCtx, {
+      type: 'doughnut',
+      data: {
+        labels: donutLabels,
+        datasets: [{
+          data: donutValues,
+          backgroundColor: donutColors,
+          borderColor: isDark ? '#1e293b' : '#ffffff',
+          borderWidth: 4
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '52%',
+        plugins: { legend: { position: 'right', labels: { color: txtColor, font: { family: 'Prompt', size: 12 }, boxWidth: 12 } } }
+      },
+      plugins: [civicDonutLabelPlugin]
+    });
+
+    // Bar (เวรกลางวัน/กลางคืน + หน้าที่)
+    const bCtx = document.getElementById('dashBarCanvas');
+    if (dashBarChart) dashBarChart.destroy();
+    const roleItems = (data.roleSummary || []).slice(0, 4);
+    const barLabels = ['กลางวัน', 'กลางคืน', ...roleItems.map(r => r.role.length > 12 ? r.role.slice(0, 12) + '…' : r.role)];
+    const barValues = [(data.shiftSummary && data.shiftSummary.day) || 0, (data.shiftSummary && data.shiftSummary.night) || 0, ...roleItems.map(r => r.count)];
+    const barColors = ['#f59e0b', '#2563eb', '#10b981', '#ec4899', '#8b5cf6', '#06b6d4'];
+
+    dashBarChart = new Chart(bCtx, {
+      type: 'bar',
+      data: { labels: barLabels, datasets: [{ label: 'จำนวน (คน)', data: barValues, backgroundColor: barColors.slice(0, barValues.length), borderRadius: 8, maxBarThickness: 42 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        layout: { padding: { top: 24 } },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: txtColor, font: { family: 'Prompt', size: 11 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { stepSize: 1, color: txtColor, font: { family: 'Prompt' } }, grid: { color: gridColor } }
+        }
+      },
+      plugins: [civicBarLabelPlugin]
+    });
+  }
+
+  function setDashFilter(key) {
+    dashActiveFilter = (dashActiveFilter === key && key !== 'ALL') ? 'ALL' : key;
+    document.getElementById('statusFilter').value = ['ALL','COMPLETED','WORKING','OVERNIGHT_OUT','ABSENT'].includes(dashActiveFilter) ? dashActiveFilter : 'ALL';
+    updateDashFilterUI(); renderDashRecords();
+  }
+  function updateDashFilterUI() {
+    document.querySelectorAll('.dash-kpi-card').forEach(c => c.classList.remove('active-filter'));
+    const map = { ALL: 'dash-kpi-all', IN: 'dash-kpi-in', COMPLETED: 'dash-kpi-completed', WORKING: 'dash-kpi-working' };
+    if (map[dashActiveFilter]) document.getElementById(map[dashActiveFilter])?.classList.add('active-filter');
+    const b = document.getElementById('dashActiveFilterBadge');
+    const labels = { IN: 'มาปฏิบัติงาน', COMPLETED: 'ลงเวลาครบ', WORKING: 'ยังไม่ลงเวลาออก', OVERNIGHT_OUT: 'ออกเวรข้ามคืน', ABSENT: 'ไม่พบข้อมูล' };
+    if (dashActiveFilter === 'ALL') b.classList.add('d-none');
+    else { b.classList.remove('d-none'); b.textContent = `ตัวกรอง: ${labels[dashActiveFilter] || dashActiveFilter} ×`; }
+  }
+  function setDashViewMode(mode) {
+    dashViewMode = mode === 'card' ? 'card' : 'table';
+    document.getElementById('dashViewTableBtn').className = dashViewMode === 'table' ? 'btn btn-primary' : 'btn btn-outline-primary';
+    document.getElementById('dashViewCardBtn').className = dashViewMode === 'card' ? 'btn btn-primary' : 'btn btn-outline-primary';
+    document.getElementById('dashTableWrapper').classList.toggle('d-none', dashViewMode === 'card');
+    document.getElementById('dashCardsWrapper').classList.toggle('d-none', dashViewMode !== 'card');
+    renderDashRecords();
+  }
+  function buildDashEvidenceButtons(r) {
+    const inImg = safeUrl(r.checkInImg), outImg = safeUrl(r.checkOutImg);
+    const inMap = (r.checkInLat && r.checkInLng) ? `https://www.google.com/maps?q=${encodeURIComponent(r.checkInLat + ',' + r.checkInLng)}` : '';
+    const outMap = (r.checkOutLat && r.checkOutLng) ? `https://www.google.com/maps?q=${encodeURIComponent(r.checkOutLat + ',' + r.checkOutLng)}` : '';
+    let h = '<div class="d-flex justify-content-center gap-1 flex-wrap">';
+    if (inImg) h += `<button type="button" class="btn btn-outline-success btn-sm py-0 px-2 rounded-pill dash-photo-btn" data-url="${escapeHtml(inImg)}" data-title="${escapeHtml('เข้างาน - ' + r.name)}"><i class="bi bi-camera"></i></button>`;
+    if (inMap) h += `<a href="${escapeHtml(inMap)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm py-0 px-2 rounded-pill"><i class="bi bi-geo-alt"></i></a>`;
+    if (outImg) h += `<button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 rounded-pill dash-photo-btn" data-url="${escapeHtml(outImg)}" data-title="${escapeHtml('ออกงาน - ' + r.name)}"><i class="bi bi-camera"></i></button>`;
+    if (outMap) h += `<a href="${escapeHtml(outMap)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm py-0 px-2 rounded-pill"><i class="bi bi-geo-alt"></i></a>`;
+    return h + '</div>';
+  }
+  function renderDashRecords() {
+    if (!dashLatestData) return;
+    const kw = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    let items = dashActiveFilter === 'ABSENT'
+      ? (dashLatestData.absentList || []).map(n => ({ name: n, role: '-', shift: '-', checkInTime: '-', checkOutTime: '-', workTime: '-', checklist: '', note: '', status: 'ABSENT' }))
+      : (dashLatestData.records || []).filter(r => dashActiveFilter === 'ALL' ? true : (dashActiveFilter === 'IN' ? r.status !== 'OVERNIGHT_OUT' : r.status === dashActiveFilter));
+    if (kw) items = items.filter(r => [r.name, r.role, r.shift, r.checklist, r.note].some(v => String(v || '').toLowerCase().includes(kw)));
+    if (dashQuickChip === 'DAY') items = items.filter(r => String(r.shift || '').includes('กลางวัน'));
+    else if (dashQuickChip === 'NIGHT') items = items.filter(r => String(r.shift || '').includes('กลางคืน'));
+    else if (dashQuickChip === 'NOTE') items = items.filter(r => Boolean(String(r.note || '').trim()));
+    document.getElementById('dashRecordCount').textContent = `${items.length} รายการ`;
+    const badgeFor = st => st === 'COMPLETED' ? '<span class="badge rounded-pill bg-success text-white px-2">ลงเวลาครบ</span>' : (st === 'OVERNIGHT_OUT' ? '<span class="badge rounded-pill bg-info text-dark px-2">ออกเวรข้ามคืน</span>' : (st === 'ABSENT' ? '<span class="badge rounded-pill bg-danger text-white px-2">ไม่พบข้อมูล</span>' : '<span class="badge rounded-pill bg-warning text-dark px-2"><span class="live-pulse-dot"></span>กำลังปฏิบัติงาน</span>'));
+    const tbody = document.getElementById('recordsTableBody'), cWrap = document.getElementById('dashCardsWrapper');
+    if (items.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">ไม่พบรายการที่ตรงกับเงื่อนไข</td></tr>';
+      cWrap.innerHTML = '<div class="col-12 text-center text-muted py-4">ไม่พบรายการ</div>'; return;
+    }
+    tbody.innerHTML = items.map(r => `
+      <tr>
+        <td class="pt-blue"><div class="d-flex align-items-center gap-2"><span class="avatar-circle" style="background:${getAvatarColor(r.name)}">${escapeHtml(getInitials(r.name))}</span><div><div class="fw-semibold">${escapeHtml(r.name)}</div><div class="small text-muted">${escapeHtml(r.shift || '-')}</div></div></div></td>
+        <td class="pt-purple"><span class="badge rounded-pill bg-white text-dark border fw-normal">${escapeHtml(r.role || '-')}</span></td>
+        <td class="pt-emerald text-center fw-semibold text-success text-nowrap">${escapeHtml(r.checkInTime)}</td>
+        <td class="pt-pink text-center fw-semibold text-danger text-nowrap">${escapeHtml(r.checkOutTime)}</td>
+        <td class="pt-indigo text-center small">${escapeHtml(r.workTime)}</td>
+        <td class="pt-orange" style="max-width:210px;">${r.checklist ? `<div class="text-success small"><i class="bi bi-check2-square me-1"></i>${escapeHtml(r.checklist)}</div>` : ''}${r.note ? `<div class="text-muted small"><i class="bi bi-chat-left-text me-1"></i>${escapeHtml(r.note)}</div>` : ''}${!r.checklist && !r.note ? '<span class="text-muted small">-</span>' : ''}</td>
+        <td class="pt-cyan text-center">${badgeFor(r.status)}</td>
+        <td class="pt-slate text-center">${r.status === 'ABSENT' ? '-' : buildDashEvidenceButtons(r)}</td>
+      </tr>`).join('');
+    cWrap.innerHTML = items.map(r => `<div class="col-md-6 col-xl-4"><div class="record-mobile-card d-flex flex-column gap-2"><div class="d-flex justify-content-between align-items-start gap-2"><div class="d-flex align-items-center gap-2"><span class="avatar-circle" style="background:${getAvatarColor(r.name)}">${escapeHtml(getInitials(r.name))}</span><div><div class="fw-semibold">${escapeHtml(r.name)}</div><div class="small text-muted">${escapeHtml(r.role || '-')}</div></div></div>${badgeFor(r.status)}</div><div class="small text-muted"><i class="bi bi-clock me-1"></i>${escapeHtml(r.shift || '-')}</div><div class="row g-2 text-center small"><div class="col-6"><div class="p-2 rounded bg-success bg-opacity-10"><div class="text-muted">เข้างาน</div><div class="fw-semibold text-success">${escapeHtml(r.checkInTime)}</div></div></div><div class="col-6"><div class="p-2 rounded bg-danger bg-opacity-10"><div class="text-muted">ออกงาน</div><div class="fw-semibold text-danger">${escapeHtml(r.checkOutTime)}</div></div></div></div>${r.checklist ? `<div class="small text-success"><i class="bi bi-check2-square me-1"></i>${escapeHtml(r.checklist)}</div>` : ''}${r.note ? `<div class="small text-muted"><i class="bi bi-chat-left-text me-1"></i>${escapeHtml(r.note)}</div>` : ''}<div class="d-flex justify-content-between align-items-center pt-2 border-top small"><span class="text-muted">${escapeHtml(r.workTime)}</span>${r.status === 'ABSENT' ? '' : buildDashEvidenceButtons(r)}</div></div></div>`).join('');
+  }
+
+  function copyDashExecutiveSummary() {
+    if (!dashLatestData) return;
+    const d = dashLatestData;
+    const txt = [`📊 สรุปการปฏิบัติงาน หน่วยกู้ชีพ อบต.พลับพลาไชย`, `📅 ${d.displayDate} (${d.generatedAt} น.)`, `👥 ทั้งหมด: ${d.totalStaff} | เข้าเวร: ${d.checkInCount} (กลางวัน ${d.shiftSummary.day}/คืน ${d.shiftSummary.night}) | ออกครบ: ${d.completedCount} | ค้างออก: ${d.notCheckoutCount} | ไม่พบข้อมูล: ${d.absentCount}`].join('\n');
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); document.body.removeChild(ta); Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'คัดลอกสรุปแล้ว', showConfirmButton: false, timer: 1400 }); }
+    catch (e) { if (ta.parentNode) document.body.removeChild(ta); Swal.fire({ title: 'คัดลอกสรุป', input: 'textarea', inputValue: txt }); }
+  }
+  function exportDashDailyCsv() {
+    if (!dashLatestData) return;
+    const rows = [[`สรุปวันที่ ${dashLatestData.displayDate}`], [], ['ชื่อ-นามสกุล','หน้าที่','กะ/เวร','เข้า','ออก','ระยะเวลา','เช็กลิสต์','หมายเหตุ','สถานะ']];
+    (dashLatestData.records || []).forEach(r => rows.push([r.name, r.role, r.shift, r.checkInTime, r.checkOutTime, r.workTime, r.checklist || '-', r.note || '-', r.status]));
+    (dashLatestData.absentList || []).forEach(n => rows.push([n, '-', '-', '-', '-', '-', '-', '-', 'ไม่พบข้อมูล']));
+    downloadCsvFile(`สรุปรายวัน_${dashLatestData.dateStr}.csv`, rows);
+  }
+  function confirmSendTelegram() {
+    const dateStr = document.getElementById('datePicker').value;
+    Swal.fire({ title: 'ส่งรายงานเข้า Telegram?', icon: 'question', showCancelButton: true, confirmButtonText: 'ส่งทันที', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#198754' }).then(async r => {
+      if (!r.isConfirmed) return;
+      try { await runGas('sendManualReport', dateStr, dashCurrentPin); Swal.fire('ส่งสำเร็จ', 'ส่งสรุปเข้า Telegram เรียบร้อยแล้ว', 'success'); }
+      catch (err) { Swal.fire('ส่งไม่สำเร็จ', err.message, 'error'); }
+    });
+  }
+
+  // ---------- MONTHLY ----------
+  async function loadMonthlyDashboard() {
+    const ym = document.getElementById('monthPicker').value;
+    document.getElementById('monthlyLoadingBar').classList.remove('d-none');
+    try {
+      const data = await runGas('getMonthlySummary', ym, dashCurrentPin);
+      dashMonthlyCache = data;
+      document.getElementById('displayMonthLabel').textContent = data.displayMonth;
+      document.getElementById('mTotalShifts').textContent = Number(data.grandTotalShifts || 0).toLocaleString('th-TH');
+      document.getElementById('mTotalHours').textContent = data.grandHoursDisplay;
+      document.getElementById('mIncompleteShifts').textContent = data.grandIncomplete;
+      const compRate = data.grandTotalShifts > 0 ? Math.round(((data.grandTotalShifts - (data.grandIncomplete || 0)) / data.grandTotalShifts) * 100) : 0;
+      document.getElementById('mCompletionRate').textContent = `${compRate}%`;
+      renderMonthlyTable();
+    } catch (err) { if ((err.message || '').includes('PIN')) logoutPin(false); Swal.fire('โหลดรายเดือนไม่สำเร็จ', err.message, 'error'); }
+    finally { document.getElementById('monthlyLoadingBar').classList.add('d-none'); }
+  }
+  function renderMonthlyTable() {
+    const tbody = document.getElementById('monthlyTableBody');
+    if (!dashMonthlyCache || !dashMonthlyCache.staffSummary) return;
+    const kw = (document.getElementById('monthlySearchInput').value || '').trim().toLowerCase();
+    const list = dashMonthlyCache.staffSummary.filter(s => s.name.toLowerCase().includes(kw));
+    if (list.length === 0) { tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">ไม่พบข้อมูล</td></tr>'; return; }
+    tbody.innerHTML = list.map((s, i) => `
+      <tr>
+        <td class="pt-slate text-center">${i + 1}</td>
+        <td class="pt-blue"><div class="fw-semibold">${escapeHtml(s.name)}</div>${s.rolesSummary && s.rolesSummary !== '-' ? `<div class="text-muted" style="font-size:0.74rem;">${escapeHtml(s.rolesSummary)}</div>` : ''}</td>
+        <td class="pt-indigo text-center fw-bold text-primary">${s.totalShifts}</td>
+        <td class="pt-purple text-center small">${s.dayShifts} / ${s.nightShifts}</td>
+        <td class="pt-emerald text-center text-success fw-semibold">${s.completedShifts}</td>
+        <td class="pt-pink text-center ${s.incompleteShifts > 0 ? 'text-danger fw-bold' : 'text-muted'}">${s.incompleteShifts}</td>
+        <td class="pt-orange text-center small">${escapeHtml(s.totalHoursDisplay)}</td>
+        <td class="pt-cyan text-end fw-semibold">${escapeHtml(s.decimalHours)}</td>
+      </tr>`).join('');
+  }
+  function exportMonthlySummaryCsv() {
+    if (!dashMonthlyCache) return;
+    const rows = [[`สรุปรายเดือน ${dashMonthlyCache.displayMonth}`], [], ['ลำดับ','ชื่อ','รวมเวร','กลางวัน','กลางคืน','ออกครบ','ค้างออก','รวมเวลา','ชั่วโมง(ทศนิยม)','หน้าที่']];
+    dashMonthlyCache.staffSummary.forEach((s, i) => rows.push([i + 1, s.name, s.totalShifts, s.dayShifts, s.nightShifts, s.completedShifts, s.incompleteShifts, s.totalHoursDisplay, s.decimalHours, s.rolesSummary]));
+    downloadCsvFile(`สรุปปฏิบัติงาน_${dashMonthlyCache.yearMonthStr}.csv`, rows);
+  }
+  function exportDetailedShiftsCsv() {
+    if (!dashMonthlyCache) return;
+    const rows = [[`รายการละเอียด ${dashMonthlyCache.displayMonth}`], [], ['วันที่','ชื่อ','หน้าที่','กะ/เวร','เข้า','ออก','ระยะเวลา','เช็กลิสต์','หมายเหตุ','สถานะ']];
+    dashMonthlyCache.detailedShifts.forEach(d => rows.push([d.dateStr, d.name, d.role, d.shift, d.checkInTime, d.checkOutTime, d.workTime, d.checklist, d.note, d.status]));
+    downloadCsvFile(`รายละเอียดลงเวลา_${dashMonthlyCache.yearMonthStr}.csv`, rows);
+  }
+
+  // ---------- THAI 7-COLOR DAY CALENDAR ----------
+  async function loadCalendarDashboard() {
+    const ym = document.getElementById('calMonthPicker').value;
+    const grid = document.getElementById('calGridBody');
+    grid.innerHTML = '<div class="text-center text-muted py-4" style="grid-column:span 7;"><span class="spinner-border spinner-border-sm me-2"></span>กำลังโหลดปฏิทินเวร...</div>';
+    try {
+      const data = await runGas('getMonthlyCalendarData', ym, dashCurrentPin);
+      dashCalendarCache = data;
+      document.getElementById('calMonthTitle').textContent = data.displayMonth;
+      let html = '';
+      for (let i = 0; i < data.firstDayOfWeek; i++) html += '<div class="cal-cell empty"></div>';
+      for (let d = 1; d <= data.daysInMonth; d++) {
+        const iso = `${data.yearMonthStr}-${String(d).padStart(2, '0')}`;
+        const info = (data.days && data.days[iso]) || { dayShifts: 0, nightShifts: 0, incompleteCount: 0 };
+        const isToday = iso === data.todayIso;
+        html += `<div class="cal-cell ${isToday ? 'is-today' : ''}" data-date="${iso}">
+          <div class="d-flex justify-content-between align-items-center"><span class="cal-day-num">${d}</span>${info.incompleteCount > 0 ? `<span class="badge rounded-pill bg-danger" style="font-size:0.6rem;">${info.incompleteCount}</span>` : ''}</div>
+          ${info.dayShifts > 0 ? `<div class="cal-pill cal-pill-day">☀️ ${info.dayShifts}</div>` : ''}
+          ${info.nightShifts > 0 ? `<div class="cal-pill cal-pill-night">🌙 ${info.nightShifts}</div>` : ''}
+        </div>`;
+      }
+      grid.innerHTML = html;
+      grid.querySelectorAll('.cal-cell[data-date]').forEach(el => el.addEventListener('click', () => openCalendarDayDetail(el.getAttribute('data-date'))));
+      renderCalTrendChart(data);
+    } catch (err) {
+      grid.innerHTML = `<div class="text-danger text-center py-4" style="grid-column:span 7;">${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  function renderCalTrendChart(calData) {
+    if (typeof Chart === 'undefined' || !calData || !calData.days) return;
+    const isDark = document.body.getAttribute('data-dark') === 'true';
+    const txtColor = isDark ? '#cbd5e1' : '#334155';
+    const gridColor = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.08)';
+    const labels = [], dayArr = [], nightArr = [];
+    for (let d = 1; d <= calData.daysInMonth; d++) {
+      const iso = `${calData.yearMonthStr}-${String(d).padStart(2, '0')}`;
+      const info = calData.days[iso] || {};
+      labels.push(String(d));
+      dayArr.push(info.dayShifts || 0);
+      nightArr.push(info.nightShifts || 0);
+    }
+    if (dashTrendChart) dashTrendChart.destroy();
+    dashTrendChart = new Chart(document.getElementById('dashTrendCanvas'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: 'เวรกลางวัน', data: dayArr, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.16)', tension: 0.35, fill: true, pointRadius: 3 },
+          { label: 'เวรกลางคืน', data: nightArr, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.14)', tension: 0.35, fill: true, pointRadius: 3 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: txtColor, font: { family: 'Prompt' } } } },
+        scales: {
+          x: { ticks: { color: txtColor, font: { family: 'Prompt', size: 11 } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { stepSize: 1, color: txtColor, font: { family: 'Prompt' } }, grid: { color: gridColor } }
+        }
+      }
+    });
+  }
+  function openCalendarDayDetail(iso) {
+    if (!dashCalendarCache || !dashCalendarCache.days[iso]) return;
+    const info = dashCalendarCache.days[iso];
+    const staffHtml = info.staffList && info.staffList.length
+      ? info.staffList.map(s => `<div class="d-flex justify-content-between border-bottom py-1"><span>${s.shiftType === 'DAY' ? '☀️' : '🌙'} <b>${escapeHtml(s.name)}</b> (${escapeHtml(s.role)})</span><span class="text-muted">${escapeHtml(s.checkInTime)}–${escapeHtml(s.checkOutTime)}</span></div>`).join('')
+      : '<div class="text-muted">ไม่มีรายการเข้าเวร</div>';
+    Swal.fire({ title: `วันที่ ${iso}`, html: `<div class="text-start small">${staffHtml}</div>`, confirmButtonText: 'ปิด', width: 500 });
+  }
+
+  // ---------- SIDE-BY-SIDE COMPARISON (2 MONTHS) ----------
+  async function runMonthComparison() {
+    const ymA = document.getElementById('cmpMonthA').value;
+    const ymB = document.getElementById('cmpMonthB').value;
+    if (!ymA || !ymB) return;
+    document.getElementById('cmpLeftStats').innerHTML = '<span class="spinner-border spinner-border-sm"></span> กำลังโหลด...';
+    document.getElementById('cmpRightStats').innerHTML = '<span class="spinner-border spinner-border-sm"></span> กำลังโหลด...';
+    try {
+      const [a, b] = await Promise.all([runGas('getMonthlySummary', ymA, dashCurrentPin), runGas('getMonthlySummary', ymB, dashCurrentPin)]);
+      dashCompareCache = { a, b };
+      const sumDayNight = m => (m.staffSummary || []).reduce((acc, s) => ({ d: acc.d + (s.dayShifts || 0), n: acc.n + (s.nightShifts || 0), h: acc.h + (parseFloat(s.decimalHours) || 0) }), { d: 0, n: 0, h: 0 });
+      const sa = sumDayNight(a), sb = sumDayNight(b);
+      const diffBadge = (vb, va) => { const d = vb - va; if (!d) return '<span class="badge bg-secondary ms-1">เท่าเดิม</span>'; return `<span class="badge ${d > 0 ? 'bg-success' : 'bg-danger'} ms-1">${d > 0 ? '+' : ''}${Number(d.toFixed(1))}</span>`; };
+
+      document.getElementById('cmpLeftStats').innerHTML = `
+        <h6 class="fw-bold mb-2">${escapeHtml(a.displayMonth)}</h6>
+        <div class="d-flex justify-content-between py-1 border-bottom border-info border-opacity-25"><span>เวรทั้งหมด</span><strong>${a.grandTotalShifts} เวร</strong></div>
+        <div class="d-flex justify-content-between py-1 border-bottom border-info border-opacity-25"><span>กลางวัน / กลางคืน</span><strong>${sa.d} / ${sa.n}</strong></div>
+        <div class="d-flex justify-content-between py-1 border-bottom border-info border-opacity-25"><span>ชั่วโมงรวม</span><strong>${Math.round(sa.h).toLocaleString('th-TH')} ชม.</strong></div>
+        <div class="d-flex justify-content-between py-1"><span>ออกเวรครบ / ค้างลงออก</span><strong>${Math.max(0, (a.grandTotalShifts || 0) - (a.grandIncomplete || 0))} / ${a.grandIncomplete} ครั้ง</strong></div>`;
+
+      document.getElementById('cmpRightStats').innerHTML = `
+        <h6 class="fw-bold mb-2">${escapeHtml(b.displayMonth)}</h6>
+        <div class="d-flex justify-content-between py-1 border-bottom border-danger border-opacity-25"><span>เวรทั้งหมด</span><strong>${b.grandTotalShifts} เวร ${diffBadge(b.grandTotalShifts, a.grandTotalShifts)}</strong></div>
+        <div class="d-flex justify-content-between py-1 border-bottom border-danger border-opacity-25"><span>กลางวัน / กลางคืน</span><strong>${sb.d} / ${sb.n}</strong></div>
+        <div class="d-flex justify-content-between py-1 border-bottom border-danger border-opacity-25"><span>ชั่วโมงรวม</span><strong>${Math.round(sb.h).toLocaleString('th-TH')} ชม. ${diffBadge(sb.h, sa.h)}</strong></div>
+        <div class="d-flex justify-content-between py-1"><span>ออกเวรครบ / ค้างลงออก</span><strong>${Math.max(0, (b.grandTotalShifts || 0) - (b.grandIncomplete || 0))} / ${b.grandIncomplete} ครั้ง</strong></div>`;
+
+      renderCompareChart(a, b);
+    } catch (err) { Swal.fire('เปรียบเทียบไม่สำเร็จ', err.message, 'error'); }
+  }
+
+  function renderCompareChart(a, b) {
+    if (typeof Chart === 'undefined') return;
+    const isDark = document.body.getAttribute('data-dark') === 'true';
+    const txtColor = isDark ? '#cbd5e1' : '#334155';
+    const gridColor = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(15,23,42,0.08)';
+    const sum = m => (m.staffSummary || []).reduce((acc, s) => ({ d: acc.d + (s.dayShifts || 0), n: acc.n + (s.nightShifts || 0) }), { d: 0, n: 0 });
+    const sa = sum(a), sb = sum(b);
+    if (dashCompareChart) dashCompareChart.destroy();
+    dashCompareChart = new Chart(document.getElementById('dashCompareCanvas'), {
+      type: 'bar',
+      data: {
+        labels: ['รวมเวรทั้งหมด', 'เวรกลางวัน', 'เวรกลางคืน', 'ค้างลงออก'],
+        datasets: [
+          { label: a.displayMonth, data: [a.grandTotalShifts, sa.d, sa.n, a.grandIncomplete], backgroundColor: '#0ea5e9', borderRadius: 8 },
+          { label: b.displayMonth, data: [b.grandTotalShifts, sb.d, sb.n, b.grandIncomplete], backgroundColor: '#ec4899', borderRadius: 8 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        layout: { padding: { top: 24 } },
+        plugins: { legend: { labels: { color: txtColor, font: { family: 'Prompt' } } } },
+        scales: {
+          x: { ticks: { color: txtColor, font: { family: 'Prompt' } }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { stepSize: 5, color: txtColor, font: { family: 'Prompt' } }, grid: { color: gridColor } }
+        }
+      },
+      plugins: [civicBarLabelPlugin]
+    });
+  }
+</script>
+
+
   <script>
     // =========================================================================
-    // 1. Environment Detection & Unified Server Bridge (+ Auto Mock Data)
+    // 1. Google Apps Script API Bridge (เชื่อมต่อผ่าน config.js)
     // =========================================================================
-    const IS_GAS_ENV = typeof google !== 'undefined' && google.script && google.script.run;
-    const RAW_INITIAL_PAGE = '<?= initialPage ?>';
-    const RAW_WEB_APP_URL = '<?= webAppUrl ?>';
-    const TAG_OPEN = '<' + '?';
-    const INITIAL_PAGE = RAW_INITIAL_PAGE.includes(TAG_OPEN) ? 'form' : (RAW_INITIAL_PAGE || 'form');
-    const WEB_APP_URL = RAW_WEB_APP_URL.includes(TAG_OPEN) ? '' : RAW_WEB_APP_URL;
+    const INITIAL_PAGE = (new URLSearchParams(window.location.search).get('page') || 'form').toLowerCase().trim();
 
     const THEME_MODE_KEY = 'ems_plabplachai_theme';
     const DARK_MODE_KEY = 'ems_plabplachai_dark';
@@ -874,43 +2177,6 @@
     const THAI_DAYS = ['วันอาทิตย์','วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์','วันเสาร์'];
     const AVATAR_PALETTE = ['#2563eb','#0891b2','#059669','#d97706','#dc2626','#7c3aed','#db2777','#4f46e5'];
 
-    // --- ข้อมูลจำลองสำหรับ Preview นอก Google Apps Script เท่านั้น ---
-    const LOCAL_MOCK_STATE = {
-      names: [
-        'นายสมชาย ใจดี', 'นางสาวสมหญิง รักงาน', 'นายวิชัย กล้าหาญ', 'นายธนพล มั่นคง',
-        'นางสาวกนกวรรณ สดใส', 'นายปกรณ์ ช่วยเหลือ', 'นายอาทิตย์ รุ่งเรือง', 'นางสาวมานี มีน้ำใจ'
-      ],
-      staffDirectory: [
-        { name: 'นายสมชาย ใจดี', position: 'หัวหน้าชุดปฏิบัติการ', defaultRole: 'หัวหน้าชุดปฏิบัติการ' },
-        { name: 'นางสาวสมหญิง รักงาน', position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', defaultRole: 'พนักงานฉุกเฉินการแพทย์ (EMT)' },
-        { name: 'นายวิชัย กล้าหาญ', position: 'พขร.รถกู้ชีพ', defaultRole: 'พขร.รถกู้ชีพ' },
-        { name: 'นายธนพล มั่นคง', position: 'อาสาสมัครกู้ชีพ (EMR)', defaultRole: 'อาสาสมัครกู้ชีพ (EMR)' },
-        { name: 'นางสาวกนกวรรณ สดใส', position: 'เวชกรฉุกเฉิน', defaultRole: 'เวชกรฉุกเฉิน' },
-        { name: 'นายปกรณ์ ช่วยเหลือ', position: 'อาสาสมัครกู้ชีพ (EMR)', defaultRole: 'อาสาสมัครกู้ชีพ (EMR)' },
-        { name: 'นายอาทิตย์ รุ่งเรือง', position: 'พขร.รถกู้ชีพ', defaultRole: 'พขร.รถกู้ชีพ' },
-        { name: 'นางสาวมานี มีน้ำใจ', position: 'ประจำศูนย์สั่งการ', defaultRole: 'ประจำศูนย์สั่งการ' }
-      ],
-      roles: ['พขร.รถกู้ชีพ','หัวหน้าชุดปฏิบัติการ','พนักงานฉุกเฉินการแพทย์ (EMT)','อาสาสมัครกู้ชีพ (EMR)','เวชกรฉุกเฉิน','ประจำศูนย์สั่งการ'],
-      checklistsByPosition: {
-        'พขร.รถกู้ชีพ': ['ตรวจสภาพรถกู้ชีพ / ระบบเบรก / ลมยางพร้อมใช้งาน', 'ระดับน้ำมันเชื้อเพลิงพร้อมออกเหตุ (>75%)', 'ไฟไซเรน / เสียงสัญญาณฉุกเฉิน / ไฟส่องสว่างพร้อม', 'ความสะอาดห้องโดยสารและอุปกรณ์ประจำรถเรียบร้อย'],
-        'พนักงานฉุกเฉินการแพทย์ (EMT)': ['เครื่อง AED แบตเตอรี่และแผ่นแปะไฟฟ้าพร้อมใช้งาน', 'ถังออกซิเจนหลัก-สำรองและอุปกรณ์ทางเดินหายใจพร้อม', 'กระเป๋ายา เวชภัณฑ์ และอุปกรณ์ทำแผลครบถ้วน', 'เครื่องวัดความดัน / เครื่องวัดออกซิเจนปลายนิ้วพร้อม'],
-        'อาสาสมัครกู้ชีพ (EMR)': ['เปลตัก / บอร์ดดามหลัง (KED/LSB) / เฝือกดามพร้อม', 'อุปกรณ์ป้องกันตัว (PPE) ถุงมือ หน้ากาก เสื้อสะท้อนแสงครบ', 'วิทยุสื่อสารและไฟฉายประจำกายพร้อมใช้งาน'],
-        'หัวหน้าชุดปฏิบัติการ': ['ตรวจความพร้อมกำลังพลและแผนรับเหตุประจำเวร', 'ตรวจความพร้อมรถกู้ชีพและอุปกรณ์สำคัญภาพรวม', 'ตรวจสอบวิทยุสื่อสารและการประสานศูนย์สั่งการ 1669'],
-        'เวชกรฉุกเฉิน': ['ชุดเปิดเส้นเลือด / สารน้ำ / ยาช่วยชีวิตฉุกเฉินครบถ้วน', 'เครื่อง AED / จอมอนิเตอร์สัญญาณชีพพร้อมใช้งาน', 'อุปกรณ์ช่วยหายใจขั้นสูงและชุดทำคลอดฉุกเฉินพร้อม'],
-        'ประจำศูนย์สั่งการ': ['วิทยุสื่อสารแม่ข่ายและช่องความถี่กู้ชีพใช้งานปกติ', 'โทรศัพท์สายด่วน / สมุดบันทึกสั่งการ / ระบบรับแจ้งพร้อม', 'ตรวจสอบรายชื่อชุดปฏิบัติการและรถที่พร้อมออกเหตุ'],
-        'ทั่วไป': ['อุปกรณ์ป้องกันตัว (PPE) ครบถ้วนพร้อมปฏิบัติงาน', 'วิทยุสื่อสารและอุปกรณ์ประจำกายพร้อมใช้งาน']
-      },
-      checklistItems: [
-        'อุปกรณ์ป้องกันตัว (PPE) ครบถ้วนพร้อมปฏิบัติงาน',
-        'วิทยุสื่อสารและอุปกรณ์ประจำกายพร้อมใช้งาน'
-      ],
-      logs: [
-        { category: 'ATTENDANCE', name: 'นายสมชาย ใจดี', checkType: 'เข้างาน', time: '07:05:12', role: 'หัวหน้าชุดปฏิบัติการ', shift: 'เวรกลางวัน (07:01–19:00)', workTime: '', checklist: 'รถกู้ชีพพร้อมใช้งาน, ถังออกซิเจนพร้อม, AED พร้อม', note: 'รถกู้ชีพ 01 ปกติพร้อมออกเหตุ', distance: 12.4, imageUrl: 'https://placehold.co/600x400/2563eb/ffffff?text=EMS+Check-In' },
-        { category: 'ATTENDANCE', name: 'นางสาวสมหญิง รักงาน', checkType: 'เข้างาน', time: '07:08:40', role: 'พนักงานฉุกเฉินการแพทย์ (EMT)', shift: 'เวรกลางวัน (07:01–19:00)', workTime: '', checklist: 'AED พร้อม, PPE ครบถ้วน', note: 'เติมถังออกซิเจนสำรองแล้ว', distance: 8.1, imageUrl: 'https://placehold.co/600x400/059669/ffffff?text=EMS+Check-In' },
-        { category: 'ATTENDANCE', name: 'นายวิชัย กล้าหาญ', checkType: 'ออกงาน', time: '06:58:20', role: 'พขร.รถกู้ชีพ', shift: 'เวรกลางคืน (19:01–06:59)', workTime: '11 ชั่วโมง 56 นาที 10 วินาที', checklist: 'น้ำมัน 80%', note: 'ส่งต่อเวรเช้าเรียบร้อย', distance: 15.2, imageUrl: 'https://placehold.co/600x400/e11d48/ffffff?text=EMS+Check-Out' }
-      ]
-    };
-
     function formatThaiDateIsoClient(iso) {
       const p = String(iso || '').split('-').map(Number);
       if (p.length !== 3 || p.some(isNaN)) return String(iso || '-');
@@ -918,151 +2184,7 @@
     }
 
     function runGas(fnName, ...args) {
-      if (IS_GAS_ENV) {
-        return new Promise((resolve, reject) => {
-          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName](...args);
-        });
-      }
-      return handleLocalMock(fnName, args);
-    }
-
-    function handleLocalMock(fnName, args) {
-      return new Promise((resolve, reject) => {
-        setTimeout(() => {
-          if (fnName === 'getNames') return resolve(LOCAL_MOCK_STATE.names.slice());
-          if (fnName === 'getConfigValues') {
-            return resolve({
-              maxDistance: 100, targetLatitude: 14.510033, targetLongitude: 99.915932, isConfigured: true,
-              positions: LOCAL_MOCK_STATE.roles, roles: LOCAL_MOCK_STATE.roles,
-              staffDirectory: LOCAL_MOCK_STATE.staffDirectory,
-              checklistsByPosition: LOCAL_MOCK_STATE.checklistsByPosition,
-              defaultChecklistItems: LOCAL_MOCK_STATE.checklistItems,
-              checklistItems: LOCAL_MOCK_STATE.checklistItems,
-              shifts: [
-                { key: 'DAY', label: 'เวรกลางวัน (07:01–19:00)', start: '07:01', end: '19:00' },
-                { key: 'NIGHT', label: 'เวรกลางคืน (19:01–06:59)', start: '19:01', end: '06:59' }
-              ],
-              lateTrackingEnabled: false, lateGraceMinutes: 15, pinRequired: true, pinConfigured: true, hasTelegramConfigured: true
-            });
-          }
-          if (fnName === 'getEmployeeStatus') {
-            const nm = args[0];
-            const rec = LOCAL_MOCK_STATE.staffDirectory.find(s => s.name === nm);
-            const pos = rec ? rec.position : '';
-            if (nm === 'นายสมชาย ใจดี' || nm === 'นางสาวสมหญิง รักงาน') {
-              return resolve({ status: 'CHECKED_IN', message: `เข้างานไว้เมื่อวันนี้ เวลา 07:05 น. (โหมดตัวอย่าง)`, activeRole: pos, activeShift: 'เวรกลางวัน (07:01–19:00)' });
-            }
-            return resolve({ status: 'READY', message: 'พร้อมลงเวลาเข้างาน (โหมดตัวอย่าง)', activeRole: pos, activeShift: detectCurrentShiftLabel(new Date()) });
-          }
-          if (fnName === 'getTodayLogs') return resolve(LOCAL_MOCK_STATE.logs.slice());
-          if (fnName === 'saveData') {
-            const p = args[0];
-            const nowT = new Date().toTimeString().split(' ')[0];
-            LOCAL_MOCK_STATE.logs.unshift({
-              category: 'ATTENDANCE', name: p.name, checkType: p.checkType, time: nowT,
-              role: p.role, shift: p.shift, workTime: p.checkType === 'ออกงาน' ? '12 ชั่วโมง 00 นาที 00 วินาที' : '',
-              checklist: (p.checklist || []).join(', '), note: p.note || '', distance: 10.5,
-              imageUrl: 'https://placehold.co/600x400/0ea5e9/ffffff?text=Demo+Photo'
-            });
-            return resolve({
-              message: 'บันทึกสำเร็จ (โหมดตัวอย่าง)', timestamp: nowT, dateStr: formatThaiDateIsoClient(getLocalIsoDate(0)),
-              role: p.role, shift: p.shift, checkInTime: '07:05:12',
-              workTime: p.checkType === 'ออกงาน' ? '12 ชั่วโมง 00 นาที 00 วินาที' : '',
-              checklist: (p.checklist || []).join(', '), note: p.note || ''
-            });
-          }
-          if (fnName === 'verifyAdminPin') {
-            return resolve(String(args[0] || '').trim().length >= 4 ? { valid: true, message: 'ยืนยันตัวตนสำเร็จ (โหมดตัวอย่าง)' } : { valid: false, message: 'กรอกรหัสอย่างน้อย 4 หลัก' });
-          }
-          if (fnName === 'getDashboardSummary') return resolve(buildMockDashboardSummary(args[0]));
-          if (fnName === 'getMonthlySummary') return resolve(buildMockMonthlySummary(args[0]));
-          if (fnName === 'getMonthlyCalendarData') return resolve(buildMockCalendarData(args[0]));
-          if (fnName === 'sendManualReport') return resolve({ ok: true });
-          return reject(new Error('ไม่รองรับฟังก์ชันในโหมดตัวอย่าง: ' + fnName));
-        }, 250);
-      });
-    }
-
-    function buildMockDashboardSummary(dateStr) {
-      const iso = dateStr || getLocalIsoDate(0);
-      return {
-        dateStr: iso, displayDate: formatThaiDateIsoClient(iso), generatedAt: new Date().toTimeString().split(' ')[0],
-        isToday: iso === getLocalIsoDate(0), totalStaff: 8, checkInCount: 5, checkOutCount: 3, completedCount: 2,
-        notCheckoutCount: 3, carryOverCount: 1, absentCount: 3,
-        donutBreakdown: { completed: 2, working: 3, carryOver: 0, absent: 3 },
-        shiftSummary: { day: 3, night: 2 },
-        roleSummary: [
-          { role: 'พขร.รถกู้ชีพ', count: 2 }, { role: 'หัวหน้าชุดปฏิบัติการ', count: 1 },
-          { role: 'พนักงานฉุกเฉินการแพทย์ (EMT)', count: 1 }, { role: 'อาสาสมัครกู้ชีพ (EMR)', count: 1 }
-        ],
-        carryOverShifts: [{
-          name: 'นายวิชัย กล้าหาญ', role: 'พขร.รถกู้ชีพ', shift: 'เวรกลางคืน (19:01–06:59)',
-          checkInTime: '19:02:11', checkOutTime: '06:58:20', workTime: '11 ชั่วโมง 56 นาที 09 วินาที',
-          status: 'COMPLETED', checkInImg: 'https://placehold.co/600x400/0f172a/38bdf8?text=Night+In',
-          checkOutImg: 'https://placehold.co/600x400/059669/ffffff?text=Night+Out',
-          checkInLat: 14.510033, checkInLng: 99.915932, checkOutLat: 14.510033, checkOutLng: 99.915932
-        }],
-        notCheckoutList: [
-          { name: 'นายสมชาย ใจดี', role: 'หัวหน้าชุดปฏิบัติการ', shift: 'เวรกลางวัน (07:01–19:00)', checkInTime: '07:05:12', hoursElapsed: 4.5 },
-          { name: 'นางสาวสมหญิง รักงาน', role: 'พนักงานฉุกเฉินการแพทย์ (EMT)', shift: 'เวรกลางวัน (07:01–19:00)', checkInTime: '07:08:40', hoursElapsed: 4.4 },
-          { name: 'นายปกรณ์ ช่วยเหลือ', role: 'อาสาสมัครกู้ชีพ (EMR)', shift: 'เวรกลางวัน (07:01–19:00)', checkInTime: '07:10:00', hoursElapsed: 4.3 }
-        ],
-        absentList: ['นายธนพล มั่นคง', 'นายอาทิตย์ รุ่งเรือง', 'นางสาวมานี มีน้ำใจ'],
-        records: [
-          { name: 'นายสมชาย ใจดี', role: 'หัวหน้าชุดปฏิบัติการ', shift: 'เวรกลางวัน (07:01–19:00)', checkInTime: '07:05:12', checkOutTime: '-', workTime: '-', status: 'WORKING', checkInImg: 'https://placehold.co/600x400/2563eb/ffffff?text=Check-In', checkOutImg: '', checkInLat: 14.510033, checkInLng: 99.915932, checklist: 'รถพร้อมใช้, ออกซิเจนครบ, AED พร้อม', note: 'รถ 01 ปกติ' },
-          { name: 'นางสาวสมหญิง รักงาน', role: 'พนักงานฉุกเฉินการแพทย์ (EMT)', shift: 'เวรกลางวัน (07:01–19:00)', checkInTime: '07:08:40', checkOutTime: '-', workTime: '-', status: 'WORKING', checkInImg: 'https://placehold.co/600x400/0ea5e9/ffffff?text=Check-In', checkOutImg: '', checkInLat: 14.510033, checkInLng: 99.915932, checklist: 'PPE ครบ', note: '' },
-          { name: 'นายปกรณ์ ช่วยเหลือ', role: 'อาสาสมัครกู้ชีพ (EMR)', shift: 'เวรกลางวัน (07:01–19:00)', checkInTime: '07:10:00', checkOutTime: '-', workTime: '-', status: 'WORKING', checkInImg: '', checkOutImg: '', checklist: 'วิทยุพร้อม', note: '' },
-          { name: 'นางสาวกนกวรรณ สดใส', role: 'เวชกรฉุกเฉิน', shift: 'เวรกลางคืน (19:01–06:59)', checkInTime: '19:00:05', checkOutTime: '06:55:10', workTime: '11 ชั่วโมง 55 นาที 05 วินาที', status: 'COMPLETED', checkInImg: 'https://placehold.co/600x400/10b981/ffffff?text=In', checkOutImg: 'https://placehold.co/600x400/ec4899/ffffff?text=Out', checkInLat: 14.510033, checkInLng: 99.915932, checklist: 'กระเป๋ายาครบ', note: 'เรียบร้อย' },
-          { name: 'นายวิชัย กล้าหาญ', role: 'พขร.รถกู้ชีพ', shift: 'เวรกลางคืน (19:01–06:59)', checkInTime: '19:02:11', checkOutTime: '06:58:20', workTime: '11 ชั่วโมง 56 นาที 09 วินาที', status: 'COMPLETED', checkInImg: 'https://placehold.co/600x400/8b5cf6/ffffff?text=In', checkOutImg: 'https://placehold.co/600x400/f59e0b/ffffff?text=Out', checklist: 'น้ำมัน 80%', note: '' }
-        ]
-      };
-    }
-
-    function buildMockMonthlySummary(ym) {
-      const mMatch = String(ym || '').match(/^(\d{4})-(\d{2})$/);
-      const y = mMatch ? Number(mMatch[1]) : new Date().getFullYear();
-      const m = mMatch ? Number(mMatch[2]) : (new Date().getMonth() + 1);
-      const seed = (m % 3) * 3;
-      const staffSummary = [
-        { name: 'นายสมชาย ใจดี', totalShifts: 18 + seed, dayShifts: 10 + (seed % 2), nightShifts: 8, completedShifts: 18 + seed, incompleteShifts: 0, totalHoursDisplay: `${(18+seed)*12} ชม. 0 นาที`, decimalHours: ((18+seed)*12).toFixed(2), rolesSummary: 'หัวหน้าชุดปฏิบัติการ' },
-        { name: 'นางสาวสมหญิง รักงาน', totalShifts: 16 + seed, dayShifts: 9, nightShifts: 7 + seed, completedShifts: 15 + seed, incompleteShifts: 1, totalHoursDisplay: `${(15+seed)*12} ชม. 0 นาที`, decimalHours: ((15+seed)*12).toFixed(2), rolesSummary: 'พนักงานฉุกเฉินการแพทย์ (EMT)' },
-        { name: 'นายวิชัย กล้าหาญ', totalShifts: 15 + seed, dayShifts: 8, nightShifts: 7 + seed, completedShifts: 15 + seed, incompleteShifts: 0, totalHoursDisplay: `${(15+seed)*12} ชม. 0 นาที`, decimalHours: ((15+seed)*12).toFixed(2), rolesSummary: 'พขร.รถกู้ชีพ' },
-        { name: 'นายธนพล มั่นคง', totalShifts: 14, dayShifts: 7, nightShifts: 7, completedShifts: 14, incompleteShifts: 0, totalHoursDisplay: '168 ชม. 0 นาที', decimalHours: '168.00', rolesSummary: 'อาสาสมัครกู้ชีพ (EMR)' }
-      ];
-      const totS = staffSummary.reduce((a, b) => a + b.totalShifts, 0);
-      const totH = staffSummary.reduce((a, b) => a + parseFloat(b.decimalHours), 0);
-      return {
-        yearMonthStr: `${y}-${String(m).padStart(2,'0')}`,
-        displayMonth: `${THAI_MONTHS[m - 1]} พ.ศ. ${y + 543}`,
-        grandTotalShifts: totS, grandHoursDisplay: `${Math.round(totH).toLocaleString('th-TH')} ชม. 0 นาที`,
-        grandIncomplete: 1,
-        staffSummary: staffSummary,
-        detailedShifts: [
-          { dateStr: `1 ${THAI_MONTHS[m-1]} ${y+543}`, name: 'นายสมชาย ใจดี', role: 'หัวหน้าชุดปฏิบัติการ', shift: 'เวรกลางวัน (07:01–19:00)', checkInTime: '07:02:00', checkOutTime: '19:00:00', workTime: '11 ชั่วโมง 58 นาที', checklist: 'ครบถ้วน', note: '-', status: 'ลงเวลาครบ' }
-        ]
-      };
-    }
-
-    function buildMockCalendarData(ym) {
-      const mMatch = String(ym || '').match(/^(\d{4})-(\d{2})$/);
-      const y = mMatch ? Number(mMatch[1]) : new Date().getFullYear();
-      const m = mMatch ? Number(mMatch[2]) : (new Date().getMonth() + 1);
-      const ymStr = `${y}-${String(m).padStart(2,'0')}`;
-      const daysInMonth = new Date(y, m, 0).getDate();
-      const days = {};
-      for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${ymStr}-${String(d).padStart(2,'0')}`;
-        const dayS = (d % 2 === 0) ? 3 : 2;
-        const nightS = 2;
-        days[iso] = {
-          dateStr: iso, dayNum: d, dayShifts: dayS, nightShifts: nightS, totalShifts: dayS + nightS, incompleteCount: d === new Date().getDate() ? 1 : 0,
-          staffList: [
-            { name: 'นายสมชาย ใจดี', role: 'หัวหน้าชุด', shiftType: 'DAY', shift: 'เวรกลางวัน (07:01–19:00)', checkInTime: '07:05', checkOutTime: '19:00', status: 'COMPLETED' },
-            { name: 'นายวิชัย กล้าหาญ', role: 'พขร.', shiftType: 'NIGHT', shift: 'เวรกลางคืน (19:01–06:59)', checkInTime: '19:02', checkOutTime: '06:58', status: 'COMPLETED' }
-          ]
-        };
-      }
-      return { yearMonthStr: ymStr, yearAd: y, yearBe: y + 543, monthNum: m, displayMonth: `${THAI_MONTHS[m - 1]} พ.ศ. ${y + 543}`, daysInMonth: daysInMonth, firstDayOfWeek: new Date(y, m - 1, 1).getDay(), todayIso: getLocalIsoDate(0), days: days };
+      return window.callGasApi(fnName, ...args);
     }
 
     // =========================================================================
@@ -1246,16 +2368,6 @@
       initAppearance();
       document.getElementById('currentYear').textContent = new Date().getFullYear() + 543;
 
-      // ตั้งค่าลิงก์และแบนเนอร์เมื่อเปิดไฟล์นอก GAS
-      if (!IS_GAS_ENV) {
-        document.getElementById('demoModeBanner').classList.remove('d-none');
-        document.getElementById('demoGpsFillBtn').classList.remove('d-none');
-        document.getElementById('envBadgeText').textContent = 'โหมดตัวอย่าง';
-        document.getElementById('navReportLink').setAttribute('href', 'report.html');
-        document.getElementById('navReportLink').removeAttribute('target');
-        document.getElementById('navAdminLink').setAttribute('href', 'admin.html');
-        document.getElementById('navAdminLink').removeAttribute('target');
-      }
 
       renderRecentNameChips();
       updateThaiDateTime();
@@ -1560,12 +2672,11 @@
       const vCheckin = document.getElementById('viewCheckin');
       const vHistory = document.getElementById('viewHistory');
       const dashWrap = document.getElementById('dashboardSectionWrapper');
-      const fallback = document.getElementById('localDashFallback');
 
       if (target !== 'form') closeCamera();
       if (target !== 'dashboard' && typeof stopDashTvMode === 'function') stopDashTvMode();
       ['navCheckinBtn', 'navHistoryBtn', 'navDashboardBtn'].forEach(id => document.getElementById(id)?.classList.remove('active'));
-      [vCheckin, vHistory, fallback].forEach(el => el?.classList.add('d-none'));
+      [vCheckin, vHistory].forEach(el => el?.classList.add('d-none'));
 
       if (target === 'dashboard') {
         document.getElementById('navDashboardBtn').classList.add('active');
@@ -1577,10 +2688,6 @@
           pills.classList.add('d-none');
           dashWrap.classList.remove('d-none');
           if (typeof onEnterDashboardTab === 'function') onEnterDashboardTab();
-        } else {
-          hero.classList.remove('d-none');
-          pills.classList.remove('d-none');
-          fallback.classList.remove('d-none');
         }
       } else {
         document.body.classList.remove('dash-fullscreen-active');
@@ -1667,11 +2774,6 @@
       refreshWatermarkedImage();
       updateCheckinStepper();
       return dist;
-    }
-    function fillMockGps() {
-      if (IS_GAS_ENV) return;
-      const d = applyGpsPosition(APP_CONFIG.targetLatitude + 0.00012, APP_CONFIG.targetLongitude + 0.00008);
-      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `จำลองพิกัดสำเร็จ (${d.toFixed(1)} ม.)`, showConfirmButton: false, timer: 1400 });
     }
     function getLocation() {
       if (!isConfigLoaded) return Swal.fire('กรุณารอสักครู่', 'ระบบกำลังโหลดค่าพิกัดพื้นที่', 'info');

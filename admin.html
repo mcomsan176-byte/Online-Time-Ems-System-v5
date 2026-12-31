@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='26' y='14' width='12' height='36' rx='3' fill='%230ea5e9'/%3E%3Crect x='14' y='26' width='36' height='12' rx='3' fill='%230ea5e9'/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <title>ศูนย์ผู้ดูแลระบบและบำรุงรักษา | หน่วยกู้ชีพ อบต.พลับพลาไชย</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./config.js"></script>
 
   <style>
     /* =====================================================================
@@ -55,7 +58,6 @@
     body[data-dark="true"] .swal2-popup .text-dark { color: #0f172a !important; }
     body[data-dark="true"] .swal2-popup .text-muted { color: #64748b !important; }
 
-    .demo-banner { background: linear-gradient(90deg, #fef3c7, #fde68a); color: #78350f; font-size: 0.78rem; font-weight: 600; padding: 5px 12px; text-align: center; }
 
     /* PIN Gate */
     .pin-gate-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0ea5e9 135%); }
@@ -156,9 +158,6 @@
 </head>
 <body data-theme="ems" data-dark="false">
 
-  <div id="demoModeBanner" class="demo-banner d-none">
-    <i class="bi bi-flask-fill me-1"></i>โหมดตัวอย่าง (Preview Mock Data) — กรอก PIN อย่างน้อย 4 หลักเพื่อดูระบบ Admin แบบ Civic Navy Sidebar & ตารางหัวสีรุ้ง
-  </div>
 
   <!-- PIN Gate -->
   <div id="adminPinGate" class="pin-gate-wrapper">
@@ -185,7 +184,7 @@
         </div>
         <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-semibold" id="adminPinBtn"><i class="bi bi-unlock-fill me-1"></i>เข้าสู่หน้าผู้ดูแลระบบ</button>
       </form>
-      <div class="mt-3"><a href="<?= webAppUrl ?>?page=form" target="_top" class="small text-decoration-none text-secondary" id="admGateBack"><i class="bi bi-arrow-left"></i> กลับหน้าลงเวลา</a></div>
+      <div class="mt-3"><a href="./index.html" class="small text-decoration-none text-secondary" id="admGateBack"><i class="bi bi-arrow-left"></i> กลับหน้าลงเวลา</a></div>
     </div>
   </div>
 
@@ -212,9 +211,9 @@
         <button type="button" class="admin-tab-btn" id="tabBtn-maintenance" onclick="switchAdminTab('maintenance')"><i class="bi bi-wrench-adjustable-circle-fill"></i> บำรุงรักษา (เฟส 5)</button>
 
         <div class="sb-label mt-3">สลับหน้าหลัก</div>
-        <a href="<?= webAppUrl ?>?page=form" target="_top" class="admin-tab-btn" id="admLinkForm"><i class="bi bi-geo-alt-fill text-info"></i> หน้าลงเวลา</a>
-        <a href="<?= webAppUrl ?>?page=dashboard" target="_top" class="admin-tab-btn" id="admLinkDash"><i class="bi bi-speedometer2 text-primary"></i> Dashboard ผู้บริหาร</a>
-        <a href="<?= webAppUrl ?>?page=report" target="_top" class="admin-tab-btn" id="admLinkReport"><i class="bi bi-printer-fill text-warning"></i> รายงานราชการ A4</a>
+        <a href="./index.html" class="admin-tab-btn" id="admLinkForm"><i class="bi bi-geo-alt-fill text-info"></i> หน้าลงเวลา</a>
+        <a href="./index.html?page=dashboard" class="admin-tab-btn" id="admLinkDash"><i class="bi bi-speedometer2 text-primary"></i> Dashboard ผู้บริหาร</a>
+        <a href="./report.html" class="admin-tab-btn" id="admLinkReport"><i class="bi bi-printer-fill text-warning"></i> รายงานราชการ A4</a>
       </div>
 
       <div class="sb-footer">
@@ -433,119 +432,16 @@
   <div class="modal fade" id="lightboxModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content rounded-4"><div class="modal-header"><h6 class="modal-title fw-bold" id="lbTitle">ดูรูปภาพ</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="d-flex justify-content-center gap-2 mb-2"><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="setLbZoom(1)">100%</button><button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="setLbZoom(1.5)">150%</button><button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="setLbZoom(2)">200%</button><a href="#" target="_blank" rel="noopener noreferrer" id="lbDriveLink" class="btn btn-sm btn-outline-success rounded-pill"><i class="bi bi-box-arrow-up-right me-1"></i>เปิดต้นฉบับ</a></div><div class="lb-img-wrap"><img id="lbImage" src="" alt="ภาพขยาย"></div></div></div></div></div>
 
   <script>
-    const IS_GAS_ENV = typeof google !== 'undefined' && google.script && google.script.run;
     const PIN_STORAGE_KEY = 'ems_plabplachai_admin_pin';
     const THEME_MODE_KEY = 'ems_plabplachai_theme';
     const DARK_MODE_KEY = 'ems_plabplachai_dark';
     let adminPin = '', staffCache = [], attCache = [], checklistCache = [], positionListCache = [], staffModal = null, checklistModal = null, attEditModal = null, lightboxModal = null;
 
-    const MOCK_ADM = {
-      staff: [
-        { rowIndex: 2, name: 'นายสมชาย ใจดี', position: 'หัวหน้าชุดปฏิบัติการ', defaultRole: 'หัวหน้าชุดปฏิบัติการ', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 3, name: 'นางสาวสมหญิง รักงาน', position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', defaultRole: 'พนักงานฉุกเฉินการแพทย์ (EMT)', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 4, name: 'นายวิชัย กล้าหาญ', position: 'พขร.รถกู้ชีพ', defaultRole: 'พขร.รถกู้ชีพ', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 5, name: 'นายธนพล มั่นคง', position: 'อาสาสมัครกู้ชีพ (EMR)', defaultRole: 'อาสาสมัครกู้ชีพ (EMR)', status: 'ใช้งาน', isActive: true }
-      ],
-      checklists: [
-        { rowIndex: 2, position: 'พขร.รถกู้ชีพ', item: 'ตรวจสภาพรถกู้ชีพ / ระบบเบรก / ลมยางพร้อมใช้งาน', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 3, position: 'พขร.รถกู้ชีพ', item: 'ระดับน้ำมันเชื้อเพลิงพร้อมออกเหตุ (>75%)', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 4, position: 'พขร.รถกู้ชีพ', item: 'ไฟไซเรน / เสียงสัญญาณฉุกเฉิน / ไฟส่องสว่างพร้อม', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 5, position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', item: 'เครื่อง AED แบตเตอรี่และแผ่นแปะไฟฟ้าพร้อมใช้งาน', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 6, position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', item: 'ถังออกซิเจนหลัก-สำรองและอุปกรณ์ทางเดินหายใจพร้อม', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 7, position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', item: 'กระเป๋ายา เวชภัณฑ์ และอุปกรณ์ทำแผลครบถ้วน', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 8, position: 'อาสาสมัครกู้ชีพ (EMR)', item: 'เปลตัก / บอร์ดดามหลัง (KED/LSB) / เฝือกดามพร้อม', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 9, position: 'อาสาสมัครกู้ชีพ (EMR)', item: 'อุปกรณ์ป้องกันตัว (PPE) ถุงมือ หน้ากาก ครบ', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 10, position: 'หัวหน้าชุดปฏิบัติการ', item: 'ตรวจความพร้อมกำลังพลและแผนรับเหตุประจำเวร', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 11, position: 'หัวหน้าชุดปฏิบัติการ', item: 'ตรวจความพร้อมรถกู้ชีพและอุปกรณ์สำคัญภาพรวม', status: 'ใช้งาน', isActive: true },
-        { rowIndex: 12, position: 'ทั่วไป', item: 'อุปกรณ์ป้องกันตัว (PPE) และวิทยุสื่อสารพร้อม', status: 'ใช้งาน', isActive: true }
-      ],
-      att: [
-        { rowIndex: 2, dateStr: '2026-12-30', displayDate: '30 ธันวาคม 2569', timeStr: '07:05:12', name: 'นายสมชาย ใจดี', type: 'เข้างาน', role: 'หัวหน้าชุดปฏิบัติการ', shift: 'เวรกลางวัน (07:01–19:00)', workTime: '', checklist: 'รถพร้อมใช้, AED พร้อม', note: 'รถ 01 ปกติ', editedBy: '' },
-        { rowIndex: 3, dateStr: '2026-12-29', displayDate: '29 ธันวาคม 2569', timeStr: '19:02:11', name: 'นายวิชัย กล้าหาญ', type: 'เข้างาน', role: 'พขร.รถกู้ชีพ', shift: 'เวรกลางคืน (19:01–06:59)', workTime: '', checklist: 'น้ำมัน 80%', note: '', editedBy: '' }
-      ],
-      unclosed: [
-        { inRowIndex: 3, name: 'นายวิชัย กล้าหาญ', role: 'พขร.รถกู้ชีพ', shift: 'เวรกลางคืน (19:01–06:59)', checkInDateStr: '2026-12-29', checkInDisplay: '29 ธ.ค. 69 19:02 น.' }
-      ],
-      settings: { isConfigured: true, targetLatitude: 14.510033, targetLongitude: 99.915932, maxDistance: 100, dayShiftStart: '07:01', dayShiftEnd: '19:00', nightShiftStart: '19:01', nightShiftEnd: '06:59', lateTrackingEnabled: false, lateGraceMinutes: 15, reportHour: 7, rolesText: 'พขร.รถกู้ชีพ, หัวหน้าชุดปฏิบัติการ, EMT, EMR', checklistText: 'รถกู้ชีพพร้อมใช้, ออกซิเจนพร้อม, AED พร้อม, PPE ครบ', hasTelegramToken: true, telegramTokenMasked: 'DEMO•••OK', telegramChatId: '-100000000' }
-    };
-
     function runAdmGas(fnName, ...args) {
-      if (IS_GAS_ENV) return new Promise((resolve, reject) => { google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName](...args); });
-      return new Promise(resolve => setTimeout(() => {
-        if (fnName === 'verifyAdminPin') return resolve(String(args[0] || '').trim().length >= 4 ? { valid: true } : { valid: false, message: 'กรอกอย่างน้อย 4 หลัก' });
-        if (fnName === 'getAdminOverview') {
-          const chkMap = {};
-          MOCK_ADM.checklists.filter(c => c.isActive).forEach(c => { if (!chkMap[c.position]) chkMap[c.position] = []; chkMap[c.position].push(c.item); });
-          return resolve({ staffActive: MOCK_ADM.staff.filter(s => s.isActive).length, staffTotal: MOCK_ADM.staff.length, unclosedTotalCount: MOCK_ADM.unclosed.length, checklistItemCount: (chkMap['ทั่วไป'] || []).length || 2, checklistsByPosition: chkMap, pinConfigured: true, hasTelegramConfigured: true, trigger: { installed: true, count: 1, configuredHour: MOCK_ADM.settings.reportHour }, today: { checkInCount: 3, notCheckoutCount: MOCK_ADM.unclosed.length, shiftSummary: { day: 2, night: 1 }, records: [{ name: 'นายสมชาย ใจดี', role: 'หัวหน้าชุดปฏิบัติการ', checkInTime: '07:05:12', checklist: 'ตรวจความพร้อมกำลังพลและแผนรับเหตุประจำเวร, ตรวจความพร้อมรถกู้ชีพและอุปกรณ์สำคัญภาพรวม', note: 'รถ 01 พร้อมออกเหตุ' }] }, recentAudit: [{ time: '2026-12-30 07:05', category: 'SYSTEM', action: 'PREVIEW', target: 'MOCK_MODE', detail: 'เปิดโหมดตัวอย่าง' }] });
-        }
-        if (fnName === 'getPositionChecklists') {
-          const positions = [...new Set(MOCK_ADM.checklists.map(c => c.position).filter(p => p && p !== 'ทั่วไป'))];
-          return resolve({ rows: MOCK_ADM.checklists.slice(), positions: positions });
-        }
-        if (fnName === 'savePositionChecklistItem') {
-          const p = args[1] || {};
-          const idx = MOCK_ADM.checklists.findIndex(c => c.rowIndex === Number(p.rowIndex));
-          const rec = { rowIndex: idx >= 0 ? MOCK_ADM.checklists[idx].rowIndex : (Math.max(1, ...MOCK_ADM.checklists.map(c => c.rowIndex)) + 1), position: p.position, item: p.item, status: p.status || 'ใช้งาน', isActive: p.status !== 'พักงาน' };
-          if (idx >= 0) MOCK_ADM.checklists[idx] = rec; else MOCK_ADM.checklists.push(rec);
-          return resolve({ ok: true });
-        }
-        if (fnName === 'deletePositionChecklistItem') {
-          MOCK_ADM.checklists = MOCK_ADM.checklists.filter(c => c.rowIndex !== Number(args[1]));
-          return resolve({ ok: true });
-        }
-        if (fnName === 'getStaffList') return resolve(MOCK_ADM.staff.slice());
-        if (fnName === 'saveStaffMember') {
-          const p = args[1] || {};
-          const idx = MOCK_ADM.staff.findIndex(s => s.rowIndex === Number(p.rowIndex));
-          const rec = { rowIndex: idx >= 0 ? MOCK_ADM.staff[idx].rowIndex : (Math.max(1, ...MOCK_ADM.staff.map(s => s.rowIndex)) + 1), name: p.name, position: p.position || '', defaultRole: p.defaultRole || '', status: p.status || 'ใช้งาน', isActive: p.status !== 'พักงาน' };
-          if (idx >= 0) MOCK_ADM.staff[idx] = rec; else MOCK_ADM.staff.push(rec);
-          return resolve({ ok: true });
-        }
-        if (fnName === 'deleteStaffMember') {
-          MOCK_ADM.staff = MOCK_ADM.staff.filter(s => s.rowIndex !== Number(args[1]));
-          return resolve({ ok: true });
-        }
-        if (fnName === 'getSystemSettings') return resolve(Object.assign({}, MOCK_ADM.settings));
-        if (fnName === 'saveSystemSettings') {
-          const p = args[1] || {};
-          const hr = parseInt(p.reportHour, 10);
-          Object.assign(MOCK_ADM.settings, { targetLatitude: Number(p.targetLatitude), targetLongitude: Number(p.targetLongitude), maxDistance: Number(p.maxDistance), dayShiftStart: p.dayShiftStart, dayShiftEnd: p.dayShiftEnd, nightShiftStart: p.nightShiftStart, nightShiftEnd: p.nightShiftEnd, lateTrackingEnabled: Boolean(p.lateTrackingEnabled), lateGraceMinutes: Number(p.lateGraceMinutes) || 0, reportHour: isNaN(hr) ? 7 : Math.max(0, Math.min(23, hr)), rolesText: p.rolesText, checklistText: p.checklistText, telegramChatId: p.telegramChatId || '' });
-          return resolve({ ok: true });
-        }
-        if (fnName === 'getAttendanceForAdmin') return resolve({ rows: MOCK_ADM.att.slice(), unclosedShifts: MOCK_ADM.unclosed.slice() });
-        if (fnName === 'updateAttendanceRecord') {
-          const p = args[1] || {};
-          const item = MOCK_ADM.att.find(a => a.rowIndex === Number(p.rowIndex));
-          if (item) Object.assign(item, { role: p.role, shift: p.shift, checklist: p.checklist, note: p.note });
-          return resolve({ ok: true });
-        }
-        if (fnName === 'deleteAttendanceRecord') {
-          MOCK_ADM.att = MOCK_ADM.att.filter(a => a.rowIndex !== Number(args[1]));
-          MOCK_ADM.unclosed = MOCK_ADM.unclosed.filter(u => u.inRowIndex !== Number(args[1]));
-          return resolve({ ok: true });
-        }
-        if (fnName === 'closeForgotShift') {
-          const p = args[1] || {};
-          MOCK_ADM.unclosed = MOCK_ADM.unclosed.filter(u => u.inRowIndex !== Number(p.inRowIndex));
-          MOCK_ADM.att.unshift({ rowIndex: Date.now(), dateStr: p.outDateStr, displayDate: p.outDateStr, timeStr: (p.outTimeStr || '07:00') + ':00', name: p.name, type: 'ออกงาน', role: '-', shift: '-', workTime: '11 ชั่วโมง 58 นาที 0 วินาที', checklist: '', note: p.note || 'ปิดเวรย้อนหลัง', editedBy: 'Admin' });
-          return resolve({ ok: true, workTime: '11 ชั่วโมง 58 นาที 0 วินาที' });
-        }
-        if (fnName === 'runSystemHealthCheck') return resolve({ checkedAt: new Date().toTimeString().split(' ')[0], checks: [{ label: 'ชีต data_check (15 คอลัมน์)', status: 'OK', detail: 'โหมดตัวอย่าง' }, { label: 'Admin PIN (ScriptProperties)', status: 'OK', detail: 'SHA-256 + Salt' }, { label: 'Telegram Bot', status: 'OK', detail: 'จำลองเชื่อมต่อสำเร็จ' }] });
-        if (fnName === 'manageDailyTrigger') return resolve({ ok: true, message: 'ดำเนินการสำเร็จ (โหมดตัวอย่าง)', status: { installed: true, count: 1, configuredHour: MOCK_ADM.settings.reportHour } });
-        if (fnName === 'scanOrphanDriveFiles') return resolve({ totalFiles: 24, totalMB: '6.40', orphanCount: 0, orphans: [] });
-        if (fnName === 'testTelegramConnection') return resolve({ ok: true, botName: '@DemoEMSBot' });
-        if (fnName === 'archiveYearData') return resolve({ ok: true, message: 'จำลอง Archive สำเร็จ (โหมดตัวอย่าง)' });
-        return resolve({ ok: true });
-      }, 220));
+      return window.callGasApi(fnName, ...args);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      if (!IS_GAS_ENV) {
-        document.getElementById('demoModeBanner').classList.remove('d-none');
-        [['admGateBack','form.html'],['admLinkForm','form.html'],['admLinkDash','form.html'],['admLinkReport','report.html']].forEach(([id, h]) => {
-          const el = document.getElementById(id); if (el) { el.setAttribute('href', h); el.removeAttribute('target'); }
-        });
-      }
       applySavedAppearance();
       staffModal = new bootstrap.Modal(document.getElementById('staffModal'));
       checklistModal = new bootstrap.Modal(document.getElementById('checklistModal'));

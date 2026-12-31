@@ -1,0 +1,20 @@
+{
+  "name": "ระบบลงเวลาปฏิบัติงานออนไลน์ | หน่วยกู้ชีพ อบต.พลับพลาไชย",
+  "short_name": "กู้ชีพลงเวลา",
+  "description": "ระบบลงเวลาปฏิบัติงานออนไลน์ เวร 12 ชม. พร้อมพิกัด GPS ภาพถ่ายลายน้ำ เช็กลิสต์เฉพาะตำแหน่ง และ Dashboard ผู้บริหาร",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
