@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='26' y='14' width='12' height='36' rx='3' fill='%230ea5e9'/%3E%3Crect x='14' y='26' width='36' height='12' rx='3' fill='%230ea5e9'/%3E%3C/svg%3E">
+  <title>ศูนย์ผู้ดูแลระบบและบำรุงรักษา | หน่วยกู้ชีพ อบต.พลับพลาไชย</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       Thai Civic & EdTech Vibrant Design System — Layout A (Civic Navy)
+       ===================================================================== */
+    :root {
+      --primary-color: #0d6efd;
+      --bg-surface: #f1f5f9;
+      --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      --card-bg: #ffffff;
+      --card-border: rgba(15, 23, 42, 0.08);
+      --input-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --card-backdrop: none;
+    }
+    body[data-theme="glass"] {
+      --bg-gradient: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.25) 0%, transparent 42%),
+                     radial-gradient(circle at 88% 15%, rgba(129, 140, 248, 0.28) 0%, transparent 45%),
+                     linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+      --card-bg: rgba(255, 255, 255, 0.85); --card-backdrop: blur(14px);
+    }
+    body[data-dark="true"] {
+      --bg-surface: #0b1120; --bg-gradient: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      --card-bg: #1e293b; --card-border: rgba(148, 163, 184, 0.18);
+      --input-bg: #0f172a; --text-main: #f1f5f9; --text-muted: #94a3b8;
+    }
+    * { font-family: 'Prompt', 'Sarabun', sans-serif; box-sizing: border-box; }
+    body { background-color: var(--bg-surface); background-image: var(--bg-gradient); background-attachment: fixed; color: var(--text-main); margin: 0; min-height: 100vh; }
+
+    body[data-dark="true"] .form-control, body[data-dark="true"] .form-select { background-color: var(--input-bg); border-color: rgba(148,163,184,0.26); color: var(--text-main); }
+    body[data-dark="true"] .form-select option { background-color: #0f172a; color: #f1f5f9; }
+    body[data-dark="true"] .text-muted { color: var(--text-muted) !important; }
+    body[data-dark="true"] .text-dark:not(.bg-warning):not(.bg-info):not(.btn-warning):not(.btn-info) { color: #e2e8f0 !important; }
+    body[data-dark="true"] .bg-white { background-color: #1e293b !important; color: #f1f5f9 !important; }
+    body[data-dark="true"] .modal-content { background-color: #1e293b; color: #f1f5f9; border-color: rgba(148,163,184,0.24); }
+    body[data-dark="true"] .modal-header, body[data-dark="true"] .modal-footer { border-color: rgba(148,163,184,0.2); }
+    body[data-dark="true"] .modal-content .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+    body[data-dark="true"] .swal2-popup .text-dark { color: #0f172a !important; }
+    body[data-dark="true"] .swal2-popup .text-muted { color: #64748b !important; }
+
+    .demo-banner { background: linear-gradient(90deg, #fef3c7, #fde68a); color: #78350f; font-size: 0.78rem; font-weight: 600; padding: 5px 12px; text-align: center; }
+
+    /* PIN Gate */
+    .pin-gate-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0ea5e9 135%); }
+    .pin-card { background: #ffffff; color: #0f172a; border-radius: 22px; padding: 34px 26px; max-width: 410px; width: 100%; box-shadow: 0 18px 40px rgba(0,0,0,0.28); text-align: center; }
+    .pin-input { font-size: 1.5rem; letter-spacing: 6px; text-align: center; font-weight: 700; border-radius: 12px; padding: 12px; }
+
+    /* Layout A: Civic Navy Sidebar 260px */
+    .admin-shell { display: flex; min-height: 100vh; width: 100%; }
+    .admin-sidebar {
+      width: 260px; flex-shrink: 0;
+      background: linear-gradient(180deg, #0f172a 0%, #13203c 65%, #0f172a 100%);
+      color: #e2e8f0; display: flex; flex-direction: column;
+      position: sticky; top: 0; height: 100vh; z-index: 1040;
+      box-shadow: 6px 0 24px rgba(15, 23, 42, 0.25); transition: transform 0.25s ease;
+    }
+    .sb-brand { padding: 20px 18px; border-bottom: 1px solid rgba(148,163,184,0.16); }
+    .sb-emblem { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #0ea5e9, #2563eb); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: 0 6px 16px rgba(14,165,233,0.4); }
+    .sb-menu { padding: 14px 12px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .sb-label { font-size: 0.7rem; letter-spacing: 0.8px; color: #64748b; padding: 6px 12px 2px; font-weight: 600; }
+    .admin-tab-btn {
+      border: none; width: 100%; text-align: left; background: transparent; color: #cbd5e1;
+      border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; font-weight: 500;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; transition: all 0.2s ease;
+    }
+    .admin-tab-btn:hover { background: rgba(255,255,255,0.08); color: #ffffff; }
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%);
+      color: #082f49; font-weight: 700; box-shadow: 0 6px 20px rgba(14,165,233,0.45);
+    }
+    .sb-footer { padding: 14px; border-top: 1px solid rgba(148,163,184,0.16); background: rgba(2,6,23,0.35); }
+    .sb-profile { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.06); margin-bottom: 10px; }
+    .sb-logout { width: 100%; border: none; border-radius: 10px; padding: 8px 12px; background: #e11d48; color: #ffffff; font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+    .sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 1035; }
+    .sb-backdrop.show { display: block; }
+
+    .admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .admin-topbar { background: var(--card-bg); backdrop-filter: var(--card-backdrop); padding: 12px 20px; border-bottom: 1px solid var(--card-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 1020; }
+    .rainbow-accent-bar { height: 5px; background: linear-gradient(90deg, #0ea5e9 0%, #ec4899 25%, #10b981 50%, #f59e0b 75%, #8b5cf6 100%); }
+    .admin-content { padding: 22px; max-width: 1320px; width: 100%; margin: 0 auto; }
+
+    .admin-panel { background: var(--card-bg); backdrop-filter: var(--card-backdrop); border: 1px solid var(--card-border); border-radius: 18px; padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); }
+
+    /* Gradient KPI Cards */
+    .admin-kpi { border-radius: 18px; padding: 18px; color: #ffffff; position: relative; overflow: hidden; height: 100%; box-shadow: 0 8px 20px rgba(15,23,42,0.14); }
+    .admin-kpi::before { content: ""; position: absolute; width: 82px; height: 82px; border-radius: 50%; background: rgba(255,255,255,0.14); top: -22px; right: -16px; }
+    .admin-kpi .bg-ico { position: absolute; right: 8px; bottom: -10px; font-size: 3.4rem; opacity: 0.22; pointer-events: none; }
+    .grad-blue { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
+    .grad-green { background: linear-gradient(135deg, #059669, #10b981); }
+    .grad-amber { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .grad-rose { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+
+    /* Rainbow Header & Pastel Tinted Columns Table */
+    .rb-wrap { border-radius: 16px; overflow-x: auto; border: 1px solid var(--card-border); }
+    .rb-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.85rem; margin-bottom: 0; }
+    .rb-table thead th { color: #ffffff !important; font-weight: 600; padding: 10px 10px; border: none; white-space: nowrap; }
+    .rb-table tbody td { padding: 9px 10px; vertical-align: middle; border-bottom: 1px solid rgba(148,163,184,0.22); }
+    .rb-table tbody tr:last-child td { border-bottom: none; }
+    .rh-blue { background: #2563eb !important; } .rh-purple { background: #7c3aed !important; } .rh-emerald { background: #059669 !important; }
+    .rh-pink { background: #db2777 !important; } .rh-orange { background: #ea580c !important; } .rh-cyan { background: #0891b2 !important; }
+    .rh-indigo { background: #4f46e5 !important; } .rh-slate { background: #334155 !important; }
+    .pt-blue { background: rgba(239,246,255,0.82); } .pt-purple { background: rgba(245,243,255,0.82); } .pt-emerald { background: rgba(236,253,245,0.82); }
+    .pt-pink { background: rgba(253,242,248,0.82); } .pt-orange { background: rgba(255,247,237,0.82); } .pt-cyan { background: rgba(236,254,255,0.82); }
+    .pt-indigo { background: rgba(238,242,255,0.82); } .pt-slate { background: rgba(248,250,252,0.82); }
+    body[data-dark="true"] .pt-blue { background: rgba(37,99,235,0.14); } body[data-dark="true"] .pt-purple { background: rgba(124,58,237,0.14); }
+    body[data-dark="true"] .pt-emerald { background: rgba(16,185,129,0.14); } body[data-dark="true"] .pt-pink { background: rgba(219,39,119,0.14); }
+    body[data-dark="true"] .pt-orange { background: rgba(234,88,12,0.14); } body[data-dark="true"] .pt-cyan { background: rgba(8,145,178,0.14); }
+    body[data-dark="true"] .pt-indigo { background: rgba(79,70,229,0.14); } body[data-dark="true"] .pt-slate { background: rgba(148,163,184,0.10); }
+
+    @media (max-width: 991px) {
+      .admin-sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+      .admin-sidebar.open { transform: translateX(0); }
+      .admin-content { padding: 14px; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(148,163,184,0.14); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #0ea5e9, #2563eb); border-radius: 99px; }
+
+    /* PIN Keypad & Shake */
+    .pin-dots { display: flex; justify-content: center; gap: 10px; min-height: 22px; margin-bottom: 12px; flex-wrap: wrap; }
+    .pin-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #94a3b8; transition: all 0.15s ease; }
+    .pin-dot.filled { background: #0ea5e9; border-color: #0ea5e9; transform: scale(1.15); }
+    .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 260px; margin: 0 auto 14px; }
+    .pin-key { border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; border-radius: 14px; padding: 10px 0; font-size: 1.18rem; font-weight: 700; cursor: pointer; }
+    .pin-key:hover { background: #e0f2fe; }
+    @keyframes pinShake { 0%,100%{transform:translateX(0);} 20%,60%{transform:translateX(-10px);} 40%,80%{transform:translateX(10px);} }
+    .pin-shake { animation: pinShake 0.4s ease; }
+
+    /* Notification Badges on Sidebar */
+    .sb-badge { margin-left: auto; font-size: 0.7rem; padding: 2px 7px; border-radius: 99px; font-weight: 700; animation: badgePulse 2s infinite; }
+    @keyframes badgePulse { 0%,100%{opacity:1;} 50%{opacity:0.72;} }
+    .civic-prog-track { width: 100%; height: 10px; border-radius: 50px; background: rgba(148,163,184,0.24); overflow: hidden; }
+    .civic-prog-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, #2563eb 0%, #f59e0b 100%); transition: width 0.5s ease; }
+    .lb-img-wrap { overflow: auto; max-height: 70vh; text-align: center; background: #0f172a; border-radius: 12px; padding: 10px; }
+    .lb-img-wrap img { transition: transform 0.2s ease; transform-origin: center top; max-width: 100%; border-radius: 8px; }
+  </style>
+</head>
+<body data-theme="ems" data-dark="false">
+
+  <div id="demoModeBanner" class="demo-banner d-none">
+    <i class="bi bi-flask-fill me-1"></i>โหมดตัวอย่าง (Preview Mock Data) — กรอก PIN อย่างน้อย 4 หลักเพื่อดูระบบ Admin แบบ Civic Navy Sidebar & ตารางหัวสีรุ้ง
+  </div>
+
+  <!-- PIN Gate -->
+  <div id="adminPinGate" class="pin-gate-wrapper">
+    <div class="pin-card">
+      <div class="fs-1 text-warning mb-2"><i class="bi bi-shield-lock-fill"></i></div>
+      <h4 class="fw-bold mb-1">ศูนย์ผู้ดูแลระบบ (Admin)</h4>
+      <p class="text-muted small mb-4">หน่วยกู้ชีพ อบต.พลับพลาไชย<br>กรุณากรอกรหัส PIN ผู้บริหารเพื่อจัดการระบบ</p>
+      <form id="adminPinForm">
+        <div class="pin-dots" id="admPinDots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+        <div class="mb-2"><input type="password" id="adminPinInput" class="form-control pin-input" placeholder="••••" maxlength="20" inputmode="numeric" autocomplete="off" required autofocus oninput="renderAdmPinDots()"></div>
+        <div class="pin-keypad">
+          <button type="button" class="pin-key" onclick="admKeyTap('1')">1</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('2')">2</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('3')">3</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('4')">4</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('5')">5</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('6')">6</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('7')">7</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('8')">8</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('9')">9</button>
+          <button type="button" class="pin-key text-danger" onclick="admKeyClear()">C</button>
+          <button type="button" class="pin-key" onclick="admKeyTap('0')">0</button>
+          <button type="button" class="pin-key" onclick="admKeyBack()"><i class="bi bi-backspace"></i></button>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-semibold" id="adminPinBtn"><i class="bi bi-unlock-fill me-1"></i>เข้าสู่หน้าผู้ดูแลระบบ</button>
+      </form>
+      <div class="mt-3"><a href="<?= webAppUrl ?>?page=form" target="_top" class="small text-decoration-none text-secondary" id="admGateBack"><i class="bi bi-arrow-left"></i> กลับหน้าลงเวลา</a></div>
+    </div>
+  </div>
+
+  <!-- Layout A Shell -->
+  <div id="adminApp" class="admin-shell d-none">
+    <div class="sb-backdrop" id="admSbBackdrop" onclick="toggleAdmSidebar(false)"></div>
+
+    <aside class="admin-sidebar" id="admSidebar">
+      <div class="sb-brand d-flex align-items-center gap-3">
+        <div class="sb-emblem"><i class="bi bi-gear-wide-connected text-white"></i></div>
+        <div>
+          <div class="fw-bold text-white" style="font-size:0.96rem;">EMS Admin</div>
+          <div class="text-info" style="font-size:0.72rem;">อบต.พลับพลาไชย</div>
+        </div>
+      </div>
+
+      <div class="sb-menu">
+        <div class="sb-label">เมนูจัดการระบบ</div>
+        <button type="button" class="admin-tab-btn active" id="tabBtn-overview" onclick="switchAdminTab('overview')"><i class="bi bi-grid-1x2-fill"></i> ภาพรวมระบบ</button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-staff" onclick="switchAdminTab('staff')"><i class="bi bi-people-fill"></i> จัดการบุคลากร</button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-checklists" onclick="switchAdminTab('checklists')"><i class="bi bi-clipboard2-check-fill"></i> เช็กลิสต์ตามตำแหน่ง</button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-settings" onclick="switchAdminTab('settings')"><i class="bi bi-sliders"></i> ตั้งค่า / Telegram / PIN</button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-attendance" onclick="switchAdminTab('attendance')"><i class="bi bi-clock-history"></i> จัดการเวร / ปิดเวรค้าง <span class="sb-badge bg-warning text-dark d-none" id="sbBadgeUnclosed">0</span></button>
+        <button type="button" class="admin-tab-btn" id="tabBtn-maintenance" onclick="switchAdminTab('maintenance')"><i class="bi bi-wrench-adjustable-circle-fill"></i> บำรุงรักษา (เฟส 5)</button>
+
+        <div class="sb-label mt-3">สลับหน้าหลัก</div>
+        <a href="<?= webAppUrl ?>?page=form" target="_top" class="admin-tab-btn" id="admLinkForm"><i class="bi bi-geo-alt-fill text-info"></i> หน้าลงเวลา</a>
+        <a href="<?= webAppUrl ?>?page=dashboard" target="_top" class="admin-tab-btn" id="admLinkDash"><i class="bi bi-speedometer2 text-primary"></i> Dashboard ผู้บริหาร</a>
+        <a href="<?= webAppUrl ?>?page=report" target="_top" class="admin-tab-btn" id="admLinkReport"><i class="bi bi-printer-fill text-warning"></i> รายงานราชการ A4</a>
+      </div>
+
+      <div class="sb-footer">
+        <div class="sb-profile">
+          <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white" style="width:36px;height:36px;background:#0ea5e9;">ผด</span>
+          <div><div class="fw-semibold text-white small">ผู้ดูแลระบบ EMS</div><div style="font-size:0.7rem;color:#94a3b8;">สิทธิ์เต็มรูปแบบ</div></div>
+        </div>
+        <button type="button" class="sb-logout" onclick="logoutAdminPanel()"><i class="bi bi-box-arrow-right me-1"></i>ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-outline-primary d-lg-none rounded-3" onclick="toggleAdmSidebar(true)"><i class="bi bi-list fs-5"></i></button>
+          <div>
+            <h5 class="fw-bold mb-0" id="admTopTitle">ภาพรวมระบบผู้ดูแล</h5>
+            <div class="text-muted small">หน่วยกู้ชีพ อบต.พลับพลาไชย • เวร 12 ชม. (07:01–19:00 / 19:01–06:59)</div>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="btn-group btn-group-sm" title="ปรับขนาดตัวอักษร">
+            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAdmFontScale(92)">ก-</button>
+            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAdmFontScale(100)">ก</button>
+            <button type="button" class="btn btn-outline-secondary fw-bold" onclick="setAdmFontScale(112)">ก+</button>
+          </span>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="toggleAdmTheme()"><i class="bi bi-palette-fill me-1"></i>ธีม</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="toggleAdminDark()"><i class="bi bi-moon-stars-fill" id="adminDarkIcon"></i></button>
+        </div>
+      </div>
+      <div class="rainbow-accent-bar"></div>
+
+      <main class="admin-content">
+
+        <!-- TAB 1: Overview -->
+        <section id="adminPane-overview">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3"><div class="admin-kpi grad-blue"><div class="small opacity-90">เจ้าหน้าที่ใช้งาน / ทั้งหมด</div><div class="fs-2 fw-bold" id="ovStaff">-</div><i class="bi bi-people-fill bg-ico"></i></div></div>
+            <div class="col-6 col-lg-3"><div class="admin-kpi grad-green"><div class="small opacity-90">มาปฏิบัติงานวันนี้</div><div class="fs-2 fw-bold" id="ovTodayIn">-</div><i class="bi bi-person-check-fill bg-ico"></i></div></div>
+            <div class="col-6 col-lg-3"><div class="admin-kpi grad-amber"><div class="small opacity-90">เวรยังไม่ลงเวลาออก</div><div class="fs-2 fw-bold" id="ovNotOut">-</div><i class="bi bi-hourglass-split bg-ico"></i></div></div>
+            <div class="col-6 col-lg-3"><div class="admin-kpi grad-rose"><div class="small opacity-90">เวรวันนี้ (กลางวัน / คืน)</div><div class="fs-2 fw-bold" id="ovShiftSplit">-</div><i class="bi bi-clock-history bg-ico"></i></div></div>
+          </div>
+          <!-- Readiness Snapshot Card -->
+          <div class="admin-panel border-start border-4 border-success mb-4">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-5"><div class="small text-muted"><i class="bi bi-truck-front-fill text-success me-1"></i>สถานะความพร้อมรถ / อุปกรณ์กู้ชีพจากเวรล่าสุด</div><div class="fw-bold" id="admReadinessHead">ยังไม่มีข้อมูลเช็กลิสต์วันนี้</div></div>
+              <div class="col-md-4"><div class="d-flex justify-content-between small mb-1"><span class="text-muted">ตรวจผ่าน</span><strong id="admReadinessRatio">0/5</strong></div><div class="civic-prog-track"><div class="civic-prog-fill" id="admReadinessFill" style="width:0%;"></div></div></div>
+              <div class="col-md-3 text-md-end" id="admReadinessBadge"><span class="badge rounded-pill bg-secondary">รอข้อมูล</span></div>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-lg-5"><div class="admin-panel border-top border-4 border-success h-100"><h6 class="fw-bold mb-3"><i class="bi bi-shield-check text-success me-1"></i>สถานะการตั้งค่าหลัก</h6><ul class="list-unstyled small mb-0 d-flex flex-column gap-2" id="ovStatusList"><li class="text-muted">กำลังโหลด...</li></ul></div></div>
+            <div class="col-lg-7">
+              <div class="admin-panel border-top border-4 border-primary h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3"><h6 class="fw-bold mb-0"><i class="bi bi-journal-text text-primary me-1"></i>Audit Log ล่าสุด</h6><button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="loadAdminOverview()"><i class="bi bi-arrow-clockwise"></i></button></div>
+                <div class="rb-wrap"><table class="rb-table"><thead><tr><th class="rh-slate">เวลา</th><th class="rh-purple">หมวด</th><th class="rh-blue">รายการ</th><th class="rh-emerald">รายละเอียด</th></tr></thead><tbody id="ovAuditBody"><tr><td colspan="4" class="text-center text-muted py-3">กำลังโหลด...</td></tr></tbody></table></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Staff CRUD -->
+        <section id="adminPane-staff" class="d-none">
+          <div class="admin-panel border-top border-4 border-primary">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold mb-0"><i class="bi bi-people-fill text-primary me-1"></i>จัดการรายชื่อเจ้าหน้าที่ (ชีต name)</h5>
+              <div class="d-flex gap-2">
+                <input type="text" id="staffSearchInput" class="form-control form-control-sm" style="max-width:220px;" placeholder="ค้นหาชื่อ / ตำแหน่ง..." oninput="renderStaffTable()">
+                <button type="button" class="btn btn-sm btn-success rounded-pill px-3" onclick="openStaffModal(null)"><i class="bi bi-person-plus-fill me-1"></i>เพิ่มเจ้าหน้าที่</button>
+              </div>
+            </div>
+            <div class="rb-wrap">
+              <table class="rb-table">
+                <thead><tr><th class="rh-slate text-center">#</th><th class="rh-blue">ชื่อ-นามสกุล</th><th class="rh-purple">ตำแหน่ง / ชุดปฏิบัติการ</th><th class="rh-orange">หน้าที่หลัก</th><th class="rh-emerald text-center">สถานะ</th><th class="rh-pink text-center">จัดการ</th></tr></thead>
+                <tbody id="staffTableBody"><tr><td colspan="6" class="text-center text-muted py-4">กำลังโหลด...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2B: Position Checklists CRUD -->
+        <section id="adminPane-checklists" class="d-none">
+          <div class="admin-panel border-top border-4 border-success">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="bi bi-clipboard2-check-fill text-success me-1"></i>จัดการเช็กลิสต์ความพร้อมรถ / อุปกรณ์ แยกตามตำแหน่ง (ชีต position_checklists)</h5>
+                <div class="small text-muted">หน้าลงเวลาจะแสดงรายการเหล่านี้เป็น Drop-down List อัตโนมัติตามตำแหน่งของเจ้าหน้าที่ที่เลือก</div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <select id="chkPosFilter" class="form-select form-select-sm" style="width:210px;" onchange="renderChecklistsTable()">
+                  <option value="ALL">ทุกตำแหน่ง</option>
+                </select>
+                <input type="text" id="chkSearchInput" class="form-control form-control-sm" style="max-width:200px;" placeholder="ค้นหารายการเช็กลิสต์..." oninput="renderChecklistsTable()">
+                <button type="button" class="btn btn-sm btn-success rounded-pill px-3" onclick="openChecklistModal(null)"><i class="bi bi-plus-circle-fill me-1"></i>เพิ่มรายการเช็กลิสต์</button>
+              </div>
+            </div>
+            <div class="rb-wrap">
+              <table class="rb-table">
+                <thead><tr><th class="rh-slate text-center">#</th><th class="rh-purple">ตำแหน่ง</th><th class="rh-blue">รายการเช็กลิสต์ความพร้อมรถ / อุปกรณ์</th><th class="rh-emerald text-center">สถานะ</th><th class="rh-pink text-center">จัดการ</th></tr></thead>
+                <tbody id="checklistTableBody"><tr><td colspan="5" class="text-center text-muted py-4">กำลังโหลด...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Settings -->
+        <section id="adminPane-settings" class="d-none">
+          <form id="settingsForm" class="admin-panel border-top border-4 border-info mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold mb-0"><i class="bi bi-sliders text-info me-1"></i>ตั้งค่าระบบปฏิบัติงาน</h5>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="fillCurrentGpsForAdmin()"><i class="bi bi-crosshair me-1"></i>ใช้พิกัดปัจจุบัน</button>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4"><label class="form-label small fw-semibold">ละติจูดศูนย์กลาง</label><input type="number" step="any" id="setLat" class="form-control form-control-sm" required></div>
+              <div class="col-md-4"><label class="form-label small fw-semibold">ลองจิจูดศูนย์กลาง</label><input type="number" step="any" id="setLng" class="form-control form-control-sm" required></div>
+              <div class="col-md-4"><label class="form-label small fw-semibold">รัศมีที่อนุญาต (เมตร)</label><input type="number" min="1" id="setMaxDist" class="form-control form-control-sm" required></div>
+              <div class="col-6 col-md-3"><label class="form-label small fw-semibold">เริ่มเวรกลางวัน</label><input type="text" id="setDayStart" class="form-control form-control-sm"></div>
+              <div class="col-6 col-md-3"><label class="form-label small fw-semibold">สิ้นสุดเวรกลางวัน</label><input type="text" id="setDayEnd" class="form-control form-control-sm"></div>
+              <div class="col-6 col-md-3"><label class="form-label small fw-semibold">เริ่มเวรกลางคืน</label><input type="text" id="setNightStart" class="form-control form-control-sm"></div>
+              <div class="col-6 col-md-3"><label class="form-label small fw-semibold">สิ้นสุดเวรกลางคืน</label><input type="text" id="setNightEnd" class="form-control form-control-sm"></div>
+              <div class="col-md-4"><div class="form-check form-switch mt-4"><input class="form-check-input" type="checkbox" id="setLateEnabled"><label class="form-check-label small fw-semibold" for="setLateEnabled">เปิดคำนวณมาสายในรายงาน A4</label></div></div>
+              <div class="col-md-4"><label class="form-label small fw-semibold">ผ่อนผันมาสาย (นาที)</label><input type="number" min="0" max="180" id="setGraceMins" class="form-control form-control-sm"></div>
+              <div class="col-md-4"><label class="form-label small fw-semibold">ชั่วโมงส่งสรุป Telegram (0-23)</label><input type="number" min="0" max="23" id="setReportHour" class="form-control form-control-sm"></div>
+              <div class="col-12"><label class="form-label small fw-semibold">รายชื่อตำแหน่งทั้งหมดในระบบ (คั่นด้วย ,)</label><textarea id="setRolesText" class="form-control form-control-sm" rows="2"></textarea></div>
+              <div class="col-12"><label class="form-label small fw-semibold">รายการเช็กลิสต์สำรองทั่วไป (คั่นด้วย , — ใช้เมื่อตำแหน่งไม่มีรายการเฉพาะในแท็บ เช็กลิสต์ตามตำแหน่ง)</label><textarea id="setChecklistText" class="form-control form-control-sm" rows="2"></textarea></div>
+              <div class="col-12"><hr class="my-1"><h6 class="fw-bold mb-1"><i class="bi bi-telegram text-info me-1"></i>การเชื่อมต่อ Telegram (เก็บใน ScriptProperties เท่านั้น)</h6></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Bot Token ใหม่ (เว้นว่างถ้าไม่เปลี่ยน)</label><input type="password" id="setTgToken" class="form-control form-control-sm" autocomplete="off"><div class="form-text small" id="tgTokenHint"></div></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Chat ID กลุ่มหรือส่วนตัว</label><input type="text" id="setTgChatId" class="form-control form-control-sm"></div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold"><i class="bi bi-save-fill me-1"></i>บันทึกการตั้งค่า</button>
+              <button type="button" class="btn btn-outline-success rounded-pill px-3" onclick="testTelegramNow()"><i class="bi bi-send-fill me-1"></i>ทดสอบส่ง Telegram</button>
+            </div>
+          </form>
+
+          <div class="admin-panel border-start border-4 border-warning">
+            <h6 class="fw-bold mb-3"><i class="bi bi-key-fill text-warning me-1"></i>เปลี่ยนรหัส PIN ผู้บริหาร (SHA-256 + Salt)</h6>
+            <form id="changePinForm" class="row g-2 align-items-end">
+              <div class="col-md-4"><label class="form-label small">รหัส PIN ใหม่</label><input type="password" id="newPinInput" class="form-control form-control-sm" minlength="4" maxlength="20" required></div>
+              <div class="col-md-4"><label class="form-label small">ยืนยันรหัส PIN ใหม่</label><input type="password" id="confirmPinInput" class="form-control form-control-sm" minlength="4" maxlength="20" required></div>
+              <div class="col-md-4"><button type="submit" class="btn btn-warning text-dark fw-semibold btn-sm w-100 py-2 rounded-pill">อัปเดตรหัส PIN</button></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 4: Attendance -->
+        <section id="adminPane-attendance" class="d-none">
+          <div class="admin-panel mb-4 border-start border-4 border-warning">
+            <div class="d-flex justify-content-between align-items-center mb-2"><h6 class="fw-bold mb-0"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>เข้างานค้างลงเวลาออก (ปิดเวรย้อนหลัง)</h6><span class="badge rounded-pill bg-warning text-dark" id="unclosedCountBadge">0</span></div>
+            <div class="rb-wrap"><table class="rb-table"><thead><tr><th class="rh-blue">ชื่อ-นามสกุล</th><th class="rh-purple">หน้าที่</th><th class="rh-indigo">กะ/เวร</th><th class="rh-emerald">เวลาเข้า</th><th class="rh-orange text-center">ดำเนินการ</th></tr></thead><tbody id="unclosedTableBody"><tr><td colspan="5" class="text-center text-muted py-3">ไม่มีรายการค้าง</td></tr></tbody></table></div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="row g-2 align-items-end mb-3">
+              <div class="col-md-4"><h6 class="fw-bold mb-0"><i class="bi bi-table text-primary me-1"></i>ประวัติการลงเวลา (แก้ไข / ลบ)</h6></div>
+              <div class="col-6 col-md-3"><input type="date" id="attDateFilter" class="form-control form-control-sm" onchange="loadAttendanceAdmin()"></div>
+              <div class="col-6 col-md-3"><input type="text" id="attKeyword" class="form-control form-control-sm" placeholder="ค้นหาชื่อ / หมายเหตุ..."></div>
+              <div class="col-md-2 d-flex gap-1"><button type="button" class="btn btn-sm btn-primary flex-fill rounded-pill" onclick="loadAttendanceAdmin()">ค้นหา</button><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="document.getElementById('attDateFilter').value='';loadAttendanceAdmin();">ทั้งหมด</button></div>
+            </div>
+            <div class="rb-wrap"><table class="rb-table"><thead><tr><th class="rh-slate">วันที่ / เวลา</th><th class="rh-blue">ชื่อ-นามสกุล</th><th class="rh-purple">ประเภท / กะ</th><th class="rh-emerald">หน้าที่</th><th class="rh-orange">เช็กลิสต์ / หมายเหตุ</th><th class="rh-indigo">ระยะเวลา</th><th class="rh-pink text-center">จัดการ</th></tr></thead><tbody id="attTableBody"><tr><td colspan="7" class="text-center text-muted py-4">กำลังโหลด...</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: Maintenance -->
+        <section id="adminPane-maintenance" class="d-none">
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <div class="admin-panel border-top border-4 border-danger h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3"><h6 class="fw-bold mb-0"><i class="bi bi-heart-pulse-fill text-danger me-1"></i>ตรวจสอบสุขภาพระบบ (Health Check)</h6><button type="button" class="btn btn-sm btn-primary rounded-pill px-3" onclick="runHealthCheck()">ตรวจสอบทันที</button></div>
+                <div id="healthCheckContainer" class="small text-muted">กดปุ่ม "ตรวจสอบทันที" เพื่อตรวจสอบชีตข้อมูลหลัก, Google Drive, GPS, ScriptProperties และ Trigger</div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="admin-panel border-top border-4 border-primary h-100">
+                <h6 class="fw-bold mb-3"><i class="bi bi-alarm-fill text-primary me-1"></i>จัดการ Trigger ส่งสรุป Telegram รายวัน</h6>
+                <div id="triggerStatusBox" class="small text-muted mb-3">กำลังโหลด...</div>
+                <div class="row g-2 align-items-end mb-3">
+                  <div class="col-4"><label class="form-label small mb-1">ชั่วโมง (0-23)</label><input type="number" min="0" max="23" id="trigHourInput" class="form-control form-control-sm" value="7"></div>
+                  <div class="col-8 d-flex flex-wrap gap-1">
+                    <button type="button" class="btn btn-sm btn-success rounded-pill" onclick="triggerAction('install')">ติดตั้ง/อัปเดต</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" onclick="triggerAction('delete')">ลบ</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="triggerAction('run_now')">ส่งเมื่อวานทันที</button>
+                  </div>
+                </div>
+                <hr><h6 class="fw-bold mb-2"><i class="bi bi-archive-fill text-warning me-1"></i>Archive ข้อมูลรายปี</h6>
+                <div class="d-flex gap-2"><input type="number" id="archiveYearInput" class="form-control form-control-sm" style="max-width:130px;"><button type="button" class="btn btn-sm btn-warning text-dark fw-semibold rounded-pill px-3" onclick="confirmArchiveYear()">ย้ายเข้า archive_YYYY</button></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="admin-panel border-top border-4 border-info">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div><h6 class="fw-bold mb-0"><i class="bi bi-folder-symlink-fill text-info me-1"></i>สแกนไฟล์ภาพกำพร้าใน Google Drive (อ่านอย่างเดียว)</h6></div>
+                  <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="runDriveScan()">เริ่มสแกน Drive</button>
+                </div>
+                <div id="driveScanResult" class="small text-muted">ยังไม่ได้สแกน</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Position Datalist -->
+  <datalist id="positionDatalist"></datalist>
+
+  <!-- Modals -->
+  <div class="modal fade" id="staffModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content rounded-4" id="staffModalForm"><div class="modal-header"><h6 class="modal-title fw-bold" id="staffModalTitle">เพิ่มเจ้าหน้าที่</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="smRowIndex"><input type="hidden" id="smExpectedName"><div class="mb-3"><label class="form-label small fw-semibold">ชื่อ-นามสกุล *</label><input type="text" id="smName" class="form-control" required></div><div class="mb-3"><label class="form-label small fw-semibold">ตำแหน่ง (ใช้แสดงอัตโนมัติและเชื่อมเช็กลิสต์)</label><input type="text" id="smPosition" class="form-control" list="positionDatalist" placeholder="เช่น พขร.รถกู้ชีพ, พนักงานฉุกเฉินการแพทย์ (EMT)"></div><div class="mb-3"><label class="form-label small fw-semibold">หน้าที่หลัก / ชุดปฏิบัติการ</label><input type="text" id="smRole" class="form-control" list="positionDatalist"></div><div class="mb-2"><label class="form-label small fw-semibold">สถานะ</label><select id="smStatus" class="form-select"><option value="ใช้งาน">ใช้งาน</option><option value="พักงาน">พักงาน</option></select></div></div><div class="modal-footer"><button type="button" class="btn btn-sm btn-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary rounded-3 px-4">บันทึก</button></div></form></div></div>
+
+  <div class="modal fade" id="checklistModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content rounded-4" id="checklistModalForm"><div class="modal-header"><h6 class="modal-title fw-bold" id="checklistModalTitle">เพิ่มรายการเช็กลิสต์ตามตำแหน่ง</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="cmRowIndex"><input type="hidden" id="cmExpectedItem"><div class="mb-3"><label class="form-label small fw-semibold">ตำแหน่ง *</label><input type="text" id="cmPosition" class="form-control" list="positionDatalist" placeholder="เลือกหรือพิมพ์ชื่อตำแหน่ง (หรือพิมพ์ ทั่วไป)" required></div><div class="mb-3"><label class="form-label small fw-semibold">รายการเช็กลิสต์ความพร้อมรถ / อุปกรณ์ *</label><textarea id="cmItem" class="form-control" rows="2" placeholder="เช่น ตรวจสภาพรถกู้ชีพ / ระบบเบรก / ลมยางพร้อม" required></textarea></div><div class="mb-2"><label class="form-label small fw-semibold">สถานะ</label><select id="cmStatus" class="form-select"><option value="ใช้งาน">ใช้งาน</option><option value="พักงาน">พักงาน</option></select></div></div><div class="modal-footer"><button type="button" class="btn btn-sm btn-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-success rounded-3 px-4">บันทึก</button></div></form></div></div>
+
+  <div class="modal fade" id="attEditModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content rounded-4" id="attEditForm"><div class="modal-header"><h6 class="modal-title fw-bold">แก้ไขรายการลงเวลา</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="aeRowIndex"><input type="hidden" id="aeExpectedName"><div class="mb-2 small text-muted" id="aeHeaderInfo"></div><div class="mb-3"><label class="form-label small fw-semibold">หน้าที่ปฏิบัติงาน</label><input type="text" id="aeRole" class="form-control form-control-sm"></div><div class="mb-3"><label class="form-label small fw-semibold">กะ/เวร</label><input type="text" id="aeShift" class="form-control form-control-sm"></div><div class="mb-3"><label class="form-label small fw-semibold">เช็กลิสต์รถ/อุปกรณ์</label><textarea id="aeChecklist" class="form-control form-control-sm" rows="2"></textarea></div><div class="mb-2"><label class="form-label small fw-semibold">หมายเหตุ</label><textarea id="aeNote" class="form-control form-control-sm" rows="2"></textarea></div></div><div class="modal-footer"><button type="button" class="btn btn-sm btn-secondary rounded-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary rounded-3 px-4">บันทึก</button></div></form></div></div>
+
+  <div class="modal fade" id="lightboxModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content rounded-4"><div class="modal-header"><h6 class="modal-title fw-bold" id="lbTitle">ดูรูปภาพ</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="d-flex justify-content-center gap-2 mb-2"><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="setLbZoom(1)">100%</button><button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="setLbZoom(1.5)">150%</button><button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="setLbZoom(2)">200%</button><a href="#" target="_blank" rel="noopener noreferrer" id="lbDriveLink" class="btn btn-sm btn-outline-success rounded-pill"><i class="bi bi-box-arrow-up-right me-1"></i>เปิดต้นฉบับ</a></div><div class="lb-img-wrap"><img id="lbImage" src="" alt="ภาพขยาย"></div></div></div></div></div>
+
+  <script>
+    const IS_GAS_ENV = typeof google !== 'undefined' && google.script && google.script.run;
+    const PIN_STORAGE_KEY = 'ems_plabplachai_admin_pin';
+    const THEME_MODE_KEY = 'ems_plabplachai_theme';
+    const DARK_MODE_KEY = 'ems_plabplachai_dark';
+    let adminPin = '', staffCache = [], attCache = [], checklistCache = [], positionListCache = [], staffModal = null, checklistModal = null, attEditModal = null, lightboxModal = null;
+
+    const MOCK_ADM = {
+      staff: [
+        { rowIndex: 2, name: 'นายสมชาย ใจดี', position: 'หัวหน้าชุดปฏิบัติการ', defaultRole: 'หัวหน้าชุดปฏิบัติการ', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 3, name: 'นางสาวสมหญิง รักงาน', position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', defaultRole: 'พนักงานฉุกเฉินการแพทย์ (EMT)', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 4, name: 'นายวิชัย กล้าหาญ', position: 'พขร.รถกู้ชีพ', defaultRole: 'พขร.รถกู้ชีพ', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 5, name: 'นายธนพล มั่นคง', position: 'อาสาสมัครกู้ชีพ (EMR)', defaultRole: 'อาสาสมัครกู้ชีพ (EMR)', status: 'ใช้งาน', isActive: true }
+      ],
+      checklists: [
+        { rowIndex: 2, position: 'พขร.รถกู้ชีพ', item: 'ตรวจสภาพรถกู้ชีพ / ระบบเบรก / ลมยางพร้อมใช้งาน', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 3, position: 'พขร.รถกู้ชีพ', item: 'ระดับน้ำมันเชื้อเพลิงพร้อมออกเหตุ (>75%)', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 4, position: 'พขร.รถกู้ชีพ', item: 'ไฟไซเรน / เสียงสัญญาณฉุกเฉิน / ไฟส่องสว่างพร้อม', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 5, position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', item: 'เครื่อง AED แบตเตอรี่และแผ่นแปะไฟฟ้าพร้อมใช้งาน', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 6, position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', item: 'ถังออกซิเจนหลัก-สำรองและอุปกรณ์ทางเดินหายใจพร้อม', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 7, position: 'พนักงานฉุกเฉินการแพทย์ (EMT)', item: 'กระเป๋ายา เวชภัณฑ์ และอุปกรณ์ทำแผลครบถ้วน', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 8, position: 'อาสาสมัครกู้ชีพ (EMR)', item: 'เปลตัก / บอร์ดดามหลัง (KED/LSB) / เฝือกดามพร้อม', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 9, position: 'อาสาสมัครกู้ชีพ (EMR)', item: 'อุปกรณ์ป้องกันตัว (PPE) ถุงมือ หน้ากาก ครบ', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 10, position: 'หัวหน้าชุดปฏิบัติการ', item: 'ตรวจความพร้อมกำลังพลและแผนรับเหตุประจำเวร', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 11, position: 'หัวหน้าชุดปฏิบัติการ', item: 'ตรวจความพร้อมรถกู้ชีพและอุปกรณ์สำคัญภาพรวม', status: 'ใช้งาน', isActive: true },
+        { rowIndex: 12, position: 'ทั่วไป', item: 'อุปกรณ์ป้องกันตัว (PPE) และวิทยุสื่อสารพร้อม', status: 'ใช้งาน', isActive: true }
+      ],
+      att: [
+        { rowIndex: 2, dateStr: '2026-12-30', displayDate: '30 ธันวาคม 2569', timeStr: '07:05:12', name: 'นายสมชาย ใจดี', type: 'เข้างาน', role: 'หัวหน้าชุดปฏิบัติการ', shift: 'เวรกลางวัน (07:01–19:00)', workTime: '', checklist: 'รถพร้อมใช้, AED พร้อม', note: 'รถ 01 ปกติ', editedBy: '' },
+        { rowIndex: 3, dateStr: '2026-12-29', displayDate: '29 ธันวาคม 2569', timeStr: '19:02:11', name: 'นายวิชัย กล้าหาญ', type: 'เข้างาน', role: 'พขร.รถกู้ชีพ', shift: 'เวรกลางคืน (19:01–06:59)', workTime: '', checklist: 'น้ำมัน 80%', note: '', editedBy: '' }
+      ],
+      unclosed: [
+        { inRowIndex: 3, name: 'นายวิชัย กล้าหาญ', role: 'พขร.รถกู้ชีพ', shift: 'เวรกลางคืน (19:01–06:59)', checkInDateStr: '2026-12-29', checkInDisplay: '29 ธ.ค. 69 19:02 น.' }
+      ],
+      settings: { isConfigured: true, targetLatitude: 14.510033, targetLongitude: 99.915932, maxDistance: 100, dayShiftStart: '07:01', dayShiftEnd: '19:00', nightShiftStart: '19:01', nightShiftEnd: '06:59', lateTrackingEnabled: false, lateGraceMinutes: 15, reportHour: 7, rolesText: 'พขร.รถกู้ชีพ, หัวหน้าชุดปฏิบัติการ, EMT, EMR', checklistText: 'รถกู้ชีพพร้อมใช้, ออกซิเจนพร้อม, AED พร้อม, PPE ครบ', hasTelegramToken: true, telegramTokenMasked: 'DEMO•••OK', telegramChatId: '-100000000' }
+    };
+
+    function runAdmGas(fnName, ...args) {
+      if (IS_GAS_ENV) return new Promise((resolve, reject) => { google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName](...args); });
+      return new Promise(resolve => setTimeout(() => {
+        if (fnName === 'verifyAdminPin') return resolve(String(args[0] || '').trim().length >= 4 ? { valid: true } : { valid: false, message: 'กรอกอย่างน้อย 4 หลัก' });
+        if (fnName === 'getAdminOverview') {
+          const chkMap = {};
+          MOCK_ADM.checklists.filter(c => c.isActive).forEach(c => { if (!chkMap[c.position]) chkMap[c.position] = []; chkMap[c.position].push(c.item); });
+          return resolve({ staffActive: MOCK_ADM.staff.filter(s => s.isActive).length, staffTotal: MOCK_ADM.staff.length, unclosedTotalCount: MOCK_ADM.unclosed.length, checklistItemCount: (chkMap['ทั่วไป'] || []).length || 2, checklistsByPosition: chkMap, pinConfigured: true, hasTelegramConfigured: true, trigger: { installed: true, count: 1, configuredHour: MOCK_ADM.settings.reportHour }, today: { checkInCount: 3, notCheckoutCount: MOCK_ADM.unclosed.length, shiftSummary: { day: 2, night: 1 }, records: [{ name: 'นายสมชาย ใจดี', role: 'หัวหน้าชุดปฏิบัติการ', checkInTime: '07:05:12', checklist: 'ตรวจความพร้อมกำลังพลและแผนรับเหตุประจำเวร, ตรวจความพร้อมรถกู้ชีพและอุปกรณ์สำคัญภาพรวม', note: 'รถ 01 พร้อมออกเหตุ' }] }, recentAudit: [{ time: '2026-12-30 07:05', category: 'SYSTEM', action: 'PREVIEW', target: 'MOCK_MODE', detail: 'เปิดโหมดตัวอย่าง' }] });
+        }
+        if (fnName === 'getPositionChecklists') {
+          const positions = [...new Set(MOCK_ADM.checklists.map(c => c.position).filter(p => p && p !== 'ทั่วไป'))];
+          return resolve({ rows: MOCK_ADM.checklists.slice(), positions: positions });
+        }
+        if (fnName === 'savePositionChecklistItem') {
+          const p = args[1] || {};
+          const idx = MOCK_ADM.checklists.findIndex(c => c.rowIndex === Number(p.rowIndex));
+          const rec = { rowIndex: idx >= 0 ? MOCK_ADM.checklists[idx].rowIndex : (Math.max(1, ...MOCK_ADM.checklists.map(c => c.rowIndex)) + 1), position: p.position, item: p.item, status: p.status || 'ใช้งาน', isActive: p.status !== 'พักงาน' };
+          if (idx >= 0) MOCK_ADM.checklists[idx] = rec; else MOCK_ADM.checklists.push(rec);
+          return resolve({ ok: true });
+        }
+        if (fnName === 'deletePositionChecklistItem') {
+          MOCK_ADM.checklists = MOCK_ADM.checklists.filter(c => c.rowIndex !== Number(args[1]));
+          return resolve({ ok: true });
+        }
+        if (fnName === 'getStaffList') return resolve(MOCK_ADM.staff.slice());
+        if (fnName === 'saveStaffMember') {
+          const p = args[1] || {};
+          const idx = MOCK_ADM.staff.findIndex(s => s.rowIndex === Number(p.rowIndex));
+          const rec = { rowIndex: idx >= 0 ? MOCK_ADM.staff[idx].rowIndex : (Math.max(1, ...MOCK_ADM.staff.map(s => s.rowIndex)) + 1), name: p.name, position: p.position || '', defaultRole: p.defaultRole || '', status: p.status || 'ใช้งาน', isActive: p.status !== 'พักงาน' };
+          if (idx >= 0) MOCK_ADM.staff[idx] = rec; else MOCK_ADM.staff.push(rec);
+          return resolve({ ok: true });
+        }
+        if (fnName === 'deleteStaffMember') {
+          MOCK_ADM.staff = MOCK_ADM.staff.filter(s => s.rowIndex !== Number(args[1]));
+          return resolve({ ok: true });
+        }
+        if (fnName === 'getSystemSettings') return resolve(Object.assign({}, MOCK_ADM.settings));
+        if (fnName === 'saveSystemSettings') {
+          const p = args[1] || {};
+          const hr = parseInt(p.reportHour, 10);
+          Object.assign(MOCK_ADM.settings, { targetLatitude: Number(p.targetLatitude), targetLongitude: Number(p.targetLongitude), maxDistance: Number(p.maxDistance), dayShiftStart: p.dayShiftStart, dayShiftEnd: p.dayShiftEnd, nightShiftStart: p.nightShiftStart, nightShiftEnd: p.nightShiftEnd, lateTrackingEnabled: Boolean(p.lateTrackingEnabled), lateGraceMinutes: Number(p.lateGraceMinutes) || 0, reportHour: isNaN(hr) ? 7 : Math.max(0, Math.min(23, hr)), rolesText: p.rolesText, checklistText: p.checklistText, telegramChatId: p.telegramChatId || '' });
+          return resolve({ ok: true });
+        }
+        if (fnName === 'getAttendanceForAdmin') return resolve({ rows: MOCK_ADM.att.slice(), unclosedShifts: MOCK_ADM.unclosed.slice() });
+        if (fnName === 'updateAttendanceRecord') {
+          const p = args[1] || {};
+          const item = MOCK_ADM.att.find(a => a.rowIndex === Number(p.rowIndex));
+          if (item) Object.assign(item, { role: p.role, shift: p.shift, checklist: p.checklist, note: p.note });
+          return resolve({ ok: true });
+        }
+        if (fnName === 'deleteAttendanceRecord') {
+          MOCK_ADM.att = MOCK_ADM.att.filter(a => a.rowIndex !== Number(args[1]));
+          MOCK_ADM.unclosed = MOCK_ADM.unclosed.filter(u => u.inRowIndex !== Number(args[1]));
+          return resolve({ ok: true });
+        }
+        if (fnName === 'closeForgotShift') {
+          const p = args[1] || {};
+          MOCK_ADM.unclosed = MOCK_ADM.unclosed.filter(u => u.inRowIndex !== Number(p.inRowIndex));
+          MOCK_ADM.att.unshift({ rowIndex: Date.now(), dateStr: p.outDateStr, displayDate: p.outDateStr, timeStr: (p.outTimeStr || '07:00') + ':00', name: p.name, type: 'ออกงาน', role: '-', shift: '-', workTime: '11 ชั่วโมง 58 นาที 0 วินาที', checklist: '', note: p.note || 'ปิดเวรย้อนหลัง', editedBy: 'Admin' });
+          return resolve({ ok: true, workTime: '11 ชั่วโมง 58 นาที 0 วินาที' });
+        }
+        if (fnName === 'runSystemHealthCheck') return resolve({ checkedAt: new Date().toTimeString().split(' ')[0], checks: [{ label: 'ชีต data_check (15 คอลัมน์)', status: 'OK', detail: 'โหมดตัวอย่าง' }, { label: 'Admin PIN (ScriptProperties)', status: 'OK', detail: 'SHA-256 + Salt' }, { label: 'Telegram Bot', status: 'OK', detail: 'จำลองเชื่อมต่อสำเร็จ' }] });
+        if (fnName === 'manageDailyTrigger') return resolve({ ok: true, message: 'ดำเนินการสำเร็จ (โหมดตัวอย่าง)', status: { installed: true, count: 1, configuredHour: MOCK_ADM.settings.reportHour } });
+        if (fnName === 'scanOrphanDriveFiles') return resolve({ totalFiles: 24, totalMB: '6.40', orphanCount: 0, orphans: [] });
+        if (fnName === 'testTelegramConnection') return resolve({ ok: true, botName: '@DemoEMSBot' });
+        if (fnName === 'archiveYearData') return resolve({ ok: true, message: 'จำลอง Archive สำเร็จ (โหมดตัวอย่าง)' });
+        return resolve({ ok: true });
+      }, 220));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!IS_GAS_ENV) {
+        document.getElementById('demoModeBanner').classList.remove('d-none');
+        [['admGateBack','form.html'],['admLinkForm','form.html'],['admLinkDash','form.html'],['admLinkReport','report.html']].forEach(([id, h]) => {
+          const el = document.getElementById(id); if (el) { el.setAttribute('href', h); el.removeAttribute('target'); }
+        });
+      }
+      applySavedAppearance();
+      staffModal = new bootstrap.Modal(document.getElementById('staffModal'));
+      checklistModal = new bootstrap.Modal(document.getElementById('checklistModal'));
+      attEditModal = new bootstrap.Modal(document.getElementById('attEditModal'));
+      lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+      const savedFs = Number(localStorage.getItem('ems_plabplachai_font_scale') || 100);
+      document.documentElement.style.fontSize = (savedFs >= 85 && savedFs <= 120 ? savedFs : 100) + '%';
+      document.getElementById('archiveYearInput').value = new Date().getFullYear() - 1;
+      const saved = sessionStorage.getItem(PIN_STORAGE_KEY);
+      if (saved) verifyAdminAccess(saved, true);
+
+      document.getElementById('adminPinForm').addEventListener('submit', e => { e.preventDefault(); const p = document.getElementById('adminPinInput').value.trim(); if (p) verifyAdminAccess(p, false); });
+      document.getElementById('staffModalForm').addEventListener('submit', saveStaffFromModal);
+      document.getElementById('checklistModalForm').addEventListener('submit', saveChecklistFromModal);
+      document.getElementById('settingsForm').addEventListener('submit', saveSettingsSubmit);
+      document.getElementById('changePinForm').addEventListener('submit', changePinSubmit);
+      document.getElementById('attEditForm').addEventListener('submit', saveAttEditSubmit);
+    });
+
+    function toggleAdmSidebar(open) { document.getElementById('admSidebar').classList.toggle('open', Boolean(open)); document.getElementById('admSbBackdrop').classList.toggle('show', Boolean(open)); }
+    function applySavedAppearance() {
+      document.body.setAttribute('data-theme', localStorage.getItem(THEME_MODE_KEY) || 'ems');
+      const d = localStorage.getItem(DARK_MODE_KEY) === 'true';
+      document.body.setAttribute('data-dark', d ? 'true' : 'false');
+      document.getElementById('adminDarkIcon').className = d ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
+    }
+    function toggleAdmTheme() { localStorage.setItem(THEME_MODE_KEY, (localStorage.getItem(THEME_MODE_KEY) || 'ems') === 'ems' ? 'glass' : 'ems'); applySavedAppearance(); }
+    function toggleAdminDark() { localStorage.setItem(DARK_MODE_KEY, localStorage.getItem(DARK_MODE_KEY) === 'true' ? 'false' : 'true'); applySavedAppearance(); }
+
+    function renderAdmPinDots() {
+      const len = (document.getElementById('adminPinInput')?.value || '').length;
+      const cnt = Math.max(4, Math.min(8, len));
+      const el = document.getElementById('admPinDots');
+      if (el) el.innerHTML = Array.from({ length: cnt }, (_, i) => `<span class="pin-dot${i < len ? ' filled' : ''}"></span>`).join('');
+    }
+    function admKeyTap(d) { const i = document.getElementById('adminPinInput'); if (i.value.length < 20) { i.value += d; renderAdmPinDots(); } }
+    function admKeyBack() { const i = document.getElementById('adminPinInput'); i.value = i.value.slice(0, -1); renderAdmPinDots(); }
+    function admKeyClear() { const i = document.getElementById('adminPinInput'); i.value = ''; renderAdmPinDots(); }
+    function setAdmFontScale(pct) { const s = [92, 100, 112].includes(Number(pct)) ? Number(pct) : 100; document.documentElement.style.fontSize = s + '%'; localStorage.setItem('ems_plabplachai_font_scale', String(s)); }
+    function updateSidebarBadges(unclosedCnt) {
+      if (typeof unclosedCnt === 'number') {
+        const b = document.getElementById('sbBadgeUnclosed');
+        b.textContent = unclosedCnt; b.classList.toggle('d-none', unclosedCnt <= 0);
+      }
+    }
+    function normalizeDriveImageUrl(url) {
+      const raw = safeUrl(url);
+      if (!raw) return { thumbUrl: '', viewUrl: '' };
+      const m = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/) || raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m && raw.includes('drive.google.com')) {
+        return { thumbUrl: `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`, viewUrl: `https://drive.google.com/file/d/${m[1]}/view` };
+      }
+      return { thumbUrl: raw, viewUrl: raw };
+    }
+    function openLightbox(url, title) {
+      const { thumbUrl, viewUrl } = normalizeDriveImageUrl(url);
+      if (!thumbUrl) return;
+      document.getElementById('lbTitle').textContent = title || 'ดูรูปภาพ';
+      document.getElementById('lbImage').src = thumbUrl;
+      document.getElementById('lbDriveLink').href = viewUrl;
+      setLbZoom(1);
+      lightboxModal.show();
+    }
+    function setLbZoom(scale) { const img = document.getElementById('lbImage'); img.style.transform = `scale(${scale})`; img.style.width = scale > 1 ? '100%' : 'auto'; }
+
+    async function verifyAdminAccess(pin, isSilent) {
+      const btn = document.getElementById('adminPinBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> ตรวจสอบ...';
+      try {
+        const res = await runAdmGas('verifyAdminPin', pin);
+        if (res && res.valid) {
+          adminPin = pin; sessionStorage.setItem(PIN_STORAGE_KEY, pin);
+          document.getElementById('adminPinGate').classList.add('d-none');
+          document.getElementById('adminApp').classList.remove('d-none');
+          loadAdminOverview();
+        } else {
+          sessionStorage.removeItem(PIN_STORAGE_KEY);
+          if (!isSilent) {
+            const c = document.querySelector('#adminPinGate .pin-card');
+            if (c) { c.classList.remove('pin-shake'); void c.offsetWidth; c.classList.add('pin-shake'); }
+            Swal.fire('รหัส PIN ไม่ถูกต้อง', (res && res.message) || '', 'error');
+            document.getElementById('adminPinInput').value = '';
+            renderAdmPinDots();
+          }
+        }
+      } catch (err) { Swal.fire('เกิดข้อผิดพลาด', err.message, 'error'); }
+      finally { btn.disabled = false; btn.innerHTML = '<i class="bi bi-unlock-fill me-1"></i>เข้าสู่หน้าผู้ดูแลระบบ'; }
+    }
+    function logoutAdminPanel() { sessionStorage.removeItem(PIN_STORAGE_KEY); adminPin = ''; document.getElementById('adminPinInput').value = ''; renderAdmPinDots(); document.getElementById('adminApp').classList.add('d-none'); document.getElementById('adminPinGate').classList.remove('d-none'); toggleAdmSidebar(false); }
+    function handleAuthError(err) { const m = (err && err.message) || 'เกิดข้อผิดพลาด'; if (m.includes('PIN')) logoutAdminPanel(); Swal.fire('ดำเนินการไม่สำเร็จ', m, 'error'); }
+
+    function switchAdminTab(tab) {
+      toggleAdmSidebar(false);
+      const titles = { overview: 'ภาพรวมระบบผู้ดูแล', staff: 'จัดการรายชื่อบุคลากร', checklists: 'เช็กลิสต์ความพร้อมรถ/อุปกรณ์ แยกตามตำแหน่ง', settings: 'ตั้งค่าระบบ / Telegram / PIN', attendance: 'จัดการเวร & ปิดเวรค้างย้อนหลัง', maintenance: 'บำรุงรักษาระบบ (เฟส 5)' };
+      document.getElementById('admTopTitle').textContent = titles[tab] || 'Admin';
+      ['overview','staff','checklists','settings','attendance','maintenance'].forEach(t => {
+        document.getElementById('adminPane-' + t).classList.toggle('d-none', t !== tab);
+        document.getElementById('tabBtn-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'overview') loadAdminOverview();
+      else if (tab === 'staff') loadStaffAdmin();
+      else if (tab === 'checklists') loadChecklistsAdmin();
+      else if (tab === 'settings') loadSettingsAdmin();
+      else if (tab === 'attendance') loadAttendanceAdmin();
+      else if (tab === 'maintenance') loadTriggerStatusOnly();
+    }
+
+    async function loadAdminOverview() {
+      try {
+        const d = await runAdmGas('getAdminOverview', adminPin);
+        document.getElementById('ovStaff').textContent = `${d.staffActive} / ${d.staffTotal}`;
+        document.getElementById('ovTodayIn').textContent = d.today.checkInCount;
+        const unclosedTotal = typeof d.unclosedTotalCount === 'number' ? d.unclosedTotalCount : d.today.notCheckoutCount;
+        document.getElementById('ovNotOut').textContent = unclosedTotal;
+        document.getElementById('ovShiftSplit').textContent = `${(d.today.shiftSummary && d.today.shiftSummary.day) || 0} / ${(d.today.shiftSummary && d.today.shiftSummary.night) || 0}`;
+        updateSidebarBadges(unclosedTotal);
+
+        const posMap = d.checklistsByPosition || {};
+        refreshPositionDatalist(Object.keys(posMap).filter(p => p && p !== 'ทั่วไป'));
+        const defaultChk = (typeof d.checklistItemCount === 'number' && d.checklistItemCount > 0) ? d.checklistItemCount : 4;
+        const recsWithChk = (d.today.records || []).filter(r => r.checklist || r.note);
+        if (recsWithChk.length > 0) {
+          const lt = recsWithChk[recsWithChk.length - 1];
+          const totalChk = (lt.role && Array.isArray(posMap[lt.role]) && posMap[lt.role].length) ? posMap[lt.role].length : defaultChk;
+          const cnt = lt.checklist ? lt.checklist.split(',').filter(Boolean).length : 0;
+          const pct = Math.min(100, Math.round((cnt / totalChk) * 100));
+          document.getElementById('admReadinessHead').textContent = `${lt.name}${lt.role && lt.role !== '-' ? ' • ' + lt.role : ''} (${lt.checkInTime || '-'}) ${lt.note ? '• ' + lt.note : ''}`;
+          document.getElementById('admReadinessRatio').textContent = `${cnt}/${totalChk}`;
+          document.getElementById('admReadinessFill').style.width = `${pct}%`;
+          document.getElementById('admReadinessBadge').innerHTML = (lt.note || cnt < totalChk)
+            ? '<span class="badge rounded-pill bg-warning text-dark px-3">⚠️ ตรวจสอบ/มีหมายเหตุ</span>'
+            : '<span class="badge rounded-pill bg-success px-3">✅ พร้อมออกเหตุ</span>';
+        } else {
+          document.getElementById('admReadinessHead').textContent = 'ยังไม่มีข้อมูลเช็กลิสต์วันนี้';
+          document.getElementById('admReadinessRatio').textContent = `0/${defaultChk}`;
+          document.getElementById('admReadinessFill').style.width = '0%';
+          document.getElementById('admReadinessBadge').innerHTML = '<span class="badge rounded-pill bg-secondary">รอข้อมูล</span>';
+        }
+        document.getElementById('ovStatusList').innerHTML = `
+          <li>${d.pinConfigured ? '<i class="bi bi-check-circle-fill text-success me-1"></i>' : '<i class="bi bi-x-circle-fill text-danger me-1"></i>'}Admin PIN: <b>${d.pinConfigured ? 'เข้ารหัสใน ScriptProperties' : 'ยังไม่ตั้งค่า'}</b></li>
+          <li>${d.hasTelegramConfigured ? '<i class="bi bi-check-circle-fill text-success me-1"></i>' : '<i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>'}Telegram Bot: <b>${d.hasTelegramConfigured ? 'พร้อมใช้งาน' : 'ยังไม่ตั้งค่า'}</b></li>
+          <li>${d.trigger && d.trigger.installed ? '<i class="bi bi-check-circle-fill text-success me-1"></i>' : '<i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>'}Trigger รายงานรายวัน: <b>${d.trigger && d.trigger.installed ? `${String(d.trigger.configuredHour).padStart(2,'0')}:00 น.` : 'ยังไม่ติดตั้ง'}</b></li>
+          <li><i class="bi bi-clock-fill text-primary me-1"></i>เวรวันนี้: กลางวัน <b>${d.today.shiftSummary.day}</b> / กลางคืน <b>${d.today.shiftSummary.night}</b></li>`;
+        const tb = document.getElementById('ovAuditBody');
+        tb.innerHTML = (!d.recentAudit || d.recentAudit.length === 0) ? '<tr><td colspan="4" class="text-center text-muted py-3">ไม่มีประวัติ</td></tr>' :
+          d.recentAudit.map(a => `<tr><td class="pt-slate text-nowrap">${escapeHtml(a.time)}</td><td class="pt-purple"><span class="badge rounded-pill bg-white text-dark border">${escapeHtml(a.category)}</span></td><td class="pt-blue">${escapeHtml(a.action)}</td><td class="pt-emerald">${escapeHtml(a.target)}${a.detail ? ` — ${escapeHtml(a.detail)}` : ''}</td></tr>`).join('');
+      } catch (e) { handleAuthError(e); }
+    }
+
+    function refreshPositionDatalist(positions) {
+      const merged = [...new Set([...(positionListCache || []), ...(positions || [])].map(s => String(s || '').trim()).filter(Boolean))];
+      positionListCache = merged;
+      const dl = document.getElementById('positionDatalist');
+      if (dl) dl.innerHTML = merged.map(p => `<option value="${escapeHtml(p)}"></option>`).join('') + '<option value="ทั่วไป"></option>';
+    }
+
+    async function loadChecklistsAdmin() {
+      try {
+        const res = await runAdmGas('getPositionChecklists', adminPin);
+        checklistCache = (res && res.rows) ? res.rows : [];
+        const positions = (res && res.positions) ? res.positions : [];
+        refreshPositionDatalist(positions);
+        const sel = document.getElementById('chkPosFilter');
+        if (sel) {
+          const prev = sel.value || 'ALL';
+          const allPos = [...new Set(checklistCache.map(c => c.position).filter(Boolean))];
+          sel.innerHTML = '<option value="ALL">ทุกตำแหน่ง</option>' + allPos.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+          if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+        }
+        renderChecklistsTable();
+      } catch (e) { handleAuthError(e); }
+    }
+    function renderChecklistsTable() {
+      const posF = document.getElementById('chkPosFilter')?.value || 'ALL';
+      const kw = (document.getElementById('chkSearchInput')?.value || '').trim().toLowerCase();
+      const list = checklistCache.filter(c => (posF === 'ALL' || c.position === posF) && (!kw || [c.position, c.item].some(v => String(v || '').toLowerCase().includes(kw))));
+      const tb = document.getElementById('checklistTableBody');
+      if (!tb) return;
+      if (list.length === 0) { tb.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">ไม่พบรายการเช็กลิสต์</td></tr>'; return; }
+      tb.innerHTML = list.map((c, i) => `<tr><td class="pt-slate text-center">${i + 1}</td><td class="pt-purple fw-semibold text-nowrap"><span class="badge rounded-pill bg-white text-dark border">${escapeHtml(c.position)}</span></td><td class="pt-blue">${escapeHtml(c.item)}</td><td class="pt-emerald text-center">${c.isActive ? '<span class="badge rounded-pill bg-success">ใช้งาน</span>' : '<span class="badge rounded-pill bg-secondary">พักงาน</span>'}</td><td class="pt-pink text-center text-nowrap"><button type="button" class="btn btn-sm btn-outline-primary rounded-pill py-0 px-2 me-1 cm-edit" data-row="${c.rowIndex}"><i class="bi bi-pencil"></i></button><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2 cm-del" data-row="${c.rowIndex}" data-item="${escapeHtml(c.item)}"><i class="bi bi-trash"></i></button></td></tr>`).join('');
+      tb.querySelectorAll('.cm-edit').forEach(b => b.addEventListener('click', () => {
+        const it = checklistCache.find(x => x.rowIndex === Number(b.getAttribute('data-row')));
+        if (it) openChecklistModal(it);
+      }));
+      tb.querySelectorAll('.cm-del').forEach(b => b.addEventListener('click', () => {
+        const rIdx = Number(b.getAttribute('data-row')), itemTxt = b.getAttribute('data-item');
+        Swal.fire({ title: 'ลบรายการเช็กลิสต์?', text: itemTxt, icon: 'warning', showCancelButton: true, confirmButtonText: 'ลบ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#dc3545' }).then(async res => {
+          if (!res.isConfirmed) return;
+          try { await runAdmGas('deletePositionChecklistItem', adminPin, rIdx, itemTxt); loadChecklistsAdmin(); } catch (e) { handleAuthError(e); }
+        });
+      }));
+    }
+    function openChecklistModal(item) {
+      document.getElementById('checklistModalTitle').textContent = item ? 'แก้ไขรายการเช็กลิสต์' : 'เพิ่มรายการเช็กลิสต์ตามตำแหน่ง';
+      document.getElementById('cmRowIndex').value = (item && !item.isDefaultFallback) ? item.rowIndex : '';
+      document.getElementById('cmExpectedItem').value = (item && !item.isDefaultFallback) ? item.item : '';
+      const filterPos = document.getElementById('chkPosFilter')?.value;
+      document.getElementById('cmPosition').value = item ? item.position : (filterPos && filterPos !== 'ALL' ? filterPos : '');
+      document.getElementById('cmItem').value = item ? item.item : '';
+      document.getElementById('cmStatus').value = item ? item.status : 'ใช้งาน';
+      checklistModal.show();
+    }
+    async function saveChecklistFromModal(e) {
+      e.preventDefault();
+      try {
+        await runAdmGas('savePositionChecklistItem', adminPin, {
+          rowIndex: document.getElementById('cmRowIndex').value || 0,
+          expectedItem: document.getElementById('cmExpectedItem').value,
+          position: document.getElementById('cmPosition').value.trim(),
+          item: document.getElementById('cmItem').value.trim(),
+          status: document.getElementById('cmStatus').value,
+          seedIfEmpty: checklistCache.some(c => c.isDefaultFallback)
+        });
+        checklistModal.hide();
+        Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกรายการเช็กลิสต์แล้ว', showConfirmButton: false, timer: 1400 });
+        loadChecklistsAdmin();
+      } catch (err) { handleAuthError(err); }
+    }
+
+    async function loadStaffAdmin() { try { staffCache = await runAdmGas('getStaffList', adminPin) || []; renderStaffTable(); } catch (e) { handleAuthError(e); } }
+    function renderStaffTable() {
+      const kw = (document.getElementById('staffSearchInput').value || '').trim().toLowerCase();
+      const list = staffCache.filter(s => [s.name, s.position, s.defaultRole].some(v => String(v || '').toLowerCase().includes(kw)));
+      const tb = document.getElementById('staffTableBody');
+      if (list.length === 0) { tb.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">ไม่พบรายชื่อ</td></tr>'; return; }
+      tb.innerHTML = list.map((s, i) => `<tr><td class="pt-slate text-center">${i+1}</td><td class="pt-blue fw-semibold">${escapeHtml(s.name)}</td><td class="pt-purple">${escapeHtml(s.position || '-')}</td><td class="pt-orange">${escapeHtml(s.defaultRole || '-')}</td><td class="pt-emerald text-center">${s.isActive ? '<span class="badge rounded-pill bg-success">ใช้งาน</span>' : '<span class="badge rounded-pill bg-secondary">พักงาน</span>'}</td><td class="pt-pink text-center text-nowrap"><button type="button" class="btn btn-sm btn-outline-primary rounded-pill py-0 px-2 me-1 sm-edit" data-row="${s.rowIndex}"><i class="bi bi-pencil"></i></button><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2 sm-del" data-row="${s.rowIndex}" data-name="${escapeHtml(s.name)}"><i class="bi bi-trash"></i></button></td></tr>`).join('');
+      tb.querySelectorAll('.sm-edit').forEach(b => b.addEventListener('click', () => { const it = staffCache.find(x => x.rowIndex === Number(b.getAttribute('data-row'))); if (it) openStaffModal(it); }));
+      tb.querySelectorAll('.sm-del').forEach(b => b.addEventListener('click', () => {
+        const rIdx = Number(b.getAttribute('data-row')), nm = b.getAttribute('data-name');
+        Swal.fire({ title: `ลบ "${nm}"?`, icon: 'warning', showCancelButton: true, confirmButtonText: 'ลบ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#dc3545' }).then(async res => {
+          if (!res.isConfirmed) return;
+          try { await runAdmGas('deleteStaffMember', adminPin, rIdx, nm); loadStaffAdmin(); } catch (e) { handleAuthError(e); }
+        });
+      }));
+    }
+    function openStaffModal(item) {
+      document.getElementById('staffModalTitle').textContent = item ? 'แก้ไขข้อมูลเจ้าหน้าที่' : 'เพิ่มเจ้าหน้าที่ใหม่';
+      document.getElementById('smRowIndex').value = item ? item.rowIndex : '';
+      document.getElementById('smExpectedName').value = item ? item.name : '';
+      document.getElementById('smName').value = item ? item.name : '';
+      document.getElementById('smPosition').value = item ? item.position : '';
+      document.getElementById('smRole').value = item ? item.defaultRole : '';
+      document.getElementById('smStatus').value = item ? item.status : 'ใช้งาน';
+      staffModal.show();
+    }
+    async function saveStaffFromModal(e) {
+      e.preventDefault();
+      try {
+        await runAdmGas('saveStaffMember', adminPin, { rowIndex: document.getElementById('smRowIndex').value || 0, expectedName: document.getElementById('smExpectedName').value, name: document.getElementById('smName').value.trim(), position: document.getElementById('smPosition').value.trim(), defaultRole: document.getElementById('smRole').value.trim(), status: document.getElementById('smStatus').value });
+        staffModal.hide(); Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกรายชื่อแล้ว', showConfirmButton: false, timer: 1400 }); loadStaffAdmin();
+      } catch (err) { handleAuthError(err); }
+    }
+
+    async function loadSettingsAdmin() {
+      try {
+        const s = await runAdmGas('getSystemSettings', adminPin);
+        document.getElementById('setLat').value = s.isConfigured ? s.targetLatitude : '';
+        document.getElementById('setLng').value = s.isConfigured ? s.targetLongitude : '';
+        document.getElementById('setMaxDist').value = s.maxDistance;
+        document.getElementById('setDayStart').value = s.dayShiftStart; document.getElementById('setDayEnd').value = s.dayShiftEnd;
+        document.getElementById('setNightStart').value = s.nightShiftStart; document.getElementById('setNightEnd').value = s.nightShiftEnd;
+        document.getElementById('setLateEnabled').checked = Boolean(s.lateTrackingEnabled);
+        document.getElementById('setGraceMins').value = s.lateGraceMinutes;
+        document.getElementById('setReportHour').value = s.reportHour;
+        document.getElementById('setRolesText').value = s.rolesText;
+        document.getElementById('setChecklistText').value = s.checklistText;
+        document.getElementById('setTgToken').value = '';
+        document.getElementById('tgTokenHint').textContent = s.hasTelegramToken ? `Token ปัจจุบัน: ${s.telegramTokenMasked}` : 'ยังไม่ได้ตั้งค่า Bot Token';
+        document.getElementById('setTgChatId').value = s.telegramChatId || '';
+      } catch (e) { handleAuthError(e); }
+    }
+    function fillCurrentGpsForAdmin() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(p => { document.getElementById('setLat').value = p.coords.latitude.toFixed(6); document.getElementById('setLng').value = p.coords.longitude.toFixed(6); }, () => Swal.fire('ดึงพิกัดไม่สำเร็จ', '', 'error'), { enableHighAccuracy: true });
+    }
+    async function saveSettingsSubmit(e) {
+      e.preventDefault();
+      try {
+        await runAdmGas('saveSystemSettings', adminPin, {
+          targetLatitude: document.getElementById('setLat').value, targetLongitude: document.getElementById('setLng').value, maxDistance: document.getElementById('setMaxDist').value,
+          dayShiftStart: document.getElementById('setDayStart').value.trim(), dayShiftEnd: document.getElementById('setDayEnd').value.trim(),
+          nightShiftStart: document.getElementById('setNightStart').value.trim(), nightShiftEnd: document.getElementById('setNightEnd').value.trim(),
+          lateTrackingEnabled: document.getElementById('setLateEnabled').checked, lateGraceMinutes: document.getElementById('setGraceMins').value,
+          reportHour: document.getElementById('setReportHour').value, rolesText: document.getElementById('setRolesText').value,
+          checklistText: document.getElementById('setChecklistText').value,
+          telegramBotToken: document.getElementById('setTgToken').value.trim(), telegramChatId: document.getElementById('setTgChatId').value.trim()
+        });
+        Swal.fire('บันทึกเรียบร้อย', 'อัปเดตค่าตั้งค่าและ Trigger แล้ว', 'success'); loadSettingsAdmin();
+      } catch (err) { handleAuthError(err); }
+    }
+    async function testTelegramNow() { try { const r = await runAdmGas('testTelegramConnection', adminPin); Swal.fire('เชื่อมต่อสำเร็จ', `ส่งผ่าน ${r.botName} แล้ว`, 'success'); } catch (e) { handleAuthError(e); } }
+    async function changePinSubmit(e) {
+      e.preventDefault();
+      const np = document.getElementById('newPinInput').value.trim(), cp = document.getElementById('confirmPinInput').value.trim();
+      if (np !== cp) return Swal.fire('รหัสไม่ตรงกัน', '', 'warning');
+      try { await runAdmGas('changeAdminPin', adminPin, np); adminPin = np; sessionStorage.setItem(PIN_STORAGE_KEY, np); document.getElementById('changePinForm').reset(); Swal.fire('เปลี่ยน PIN สำเร็จ', '', 'success'); } catch (err) { handleAuthError(err); }
+    }
+
+    async function loadAttendanceAdmin() {
+      try {
+        const res = await runAdmGas('getAttendanceForAdmin', adminPin, document.getElementById('attDateFilter').value, document.getElementById('attKeyword').value.trim());
+        attCache = res.rows || [];
+        renderUnclosedTable(res.unclosedShifts || []);
+        renderAttTable();
+      } catch (e) { handleAuthError(e); }
+    }
+    function addOneDayIso(isoStr) {
+      const p = String(isoStr || '').split('-').map(Number);
+      if (p.length !== 3 || p.some(isNaN)) return isoStr;
+      const d = new Date(p[0], p[1] - 1, p[2] + 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function renderUnclosedTable(list) {
+      document.getElementById('unclosedCountBadge').textContent = list.length;
+      updateSidebarBadges(list.length);
+      const tb = document.getElementById('unclosedTableBody');
+      if (list.length === 0) { tb.innerHTML = '<tr><td colspan="5" class="text-center text-success py-3">ไม่มีรายการค้าง</td></tr>'; return; }
+      tb.innerHTML = list.map(u => `<tr><td class="pt-blue fw-semibold">${escapeHtml(u.name)}</td><td class="pt-purple">${escapeHtml(u.role)}</td><td class="pt-indigo small">${escapeHtml(u.shift)}</td><td class="pt-emerald small">${escapeHtml(u.checkInDisplay)}</td><td class="pt-orange text-center"><button type="button" class="btn btn-sm btn-warning text-dark fw-semibold rounded-pill py-0 px-3 cs-btn" data-row="${u.inRowIndex}" data-name="${escapeHtml(u.name)}" data-date="${escapeHtml(u.checkInDateStr)}" data-shift="${escapeHtml(u.shift)}">ปิดเวร</button></td></tr>`).join('');
+      tb.querySelectorAll('.cs-btn').forEach(b => b.addEventListener('click', () => {
+        const rIdx = Number(b.getAttribute('data-row')), nm = b.getAttribute('data-name'), dt = b.getAttribute('data-date'), sh = b.getAttribute('data-shift') || '';
+        const isDay = sh.includes('กลางวัน');
+        const defDate = isDay ? dt : addOneDayIso(dt);
+        const defTime = isDay ? '19:00' : '07:00';
+        Swal.fire({ title: `ปิดเวรให้: ${nm}`, html: `<div class="text-start small"><div class="text-muted mb-2">กะเดิม: ${escapeHtml(sh || '-')} (ต้องปิดภายใน 24 ชม.จากเวลาเข้า)</div><label>วันที่ออก</label><input type="date" id="swalOutDate" class="form-control form-control-sm mb-2" value="${escapeHtml(defDate)}"><label>เวลาออก</label><input type="time" id="swalOutTime" class="form-control form-control-sm mb-2" value="${defTime}"><label>หมายเหตุ</label><input type="text" id="swalOutNote" class="form-control form-control-sm" value="ปิดเวรย้อนหลังโดยผู้ดูแลระบบ"></div>`, showCancelButton: true, confirmButtonText: 'ยืนยัน', preConfirm: () => ({ inRowIndex: rIdx, name: nm, outDateStr: document.getElementById('swalOutDate').value, outTimeStr: document.getElementById('swalOutTime').value, note: document.getElementById('swalOutNote').value }) }).then(async r => {
+          if (!r.isConfirmed) return;
+          try { const x = await runAdmGas('closeForgotShift', adminPin, r.value); Swal.fire('ปิดเวรสำเร็จ', `ระยะเวลา: ${x.workTime}`, 'success'); loadAttendanceAdmin(); } catch (e) { handleAuthError(e); }
+        });
+      }));
+    }
+    function renderAttTable() {
+      const tb = document.getElementById('attTableBody');
+      if (attCache.length === 0) { tb.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">ไม่พบข้อมูล</td></tr>'; return; }
+      tb.innerHTML = attCache.map(r => { const iu = safeUrl(r.imageUrl); return `<tr><td class="pt-slate text-nowrap">${escapeHtml(r.displayDate)}<br><span class="text-muted">${escapeHtml(r.timeStr)}</span></td><td class="pt-blue fw-semibold">${escapeHtml(r.name)}</td><td class="pt-purple"><span class="badge rounded-pill ${r.type==='เข้างาน'?'bg-success':'bg-danger'}">${escapeHtml(r.type)}</span><div class="small text-muted">${escapeHtml(r.shift || '-')}</div></td><td class="pt-emerald">${escapeHtml(r.role || '-')}</td><td class="pt-orange">${r.checklist ? `<div class="text-success small">${escapeHtml(r.checklist)}</div>` : ''}${r.note ? `<div class="text-muted small">${escapeHtml(r.note)}</div>` : ''}</td><td class="pt-indigo text-nowrap">${escapeHtml(r.workTime || '-')}</td><td class="pt-pink text-center text-nowrap">${iu ? `<button type="button" class="btn btn-sm btn-outline-info rounded-pill py-0 px-2 me-1 lb-btn" data-url="${escapeHtml(iu)}" data-title="${escapeHtml(r.name + ' - ' + r.type)}"><i class="bi bi-zoom-in"></i></button>` : ''}<button type="button" class="btn btn-sm btn-outline-primary rounded-pill py-0 px-2 me-1 ae-ed" data-row="${r.rowIndex}"><i class="bi bi-pencil"></i></button><button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2 ae-dl" data-row="${r.rowIndex}" data-name="${escapeHtml(r.name)}"><i class="bi bi-trash"></i></button></td></tr>`; }).join('');
+      tb.querySelectorAll('.lb-btn').forEach(b => b.addEventListener('click', () => openLightbox(b.getAttribute('data-url'), b.getAttribute('data-title'))));
+      tb.querySelectorAll('.ae-ed').forEach(b => b.addEventListener('click', () => {
+        const it = attCache.find(x => x.rowIndex === Number(b.getAttribute('data-row'))); if (!it) return;
+        document.getElementById('aeRowIndex').value = it.rowIndex; document.getElementById('aeExpectedName').value = it.name;
+        document.getElementById('aeHeaderInfo').textContent = `${it.name} • ${it.displayDate} ${it.timeStr}`;
+        document.getElementById('aeRole').value = it.role || ''; document.getElementById('aeShift').value = it.shift || '';
+        document.getElementById('aeChecklist').value = it.checklist || ''; document.getElementById('aeNote').value = it.note || '';
+        attEditModal.show();
+      }));
+      tb.querySelectorAll('.ae-dl').forEach(b => b.addEventListener('click', () => {
+        const rIdx = Number(b.getAttribute('data-row')), nm = b.getAttribute('data-name');
+        Swal.fire({ title: `ลบรายการของ "${nm}"?`, icon: 'warning', showCancelButton: true, confirmButtonText: 'ลบ', confirmButtonColor: '#dc3545' }).then(async r => {
+          if (!r.isConfirmed) return; try { await runAdmGas('deleteAttendanceRecord', adminPin, rIdx, nm); loadAttendanceAdmin(); } catch (e) { handleAuthError(e); }
+        });
+      }));
+    }
+    async function saveAttEditSubmit(e) {
+      e.preventDefault();
+      try { await runAdmGas('updateAttendanceRecord', adminPin, { rowIndex: document.getElementById('aeRowIndex').value, expectedName: document.getElementById('aeExpectedName').value, role: document.getElementById('aeRole').value, shift: document.getElementById('aeShift').value, checklist: document.getElementById('aeChecklist').value, note: document.getElementById('aeNote').value }); attEditModal.hide(); loadAttendanceAdmin(); } catch (err) { handleAuthError(err); }
+    }
+
+    async function runHealthCheck() {
+      const box = document.getElementById('healthCheckContainer'); box.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>กำลังตรวจสอบ...';
+      try {
+        const res = await runAdmGas('runSystemHealthCheck', adminPin);
+        box.innerHTML = `<div class="mb-2 text-muted">ตรวจเมื่อ ${escapeHtml(res.checkedAt)} น.</div>` + res.checks.map(c => `<div class="d-flex justify-content-between align-items-center border-bottom py-2"><div><div class="fw-medium">${escapeHtml(c.label)}</div><div class="text-muted" style="font-size:0.78rem;">${escapeHtml(c.detail)}</div></div><span class="badge rounded-pill ${c.status==='OK'?'bg-success':(c.status==='WARN'?'bg-warning text-dark':'bg-danger')}">${escapeHtml(c.status)}</span></div>`).join('');
+      } catch (e) { handleAuthError(e); }
+    }
+    async function loadTriggerStatusOnly() { try { const r = await runAdmGas('manageDailyTrigger', adminPin, 'status', 7); renderTriggerStatus(r.status); } catch (e) { handleAuthError(e); } }
+    function renderTriggerStatus(st) {
+      document.getElementById('trigHourInput').value = st.configuredHour;
+      document.getElementById('triggerStatusBox').innerHTML = st.installed ? `<span class="badge rounded-pill bg-success me-1">ทำงานอยู่</span>ส่งสรุปทุกวันช่วง ${String(st.configuredHour).padStart(2,'0')}:00–${String(st.configuredHour).padStart(2,'0')}:59 น.` : '<span class="badge rounded-pill bg-warning text-dark me-1">ยังไม่ติดตั้ง</span>';
+    }
+    async function triggerAction(act) { try { const r = await runAdmGas('manageDailyTrigger', adminPin, act, document.getElementById('trigHourInput').value); renderTriggerStatus(r.status); Swal.fire('สำเร็จ', r.message, 'success'); } catch (e) { handleAuthError(e); } }
+    function confirmArchiveYear() {
+      const y = Number(document.getElementById('archiveYearInput').value); if (!y) return;
+      Swal.fire({ title: `Archive ปี พ.ศ. ${y + 543}?`, icon: 'warning', showCancelButton: true, confirmButtonText: 'ยืนยัน' }).then(async r => {
+        if (!r.isConfirmed) return; try { const x = await runAdmGas('archiveYearData', adminPin, y); Swal.fire('เสร็จสิ้น', x.message, 'success'); } catch (e) { handleAuthError(e); }
+      });
+    }
+    async function runDriveScan() {
+      const box = document.getElementById('driveScanResult'); box.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>กำลังสแกน...';
+      try {
+        const r = await runAdmGas('scanOrphanDriveFiles', adminPin);
+        box.innerHTML = `<div class="mb-2">ทั้งหมด <b>${r.totalFiles}</b> ไฟล์ (${escapeHtml(r.totalMB)} MB) • กำพร้า: <b>${r.orphanCount}</b> ไฟล์</div>` +
+          ((r.orphans && r.orphans.length) ? `<div class="rb-wrap"><table class="rb-table"><thead><tr><th class="rh-blue">ชื่อไฟล์</th><th class="rh-orange">KB</th><th class="rh-slate">สร้างเมื่อ</th><th class="rh-cyan">ลิงก์</th></tr></thead><tbody>${r.orphans.map(f => { const u = safeUrl(f.url); return `<tr><td class="pt-blue">${escapeHtml(f.name)}</td><td class="pt-orange">${f.sizeKB}</td><td class="pt-slate">${escapeHtml(f.created)}</td><td class="pt-cyan">${u ? `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">เปิดดู</a>` : '-'}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="text-success">ไม่พบไฟล์กำพร้า</div>');
+      } catch (e) { handleAuthError(e); }
+    }
+
+    function safeUrl(u) { const r = String(u || '').trim(); return /^https?:\/\//i.test(r) ? r : ''; }
+    function escapeHtml(s) { return String(s !== null && s !== undefined ? s : '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  </script>
+</body>
+</html>
